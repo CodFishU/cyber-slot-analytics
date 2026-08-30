@@ -21,3 +21,4 @@ yarn-error.log*
 scratch/
 tmp/
 .temp/
+private_notes/

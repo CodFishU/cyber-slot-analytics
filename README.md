@@ -91,18 +91,18 @@ flowchart TD
 
 ---
 
-## 🌐 跨產業面試切入點備忘錄 (Multi-Industry Pitch Matrix)
+## 🌐 跨領域工程架構與數據通用性 (Cross-Domain Engineering Architecture & Data Scalability)
 
-本專案的底層架構可無縫轉換為不同頂尖產業的核心競爭力：
+本專案的底層遙測管線、統計假說檢定與 Monte Carlo 隨機模擬架構具備高度通用性，可直接映射至四大數據密集型高科技產業：
 
-| 目標產業領域 | 專案核心映射模組 | 面試 1-on-1 核心對決話術 |
+| 目標科技產業領域 | 專案核心映射模組 | 核心工程與架構價值 |
 | :--- | :--- | :--- |
-| 🎰 **博弈與 iGaming** | SlotEngine, GGR, Depletion Rate, Telemetry | 「我建立了完整的莊家財務指標，能實時監控 House Net Margin 與清盤率，並以 Telemetry 日誌滿足 GLI-19 合規審計。」 |
-| 🎮 **遊戲開發 & 手遊** | VR Schedule, Near-Miss 減速, Gacha A/B | 「專案將斯金納箱時程與聽牌近失效應數位化，有效延長 Session 長度，並利用 A/B 測試優化轉蛋付費轉換率。」 |
-| 🏭 **台積電 / 半導體 (TSMC)** | Welch's t-test, SPC 統計製程, Monte Carlo | 「莊家勝率與清盤率控制本質上就是**統計製程管制 (SPC)** 與**良率最佳化 (Yield)**；A/B 檢定引擎能精準驗證製程改進顯著性，避免 Type I/II 錯誤。」 |
-| 🏥 **生醫科技 / 醫療 AI** | Telemetry Logger, MBTI Cohorts, Clinical A/B | 「高精度遙測管線可直接應用於患者穿戴時序日誌；MBTI 代理人分群模擬能對應**患者風險階層化 (Risk Stratification)** 模型。」 |
+| 🎰 **博弈與 iGaming** | SlotEngine, GGR, Depletion Rate, Telemetry | 建立完整的莊家財務指標，實時監控 House Net Margin 與清盤率，並以結構化 Telemetry 日誌滿足 GLI-19 國際合規審計。 |
+| 🎮 **遊戲開發 & 手遊** | VR Schedule, Near-Miss 減速, Gacha A/B | 將斯金納箱時程與聽牌近失效應數位化，延長玩家 Session 長度，並利用 Welch's t-test 驗證 Live-Ops 轉蛋付費轉換率。 |
+| 🏭 **台積電 / 半導體 (TSMC)** | Welch's t-test, SPC 統計製程, Monte Carlo | 莊家勝率與清盤率控制本質上即為**統計製程管制 (SPC)** 與**良率最佳化 (Yield)**；A/B 檢定引擎能精準驗證製程改進顯著性，避免 Type I/II 決策風險。 |
+| 🏥 **生醫科技 / 醫療 AI** | Telemetry Logger, MBTI Cohorts, Clinical A/B | 高精度遙測管線可直接應用於患者穿戴時序日誌；MBTI 代理人分群模擬能對應**患者風險階層化 (Risk Stratification)** 臨床研究模型。 |
 
-> 📖 **完整 4 大產業論述手冊與數學推導**: 請參閱 [`docs/BEHAVIORAL_PSYCHOLOGY_BRIEF.md`](docs/BEHAVIORAL_PSYCHOLOGY_BRIEF.md)。
+> 📖 **完整跨領域架構推導與系統白皮書**: 請參閱 [`docs/BEHAVIORAL_PSYCHOLOGY_BRIEF.md`](docs/BEHAVIORAL_PSYCHOLOGY_BRIEF.md)。
 
 ---
 
