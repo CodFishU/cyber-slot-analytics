@@ -99,7 +99,7 @@ flowchart TD
 | :--- | :--- | :--- |
 | 🎰 **博弈與 iGaming** | SlotEngine, GGR, Depletion Rate, Telemetry | 建立完整的莊家財務指標，實時監控 House Net Margin 與清盤率，並以結構化 Telemetry 日誌滿足 GLI-19 國際合規審計。 |
 | 🎮 **遊戲開發 & 手遊** | VR Schedule, Near-Miss 減速, Gacha A/B | 將斯金納箱時程與聽牌近失效應數位化，延長玩家 Session 長度，並利用 Welch's t-test 驗證 Live-Ops 轉蛋付費轉換率。 |
-| 🏭 **台積電 / 半導體 (TSMC)** | Welch's t-test, SPC 統計製程, Monte Carlo | 莊家勝率與清盤率控制本質上即為**統計製程管制 (SPC)** 與**良率最佳化 (Yield)**；A/B 檢定引擎能精準驗證製程改進顯著性，避免 Type I/II 決策風險。 |
+| 🏭 **半導體** | Welch's t-test, SPC 統計製程, Monte Carlo | 莊家勝率與清盤率控制本質上即為**統計製程管制 (SPC)** 與**良率最佳化 (Yield)**；A/B 檢定引擎能精準驗證製程改進顯著性，避免 Type I/II 決策風險。 |
 | 🏥 **生醫科技 / 醫療 AI** | Telemetry Logger, MBTI Cohorts, Clinical A/B | 高精度遙測管線可直接應用於患者穿戴時序日誌；MBTI 代理人分群模擬能對應**患者風險階層化 (Risk Stratification)** 臨床研究模型。 |
 
 > 📖 **完整跨領域架構推導與系統白皮書**: 請參閱 [`docs/BEHAVIORAL_PSYCHOLOGY_BRIEF.md`](docs/BEHAVIORAL_PSYCHOLOGY_BRIEF.md)。
