@@ -1,0 +1,159 @@
+# 🎰 CYBER SLOT Analytics & Behavioral Psychology Platform
+### 賽博龐克拉霸機、即時遙測 (Telemetry)、MBTI 多代理人模擬與 A/B 假說統計檢定系統
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![JavaScript](https://img.shields.io/badge/ES6+-Vanilla%20JS-yellow.svg)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![Data Visualization](https://img.shields.io/badge/Data%20Viz-Chart.js%20%7C%20Canvas-cyan.svg)](https://www.chartjs.org/)
+[![Statistical Rigor](https://img.shields.io/badge/Statistics-Welch's%20t--test%20(p%3C0.05)-brightgreen.svg)]()
+[![Architecture](https://img.shields.io/badge/Architecture-3--Tier%20Presentation-magenta.svg)]()
+
+> **🌐 Live Demo 線上體驗**: [點此開啟 Cyberpunk Slot Analytics App](#-快速啟動與本機運行-quickstart) (支援 GitHub Pages / Vercel 一鍵部署)
+
+---
+
+## 🏛️ 專案簡介 (Executive Summary)
+
+**CYBER SLOT Analytics** 不僅是一套具備賽博龐克 (Cyberpunk) 視覺風格的 5 軸 20 線 (5x3 Reels, 20-Payline) 現代電子拉霸機，更是專為**行為心理學研究、高階博弈數學建模 (Slot Math) 與即時數據分析**打造的工業級營運平台。
+
+本專案全面實施**「莊家 / 運營商視角 (Casino Operator Perspective)」**，整合高精度 Telemetry 事件遙測日誌、4 大 MBTI 人格代理人 (Monte Carlo Simulation)、Welch's t-test A/B 假說檢定引擎與 Seaborn 風格高階數據視覺化子圖。
+
+```
++---------------------------------------------------------------------------------------------+
+|                                3-TIER 簡報遞進戰略架構 (Portfolio Strategy)                  |
++---------------------------------------------------------------------------------------------+
+|  [Tier 1: GitHub README]        [Tier 2: Interactive Modal]       [Tier 3: Executive Brief] |
+|  - 高衝擊力入口與架構導覽       - 線上 App 內建 4-Tab 簡報視窗     - docs/ 完整戰略數學文檔  |
+|  - 4 大行為心理學/UX 核心       - 實時互動演示與微交互回饋         - 4 大跨產業面試切入矩陣  |
++---------------------------------------------------------------------------------------------+
+```
+
+---
+
+## 🌟 4 大核心行為心理學與 UX 亮點 (Core Highlights)
+
+### 1. 🕹️ Fixed Control Dock 人體工學與 0-Displacement 絕對錨定
+- **0 CLS (Cumulative Layout Shift) 絕對零抖動**：將 `#status-zone` 高度鎖定為 `125px`，當開啟 Gamble 50/50 雙倍博弈時與公告欄原位平滑淡入淡出。
+- **高頻下注心流體驗 (High SPM)**：下方 `SPIN` 主按鈕座標維持 **100% 絕對零位移**，支援玩家毫秒級極速連點，徹底消除誤觸風險。
+- **高對比度霓虹階層 (Cyber Neon)**：綠色 (正向獲利)、金色 (大獎積累)、粉色 (風險警告)，符合 WCAG AAA 視覺引導規範。
+
+### 2. 🎰 斯金納箱變動比率 (VR Schedule) 與聽牌遞延減速 (Near-Miss)
+- **變動比率增強時程 (Variable Ratio)**：B.F. Skinner 經典實驗證明，隨機間隔獎勵能引發最高頻率、最抗消退的多巴胺 (Dopamine) 刺激。
+- **聽牌期待多段減速機制 (Near-Miss Deceleration Dynamics)**：當前 2 軸判定中獎時，第 3~5 軸動態遞延停止時間 (`1.2s -> 1.8s -> 2.4s`) 並觸發金色高亮光暈。
+- **神經科學實證**：Near-Miss（差一步中獎）刺激大腦獎勵迴路的活化強度達到真實中獎的 **80% 以上**，顯著提升下注意願。
+
+### 3. 📈 前景理論 (Prospect Theory) 與 4 大 MBTI 人格代理人
+- **損失趨避與 S 型價值函數**：Kahneman & Tversky 諾貝爾獎理論，個體在虧損狀態下展現風險尋求 (Risk-Seeking) 特性，追求快速回本。
+- **Gamble 50/50 雙倍博弈**：利用「賭場錢效應 (House Money Effect)」，玩家在小額獲勝後猜紅黑翻倍意願大幅提升。
+- **4 類 MBTI 代理人 Monte Carlo 決策矩陣**：
+  - ⚡ **ESTP (冒險家)**：衝動型，Gamble 觸發率 **75%**，虧損倍投，**莊家最優利潤客群 (Top House Yield)**。
+  - 🧠 **INTJ (戰略家)**：理性計算，Gamble 觸發率 **15%**，嚴格執行停損停利點，長線高留存客群。
+  - 🎨 **ISFP (藝術家)**：感性型，Gamble 觸發率 **45%**，對聽牌與聲光刺激極敏感。
+  - 🚀 **ENFP (探索家)**：探索型，Gamble 觸發率 **50%**，下注隨機性高，高旋轉局數貢獻者。
+
+### 4. 💼 莊家商業轉換矩陣 (Operator Yield) 與 A/B 假說檢定 (Welch's t-test)
+- **莊家三大核心財務指標大統一**：
+  1. **莊家淨收益率 % (House Net Margin %)**: `House Net Margin % = -ROI %`（正值代表莊家實質毛利 GGR 佔比）。
+  2. **玩家籌碼清盤率 % (Player Depletion Rate, 95% CI)**: 評估莊家收割速率與破產風控。
+  3. **Gamble 莊家勝率 % (House Gamble Win Rate)**: 雙倍博弈期望值監控。
+- **Welch's t-test A/B 統計檢定**：精確校正不對等變異數與自由度 (Welch-Satterthwaite)，以 $p < 0.05$ 雙尾檢定確認 Variant B 改版收益具備統計顯著性。
+- **純淨大數據池 (Global Pool Guard)**：LocalStorage 容量 5,000 筆樣本，自動過濾排除手動試玩與中途離開紀錄。
+
+---
+
+## 🏗️ 系統架構圖 (System Architecture)
+
+```mermaid
+flowchart TD
+    subgraph UI_Presentation [前端視覺與互動層]
+        A[5x3 Cyberpunk Slot Canvas / DOM]
+        B[Fixed Control Dock 0-Displacement]
+        C[Executive Dashboard & Seaborn 1x3 Charts]
+        D[Interactive Psych Brief Modal 4-Tabs]
+    end
+
+    subgraph Core_Engines [核心計算與模擬引擎]
+        E[SlotEngine 數學引擎] -->|Spin Results / RTP| F[TelemetryLogger 遙測管線]
+        G[MBTIPlayerAgent 代理人] -->|Monte Carlo Decisions| H[SimulationEngine 模擬器]
+        H -->|Simulated Sessions| F
+        I[ABTestingEngine 實驗引擎] -->|Variant A vs B| F
+    end
+
+    subgraph Analytics_Layer [分析與統計層]
+        F -->|Events Stream| J[ExecutiveEngine 莊家營運核心]
+        J -->|Welch's t-test p-value| K[ABChartRenderer]
+        J -->|Subplots 1x3 / Stream| L[ExecutiveChartRenderer]
+        J -->|LocalStorage N=5,000| M[(cyberslot_mbti_global_pool)]
+    end
+
+    Core_Engines --> UI_Presentation
+    Analytics_Layer --> UI_Presentation
+```
+
+---
+
+## 🌐 跨產業面試切入點備忘錄 (Multi-Industry Pitch Matrix)
+
+本專案的底層架構可無縫轉換為不同頂尖產業的核心競爭力：
+
+| 目標產業領域 | 專案核心映射模組 | 面試 1-on-1 核心對決話術 |
+| :--- | :--- | :--- |
+| 🎰 **博弈與 iGaming** | SlotEngine, GGR, Depletion Rate, Telemetry | 「我建立了完整的莊家財務指標，能實時監控 House Net Margin 與清盤率，並以 Telemetry 日誌滿足 GLI-19 合規審計。」 |
+| 🎮 **遊戲開發 & 手遊** | VR Schedule, Near-Miss 減速, Gacha A/B | 「專案將斯金納箱時程與聽牌近失效應數位化，有效延長 Session 長度，並利用 A/B 測試優化轉蛋付費轉換率。」 |
+| 🏭 **台積電 / 半導體 (TSMC)** | Welch's t-test, SPC 統計製程, Monte Carlo | 「莊家勝率與清盤率控制本質上就是**統計製程管制 (SPC)** 與**良率最佳化 (Yield)**；A/B 檢定引擎能精準驗證製程改進顯著性，避免 Type I/II 錯誤。」 |
+| 🏥 **生醫科技 / 醫療 AI** | Telemetry Logger, MBTI Cohorts, Clinical A/B | 「高精度遙測管線可直接應用於患者穿戴時序日誌；MBTI 代理人分群模擬能對應**患者風險階層化 (Risk Stratification)** 模型。」 |
+
+> 📖 **完整 4 大產業論述手冊與數學推導**: 請參閱 [`docs/BEHAVIORAL_PSYCHOLOGY_BRIEF.md`](docs/BEHAVIORAL_PSYCHOLOGY_BRIEF.md)。
+
+---
+
+## 💻 模組結構與技術規格 (Technical Stack)
+
+```
+game_slot/
+├── index.html                   # 主應用入口 (含 4-Tab 行為心理學 Modal 與總覽儀表板)
+├── style.css                    # 賽博龐克主題、固定控制區人體工學與微交互樣式
+├── build.ps1                    # 自動化 Bundle 打包腳本 (ES6 -> Standalone Bundle)
+├── README.md                    # [Tier 1] GitHub 入口與高階架構導覽
+├── docs/
+│   └── BEHAVIORAL_PSYCHOLOGY_BRIEF.md  # [Tier 3] 完整行為心理學、數學模型與面試戰略手冊
+├── src/
+│   ├── SlotEngine.js            # 5 軸 20 線拉霸機核心、符號權重與派彩判定
+│   ├── TelemetryLogger.js       # 多源事件遙測記錄器 (支援 JSON/CSV 匯出與 Filter Guard)
+│   ├── MBTIPlayerAgent.js       # ESTP / INTJ / ISFP / ENFP 代理人決策模型
+│   ├── SimulationEngine.js      # Monte Carlo 高速批量模擬引擎
+│   ├── ABTestingEngine.js       # A/B 假說檢定 (Welch's t-test 與信賴區間)
+│   ├── ABChartRenderer.js       # A/B 測試 Chart.js 視覺化渲染
+│   ├── ExecutiveEngine.js       # 莊家財務指標計算 (House Margin, Depletion Rate, Global Pool)
+│   ├── ExecutiveChartRenderer.js# Seaborn 1x3 獨立子圖與營收走勢圖渲染
+│   ├── app.js                   # DOM 事件綁定、Modal 控制與全域生命週期管理
+│   └── bundle.js                # 一體化打包腳本產物
+└── saved_data/                  # Telemetry 遙測數據保存目錄
+```
+
+---
+
+## 🚀 快速啟動與本機運行 (Quickstart)
+
+### 方式一：直接在瀏覽器開啟
+1. Clone 本專案：
+   ```bash
+   git clone https://github.com/<your-username>/cyber-slot-analytics.git
+   cd cyber-slot-analytics
+   ```
+2. 直接點擊 `index.html` 即可在任一現代瀏覽器中流暢運行（無需安裝額外後端依賴）。
+
+### 方式二：使用 Live Server (推薦)
+1. 使用 VSCode 安裝 **Live Server** 擴充套件。
+2. 在專案根目錄右鍵點擊 `index.html`，選擇 `Open with Live Server`。
+
+### 重新打包 Bundle：
+若修改了 `src/` 中的任何模組代碼，請在 PowerShell 中執行：
+```powershell
+powershell -ExecutionPolicy Bypass -File build.ps1
+```
+
+---
+
+## 📜 授權條款 (License)
+
+本專案採用 [MIT License](LICENSE) 開源授權，歡迎自由研究、教學或作為作品集參考。

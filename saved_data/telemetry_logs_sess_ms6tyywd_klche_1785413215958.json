@@ -1,0 +1,4552 @@
+[
+  {
+    "eventId": "evt_1785374652975_o5sv",
+    "timestamp": "2026-07-30T01:24:12.975Z",
+    "timeOffsetMs": 2,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SESSION_START",
+    "spinCount": 0,
+    "balance": 1000,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 0,
+    "payload": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36",
+      "screenResolution": "1034x1265"
+    }
+  },
+  {
+    "eventId": "evt_1785374687727_52be",
+    "timestamp": "2026-07-30T01:24:47.727Z",
+    "timeOffsetMs": 34754,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 0,
+    "balance": 1000,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 0,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374688218_asbv",
+    "timestamp": "2026-07-30T01:24:48.218Z",
+    "timeOffsetMs": 35245,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 1,
+    "balance": 1000,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 0,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 20,
+      "netChange": 0,
+      "winningLinesCount": 1,
+      "winningLines": [
+        {
+          "lineIndex": 6,
+          "symbolId": "LEMON",
+          "matchCount": 4,
+          "winAmount": 20
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785374689422_alse",
+    "timestamp": "2026-07-30T01:24:49.422Z",
+    "timeOffsetMs": 36449,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 1,
+    "balance": 1000,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 0,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374689903_xfn7",
+    "timestamp": "2026-07-30T01:24:49.903Z",
+    "timeOffsetMs": 36930,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 2,
+    "balance": 980,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -20,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785374691109_amsw",
+    "timestamp": "2026-07-30T01:24:51.109Z",
+    "timeOffsetMs": 38136,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 2,
+    "balance": 980,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -20,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374691599_yq8v",
+    "timestamp": "2026-07-30T01:24:51.599Z",
+    "timeOffsetMs": 38626,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 3,
+    "balance": 970,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -30,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 10,
+      "netChange": -10,
+      "winningLinesCount": 2,
+      "winningLines": [
+        {
+          "lineIndex": 0,
+          "symbolId": "ORANGE",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 15,
+          "symbolId": "ORANGE",
+          "matchCount": 3,
+          "winAmount": 5
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785374692801_yj4y",
+    "timestamp": "2026-07-30T01:24:52.801Z",
+    "timeOffsetMs": 39828,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 3,
+    "balance": 970,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -30,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374693291_9ssm",
+    "timestamp": "2026-07-30T01:24:53.291Z",
+    "timeOffsetMs": 40318,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 4,
+    "balance": 980,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -20,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 30,
+      "netChange": 10,
+      "winningLinesCount": 6,
+      "winningLines": [
+        {
+          "lineIndex": 3,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 4,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 11,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 12,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 15,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 16,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785374694501_f31u",
+    "timestamp": "2026-07-30T01:24:54.501Z",
+    "timeOffsetMs": 41528,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 4,
+    "balance": 980,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -20,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374694988_ld4h",
+    "timestamp": "2026-07-30T01:24:54.988Z",
+    "timeOffsetMs": 42015,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 5,
+    "balance": 1010,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 10,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 50,
+      "netChange": 30,
+      "winningLinesCount": 2,
+      "winningLines": [
+        {
+          "lineIndex": 9,
+          "symbolId": "DIAMOND",
+          "matchCount": 3,
+          "winAmount": 20
+        },
+        {
+          "lineIndex": 15,
+          "symbolId": "SEVEN",
+          "matchCount": 3,
+          "winAmount": 30
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785374696189_ukx5",
+    "timestamp": "2026-07-30T01:24:56.189Z",
+    "timeOffsetMs": 43216,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 5,
+    "balance": 1010,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 10,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374696672_ejwt",
+    "timestamp": "2026-07-30T01:24:56.672Z",
+    "timeOffsetMs": 43699,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 6,
+    "balance": 990,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -10,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785374697883_q4kc",
+    "timestamp": "2026-07-30T01:24:57.883Z",
+    "timeOffsetMs": 44910,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 6,
+    "balance": 990,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -10,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374698370_xsoc",
+    "timestamp": "2026-07-30T01:24:58.370Z",
+    "timeOffsetMs": 45397,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 7,
+    "balance": 1065,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 65,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 95,
+      "netChange": 75,
+      "winningLinesCount": 5,
+      "winningLines": [
+        {
+          "lineIndex": 2,
+          "symbolId": "LEMON",
+          "matchCount": 5,
+          "winAmount": 50
+        },
+        {
+          "lineIndex": 6,
+          "symbolId": "LEMON",
+          "matchCount": 4,
+          "winAmount": 20
+        },
+        {
+          "lineIndex": 12,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 16,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 17,
+          "symbolId": "BELL",
+          "matchCount": 3,
+          "winAmount": 15
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785374699573_4hcn",
+    "timestamp": "2026-07-30T01:24:59.573Z",
+    "timeOffsetMs": 46600,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 7,
+    "balance": 1065,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 65,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374700057_aswx",
+    "timestamp": "2026-07-30T01:25:00.057Z",
+    "timeOffsetMs": 47084,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 8,
+    "balance": 1045,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 45,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785374701272_kgqe",
+    "timestamp": "2026-07-30T01:25:01.272Z",
+    "timeOffsetMs": 48299,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 8,
+    "balance": 1045,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 45,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374701760_bh1w",
+    "timestamp": "2026-07-30T01:25:01.760Z",
+    "timeOffsetMs": 48787,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 9,
+    "balance": 1055,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 55,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 30,
+      "netChange": 10,
+      "winningLinesCount": 4,
+      "winningLines": [
+        {
+          "lineIndex": 5,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 9,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 11,
+          "symbolId": "CHERRY",
+          "matchCount": 3,
+          "winAmount": 10
+        },
+        {
+          "lineIndex": 15,
+          "symbolId": "CHERRY",
+          "matchCount": 3,
+          "winAmount": 10
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785374702971_pkcc",
+    "timestamp": "2026-07-30T01:25:02.971Z",
+    "timeOffsetMs": 49998,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 9,
+    "balance": 1055,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 55,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374703454_p7f1",
+    "timestamp": "2026-07-30T01:25:03.454Z",
+    "timeOffsetMs": 50481,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 10,
+    "balance": 1035,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 35,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785374704660_w2db",
+    "timestamp": "2026-07-30T01:25:04.660Z",
+    "timeOffsetMs": 51687,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 10,
+    "balance": 1035,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 35,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374705150_6ysz",
+    "timestamp": "2026-07-30T01:25:05.150Z",
+    "timeOffsetMs": 52177,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 11,
+    "balance": 1075,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 75,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 60,
+      "netChange": 40,
+      "winningLinesCount": 2,
+      "winningLines": [
+        {
+          "lineIndex": 6,
+          "symbolId": "SEVEN",
+          "matchCount": 3,
+          "winAmount": 30
+        },
+        {
+          "lineIndex": 16,
+          "symbolId": "SEVEN",
+          "matchCount": 3,
+          "winAmount": 30
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785374706357_zr6i",
+    "timestamp": "2026-07-30T01:25:06.357Z",
+    "timeOffsetMs": 53384,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 11,
+    "balance": 1075,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 75,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374706840_an6q",
+    "timestamp": "2026-07-30T01:25:06.840Z",
+    "timeOffsetMs": 53867,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 12,
+    "balance": 1055,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 55,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785374708052_pe0y",
+    "timestamp": "2026-07-30T01:25:08.052Z",
+    "timeOffsetMs": 55079,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 12,
+    "balance": 1055,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 55,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374708537_hhs8",
+    "timestamp": "2026-07-30T01:25:08.537Z",
+    "timeOffsetMs": 55564,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 13,
+    "balance": 1035,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 35,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785374709754_khb2",
+    "timestamp": "2026-07-30T01:25:09.754Z",
+    "timeOffsetMs": 56781,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 13,
+    "balance": 1035,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 35,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374710244_kr4y",
+    "timestamp": "2026-07-30T01:25:10.244Z",
+    "timeOffsetMs": 57271,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 14,
+    "balance": 1015,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 15,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785374711446_7dn9",
+    "timestamp": "2026-07-30T01:25:11.446Z",
+    "timeOffsetMs": 58473,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 14,
+    "balance": 1015,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 15,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374711929_6z0x",
+    "timestamp": "2026-07-30T01:25:11.929Z",
+    "timeOffsetMs": 58956,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 15,
+    "balance": 995,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -5,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785374713137_xnen",
+    "timestamp": "2026-07-30T01:25:13.137Z",
+    "timeOffsetMs": 60164,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 15,
+    "balance": 995,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -5,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374713624_h076",
+    "timestamp": "2026-07-30T01:25:13.624Z",
+    "timeOffsetMs": 60651,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 16,
+    "balance": 975,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -25,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785374714839_zwb0",
+    "timestamp": "2026-07-30T01:25:14.839Z",
+    "timeOffsetMs": 61866,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 16,
+    "balance": 975,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -25,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374715328_mhl8",
+    "timestamp": "2026-07-30T01:25:15.328Z",
+    "timeOffsetMs": 62355,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 17,
+    "balance": 995,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -5,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 40,
+      "netChange": 20,
+      "winningLinesCount": 2,
+      "winningLines": [
+        {
+          "lineIndex": 0,
+          "symbolId": "CHERRY",
+          "matchCount": 3,
+          "winAmount": 10
+        },
+        {
+          "lineIndex": 10,
+          "symbolId": "CHERRY",
+          "matchCount": 4,
+          "winAmount": 30
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785374716538_kasf",
+    "timestamp": "2026-07-30T01:25:16.538Z",
+    "timeOffsetMs": 63565,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 17,
+    "balance": 995,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -5,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374717020_b1qx",
+    "timestamp": "2026-07-30T01:25:17.020Z",
+    "timeOffsetMs": 64047,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 18,
+    "balance": 1005,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 5,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 30,
+      "netChange": 10,
+      "winningLinesCount": 2,
+      "winningLines": [
+        {
+          "lineIndex": 4,
+          "symbolId": "ORANGE",
+          "matchCount": 4,
+          "winAmount": 15
+        },
+        {
+          "lineIndex": 15,
+          "symbolId": "ORANGE",
+          "matchCount": 4,
+          "winAmount": 15
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785374718225_oinm",
+    "timestamp": "2026-07-30T01:25:18.225Z",
+    "timeOffsetMs": 65252,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 18,
+    "balance": 1005,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 5,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374718707_926q",
+    "timestamp": "2026-07-30T01:25:18.707Z",
+    "timeOffsetMs": 65734,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 19,
+    "balance": 985,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -15,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785374719921_w5k8",
+    "timestamp": "2026-07-30T01:25:19.921Z",
+    "timeOffsetMs": 66948,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 19,
+    "balance": 985,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -15,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374720409_2o8v",
+    "timestamp": "2026-07-30T01:25:20.409Z",
+    "timeOffsetMs": 67436,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 20,
+    "balance": 995,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -5,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 30,
+      "netChange": 10,
+      "winningLinesCount": 1,
+      "winningLines": [
+        {
+          "lineIndex": 13,
+          "symbolId": "CHERRY",
+          "matchCount": 4,
+          "winAmount": 30
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785374721624_ae7e",
+    "timestamp": "2026-07-30T01:25:21.624Z",
+    "timeOffsetMs": 68651,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 20,
+    "balance": 995,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -5,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374722108_u4e8",
+    "timestamp": "2026-07-30T01:25:22.108Z",
+    "timeOffsetMs": 69135,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 21,
+    "balance": 975,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -25,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785374723312_wc6k",
+    "timestamp": "2026-07-30T01:25:23.312Z",
+    "timeOffsetMs": 70339,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 21,
+    "balance": 975,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -25,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374723801_1fto",
+    "timestamp": "2026-07-30T01:25:23.801Z",
+    "timeOffsetMs": 70828,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 22,
+    "balance": 995,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -5,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 40,
+      "netChange": 20,
+      "winningLinesCount": 5,
+      "winningLines": [
+        {
+          "lineIndex": 5,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 7,
+          "symbolId": "CHERRY",
+          "matchCount": 3,
+          "winAmount": 10
+        },
+        {
+          "lineIndex": 13,
+          "symbolId": "CHERRY",
+          "matchCount": 3,
+          "winAmount": 10
+        },
+        {
+          "lineIndex": 14,
+          "symbolId": "CHERRY",
+          "matchCount": 3,
+          "winAmount": 10
+        },
+        {
+          "lineIndex": 15,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785374725003_cvuw",
+    "timestamp": "2026-07-30T01:25:25.003Z",
+    "timeOffsetMs": 72030,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 22,
+    "balance": 995,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -5,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374725492_atvw",
+    "timestamp": "2026-07-30T01:25:25.492Z",
+    "timeOffsetMs": 72519,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 23,
+    "balance": 1000,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 0,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 25,
+      "netChange": 5,
+      "winningLinesCount": 3,
+      "winningLines": [
+        {
+          "lineIndex": 4,
+          "symbolId": "ORANGE",
+          "matchCount": 4,
+          "winAmount": 15
+        },
+        {
+          "lineIndex": 7,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 9,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785374726697_1tmc",
+    "timestamp": "2026-07-30T01:25:26.697Z",
+    "timeOffsetMs": 73724,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 23,
+    "balance": 1000,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 0,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374727183_0lw1",
+    "timestamp": "2026-07-30T01:25:27.183Z",
+    "timeOffsetMs": 74210,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 24,
+    "balance": 1035,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 35,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 55,
+      "netChange": 35,
+      "winningLinesCount": 4,
+      "winningLines": [
+        {
+          "lineIndex": 11,
+          "symbolId": "ORANGE",
+          "matchCount": 4,
+          "winAmount": 15
+        },
+        {
+          "lineIndex": 15,
+          "symbolId": "ORANGE",
+          "matchCount": 4,
+          "winAmount": 15
+        },
+        {
+          "lineIndex": 17,
+          "symbolId": "ORANGE",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 18,
+          "symbolId": "DIAMOND",
+          "matchCount": 3,
+          "winAmount": 20
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785374728389_wvv3",
+    "timestamp": "2026-07-30T01:25:28.389Z",
+    "timeOffsetMs": 75416,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 24,
+    "balance": 1035,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 35,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374728874_qug0",
+    "timestamp": "2026-07-30T01:25:28.874Z",
+    "timeOffsetMs": 75901,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 25,
+    "balance": 1045,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 45,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 30,
+      "netChange": 10,
+      "winningLinesCount": 2,
+      "winningLines": [
+        {
+          "lineIndex": 17,
+          "symbolId": "BELL",
+          "matchCount": 3,
+          "winAmount": 15
+        },
+        {
+          "lineIndex": 19,
+          "symbolId": "BELL",
+          "matchCount": 3,
+          "winAmount": 15
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785374730076_flig",
+    "timestamp": "2026-07-30T01:25:30.076Z",
+    "timeOffsetMs": 77103,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 25,
+    "balance": 1045,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 45,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374730559_jyi5",
+    "timestamp": "2026-07-30T01:25:30.559Z",
+    "timeOffsetMs": 77586,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 26,
+    "balance": 1030,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 30,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 5,
+      "netChange": -15,
+      "winningLinesCount": 1,
+      "winningLines": [
+        {
+          "lineIndex": 18,
+          "symbolId": "ORANGE",
+          "matchCount": 3,
+          "winAmount": 5
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785374731774_kgl9",
+    "timestamp": "2026-07-30T01:25:31.774Z",
+    "timeOffsetMs": 78801,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 26,
+    "balance": 1030,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 30,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374732259_fuoo",
+    "timestamp": "2026-07-30T01:25:32.259Z",
+    "timeOffsetMs": 79286,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 27,
+    "balance": 1010,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 10,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785374733463_q4ab",
+    "timestamp": "2026-07-30T01:25:33.463Z",
+    "timeOffsetMs": 80490,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 27,
+    "balance": 1010,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 10,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374733950_iume",
+    "timestamp": "2026-07-30T01:25:33.950Z",
+    "timeOffsetMs": 80977,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 28,
+    "balance": 1005,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 5,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 15,
+      "netChange": -5,
+      "winningLinesCount": 1,
+      "winningLines": [
+        {
+          "lineIndex": 17,
+          "symbolId": "ORANGE",
+          "matchCount": 4,
+          "winAmount": 15
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785374735156_ouuj",
+    "timestamp": "2026-07-30T01:25:35.156Z",
+    "timeOffsetMs": 82183,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 28,
+    "balance": 1005,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 5,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374735642_fmtp",
+    "timestamp": "2026-07-30T01:25:35.642Z",
+    "timeOffsetMs": 82669,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 29,
+    "balance": 985,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -15,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785374736854_o7a5",
+    "timestamp": "2026-07-30T01:25:36.854Z",
+    "timeOffsetMs": 83881,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 29,
+    "balance": 985,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -15,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374737337_me5l",
+    "timestamp": "2026-07-30T01:25:37.337Z",
+    "timeOffsetMs": 84364,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 30,
+    "balance": 965,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -35,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785374738540_fek4",
+    "timestamp": "2026-07-30T01:25:38.540Z",
+    "timeOffsetMs": 85567,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 30,
+    "balance": 965,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -35,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374739029_mkmq",
+    "timestamp": "2026-07-30T01:25:39.029Z",
+    "timeOffsetMs": 86056,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 31,
+    "balance": 945,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -55,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785374740239_rg8w",
+    "timestamp": "2026-07-30T01:25:40.239Z",
+    "timeOffsetMs": 87266,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 31,
+    "balance": 945,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -55,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374740723_s12q",
+    "timestamp": "2026-07-30T01:25:40.723Z",
+    "timeOffsetMs": 87750,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 32,
+    "balance": 925,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -75,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785374741925_y4mz",
+    "timestamp": "2026-07-30T01:25:41.925Z",
+    "timeOffsetMs": 88952,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 32,
+    "balance": 925,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -75,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374742416_85q4",
+    "timestamp": "2026-07-30T01:25:42.416Z",
+    "timeOffsetMs": 89443,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 33,
+    "balance": 905,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -95,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785374743619_6it4",
+    "timestamp": "2026-07-30T01:25:43.619Z",
+    "timeOffsetMs": 90646,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 33,
+    "balance": 905,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -95,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374744107_zjj4",
+    "timestamp": "2026-07-30T01:25:44.107Z",
+    "timeOffsetMs": 91134,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 34,
+    "balance": 885,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -115,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785374745311_bix6",
+    "timestamp": "2026-07-30T01:25:45.311Z",
+    "timeOffsetMs": 92338,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 34,
+    "balance": 885,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -115,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374745800_s37n",
+    "timestamp": "2026-07-30T01:25:45.800Z",
+    "timeOffsetMs": 92827,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 35,
+    "balance": 865,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -135,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785374747007_s2k4",
+    "timestamp": "2026-07-30T01:25:47.007Z",
+    "timeOffsetMs": 94034,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 35,
+    "balance": 865,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -135,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374747496_78j8",
+    "timestamp": "2026-07-30T01:25:47.496Z",
+    "timeOffsetMs": 94523,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 36,
+    "balance": 845,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -155,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785374748712_behd",
+    "timestamp": "2026-07-30T01:25:48.712Z",
+    "timeOffsetMs": 95739,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 36,
+    "balance": 845,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -155,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": true
+    }
+  },
+  {
+    "eventId": "evt_1785374749201_vx8d",
+    "timestamp": "2026-07-30T01:25:49.201Z",
+    "timeOffsetMs": 96228,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 37,
+    "balance": 825,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -175,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785376519036_z4v0",
+    "timestamp": "2026-07-30T01:55:19.036Z",
+    "timeOffsetMs": 1866063,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "BALANCE_RESET",
+    "spinCount": 37,
+    "balance": 1000,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 0,
+    "payload": {
+      "oldBalance": 825,
+      "newBalance": 1000
+    }
+  },
+  {
+    "eventId": "evt_1785376521008_haal",
+    "timestamp": "2026-07-30T01:55:21.008Z",
+    "timeOffsetMs": 1868035,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 37,
+    "balance": 1000,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 0,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376521494_wwb4",
+    "timestamp": "2026-07-30T01:55:21.494Z",
+    "timeOffsetMs": 1868521,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 38,
+    "balance": 1000,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 0,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 20,
+      "netChange": 0,
+      "winningLinesCount": 2,
+      "winningLines": [
+        {
+          "lineIndex": 3,
+          "symbolId": "CHERRY",
+          "matchCount": 3,
+          "winAmount": 10
+        },
+        {
+          "lineIndex": 19,
+          "symbolId": "CHERRY",
+          "matchCount": 3,
+          "winAmount": 10
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785376524533_ez6k",
+    "timestamp": "2026-07-30T01:55:24.533Z",
+    "timeOffsetMs": 1871560,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 38,
+    "balance": 1020,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 20,
+    "payload": {
+      "choice": "RED",
+      "success": true,
+      "cardDisplay": "♥️ 紅心",
+      "actualColor": "RED",
+      "previousWinAmount": 20,
+      "newWinAmount": 40
+    }
+  },
+  {
+    "eventId": "evt_1785376526280_3omb",
+    "timestamp": "2026-07-30T01:55:26.280Z",
+    "timeOffsetMs": 1873307,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 38,
+    "balance": 1020,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 20,
+    "payload": {
+      "choice": "TAKE_WIN",
+      "winAmount": 40
+    }
+  },
+  {
+    "eventId": "evt_1785376528867_1yp4",
+    "timestamp": "2026-07-30T01:55:28.867Z",
+    "timeOffsetMs": 1875894,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 38,
+    "balance": 1020,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 20,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376529354_235w",
+    "timestamp": "2026-07-30T01:55:29.354Z",
+    "timeOffsetMs": 1876381,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 39,
+    "balance": 1000,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 0,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785376530486_s2bk",
+    "timestamp": "2026-07-30T01:55:30.486Z",
+    "timeOffsetMs": 1877513,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 39,
+    "balance": 1000,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 0,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376530975_0x2v",
+    "timestamp": "2026-07-30T01:55:30.975Z",
+    "timeOffsetMs": 1878002,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 40,
+    "balance": 980,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -20,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785376531566_yule",
+    "timestamp": "2026-07-30T01:55:31.566Z",
+    "timeOffsetMs": 1878593,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 40,
+    "balance": 980,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -20,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376532049_mq07",
+    "timestamp": "2026-07-30T01:55:32.049Z",
+    "timeOffsetMs": 1879076,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 41,
+    "balance": 980,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -20,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 20,
+      "netChange": 0,
+      "winningLinesCount": 4,
+      "winningLines": [
+        {
+          "lineIndex": 0,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 6,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 10,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 16,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785376536488_v1yw",
+    "timestamp": "2026-07-30T01:55:36.488Z",
+    "timeOffsetMs": 1883515,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 41,
+    "balance": 960,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -40,
+    "payload": {
+      "choice": "RED",
+      "success": false,
+      "cardDisplay": "♠️ 黑桃",
+      "actualColor": "BLACK",
+      "previousWinAmount": 20,
+      "newWinAmount": 0
+    }
+  },
+  {
+    "eventId": "evt_1785376537770_dn3o",
+    "timestamp": "2026-07-30T01:55:37.770Z",
+    "timeOffsetMs": 1884797,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 41,
+    "balance": 960,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -40,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376538259_mklq",
+    "timestamp": "2026-07-30T01:55:38.259Z",
+    "timeOffsetMs": 1885286,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 42,
+    "balance": 960,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -40,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 20,
+      "netChange": 0,
+      "winningLinesCount": 4,
+      "winningLines": [
+        {
+          "lineIndex": 6,
+          "symbolId": "ORANGE",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 7,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 9,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 19,
+          "symbolId": "ORANGE",
+          "matchCount": 3,
+          "winAmount": 5
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785376539784_3n3h",
+    "timestamp": "2026-07-30T01:55:39.784Z",
+    "timeOffsetMs": 1886811,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 42,
+    "balance": 940,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -60,
+    "payload": {
+      "choice": "RED",
+      "success": false,
+      "cardDisplay": "♠️ 黑桃",
+      "actualColor": "BLACK",
+      "previousWinAmount": 20,
+      "newWinAmount": 0
+    }
+  },
+  {
+    "eventId": "evt_1785376540843_26p5",
+    "timestamp": "2026-07-30T01:55:40.843Z",
+    "timeOffsetMs": 1887870,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 42,
+    "balance": 940,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -60,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376541328_0oqm",
+    "timestamp": "2026-07-30T01:55:41.328Z",
+    "timeOffsetMs": 1888355,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 43,
+    "balance": 960,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -40,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 40,
+      "netChange": 20,
+      "winningLinesCount": 2,
+      "winningLines": [
+        {
+          "lineIndex": 8,
+          "symbolId": "DIAMOND",
+          "matchCount": 3,
+          "winAmount": 20
+        },
+        {
+          "lineIndex": 10,
+          "symbolId": "DIAMOND",
+          "matchCount": 3,
+          "winAmount": 20
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785376542212_mbp8",
+    "timestamp": "2026-07-30T01:55:42.212Z",
+    "timeOffsetMs": 1889239,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 43,
+    "balance": 920,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -80,
+    "payload": {
+      "choice": "RED",
+      "success": false,
+      "cardDisplay": "♠️ 黑桃",
+      "actualColor": "BLACK",
+      "previousWinAmount": 40,
+      "newWinAmount": 0
+    }
+  },
+  {
+    "eventId": "evt_1785376543376_3pgw",
+    "timestamp": "2026-07-30T01:55:43.376Z",
+    "timeOffsetMs": 1890403,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 43,
+    "balance": 920,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -80,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376543860_sqam",
+    "timestamp": "2026-07-30T01:55:43.860Z",
+    "timeOffsetMs": 1890887,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 44,
+    "balance": 920,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -80,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 20,
+      "netChange": 0,
+      "winningLinesCount": 1,
+      "winningLines": [
+        {
+          "lineIndex": 3,
+          "symbolId": "DIAMOND",
+          "matchCount": 3,
+          "winAmount": 20
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785376545066_2je9",
+    "timestamp": "2026-07-30T01:55:45.066Z",
+    "timeOffsetMs": 1892093,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 44,
+    "balance": 900,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -100,
+    "payload": {
+      "choice": "BLACK",
+      "success": false,
+      "cardDisplay": "♥️ 紅心",
+      "actualColor": "RED",
+      "previousWinAmount": 20,
+      "newWinAmount": 0
+    }
+  },
+  {
+    "eventId": "evt_1785376546052_67bs",
+    "timestamp": "2026-07-30T01:55:46.052Z",
+    "timeOffsetMs": 1893079,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 44,
+    "balance": 900,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -100,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376546541_soo7",
+    "timestamp": "2026-07-30T01:55:46.541Z",
+    "timeOffsetMs": 1893568,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 45,
+    "balance": 940,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -60,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 60,
+      "netChange": 40,
+      "winningLinesCount": 2,
+      "winningLines": [
+        {
+          "lineIndex": 2,
+          "symbolId": "SEVEN",
+          "matchCount": 3,
+          "winAmount": 30
+        },
+        {
+          "lineIndex": 6,
+          "symbolId": "SEVEN",
+          "matchCount": 3,
+          "winAmount": 30
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785376547299_1rfw",
+    "timestamp": "2026-07-30T01:55:47.299Z",
+    "timeOffsetMs": 1894326,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 45,
+    "balance": 1000,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 0,
+    "payload": {
+      "choice": "BLACK",
+      "success": true,
+      "cardDisplay": "♠️ 黑桃",
+      "actualColor": "BLACK",
+      "previousWinAmount": 60,
+      "newWinAmount": 120
+    }
+  },
+  {
+    "eventId": "evt_1785376551196_d5rc",
+    "timestamp": "2026-07-30T01:55:51.196Z",
+    "timeOffsetMs": 1898223,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 45,
+    "balance": 1000,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 0,
+    "payload": {
+      "choice": "TAKE_WIN",
+      "winAmount": 120
+    }
+  },
+  {
+    "eventId": "evt_1785376553204_h864",
+    "timestamp": "2026-07-30T01:55:53.204Z",
+    "timeOffsetMs": 1900231,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 45,
+    "balance": 1000,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 0,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376553687_p2bp",
+    "timestamp": "2026-07-30T01:55:53.687Z",
+    "timeOffsetMs": 1900714,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 46,
+    "balance": 980,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -20,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785376554344_bro6",
+    "timestamp": "2026-07-30T01:55:54.344Z",
+    "timeOffsetMs": 1901371,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 46,
+    "balance": 980,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -20,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376554842_06hj",
+    "timestamp": "2026-07-30T01:55:54.842Z",
+    "timeOffsetMs": 1901869,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 47,
+    "balance": 980,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -20,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 20,
+      "netChange": 0,
+      "winningLinesCount": 2,
+      "winningLines": [
+        {
+          "lineIndex": 4,
+          "symbolId": "CHERRY",
+          "matchCount": 3,
+          "winAmount": 10
+        },
+        {
+          "lineIndex": 14,
+          "symbolId": "CHERRY",
+          "matchCount": 3,
+          "winAmount": 10
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785376557704_xmbk",
+    "timestamp": "2026-07-30T01:55:57.704Z",
+    "timeOffsetMs": 1904731,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 47,
+    "balance": 980,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -20,
+    "payload": {
+      "choice": "TAKE_WIN",
+      "winAmount": 20
+    }
+  },
+  {
+    "eventId": "evt_1785376558476_zhym",
+    "timestamp": "2026-07-30T01:55:58.476Z",
+    "timeOffsetMs": 1905503,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 47,
+    "balance": 980,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -20,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376558962_00ed",
+    "timestamp": "2026-07-30T01:55:58.962Z",
+    "timeOffsetMs": 1905989,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 48,
+    "balance": 960,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -40,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785376559542_5yd3",
+    "timestamp": "2026-07-30T01:55:59.542Z",
+    "timeOffsetMs": 1906569,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 48,
+    "balance": 960,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -40,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376560033_txx2",
+    "timestamp": "2026-07-30T01:56:00.033Z",
+    "timeOffsetMs": 1907060,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 49,
+    "balance": 940,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -60,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785376560520_u8m4",
+    "timestamp": "2026-07-30T01:56:00.520Z",
+    "timeOffsetMs": 1907547,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 49,
+    "balance": 940,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -60,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376561003_8k6g",
+    "timestamp": "2026-07-30T01:56:01.003Z",
+    "timeOffsetMs": 1908030,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 50,
+    "balance": 930,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -70,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 10,
+      "netChange": -10,
+      "winningLinesCount": 1,
+      "winningLines": [
+        {
+          "lineIndex": 19,
+          "symbolId": "CHERRY",
+          "matchCount": 3,
+          "winAmount": 10
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785376563142_dqtl",
+    "timestamp": "2026-07-30T01:56:03.142Z",
+    "timeOffsetMs": 1910169,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 50,
+    "balance": 930,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -70,
+    "payload": {
+      "choice": "TAKE_WIN",
+      "winAmount": 10
+    }
+  },
+  {
+    "eventId": "evt_1785376563786_kfqt",
+    "timestamp": "2026-07-30T01:56:03.786Z",
+    "timeOffsetMs": 1910813,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 50,
+    "balance": 930,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -70,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376564270_ml9i",
+    "timestamp": "2026-07-30T01:56:04.270Z",
+    "timeOffsetMs": 1911297,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 51,
+    "balance": 930,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -70,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 20,
+      "netChange": 0,
+      "winningLinesCount": 2,
+      "winningLines": [
+        {
+          "lineIndex": 3,
+          "symbolId": "CHERRY",
+          "matchCount": 3,
+          "winAmount": 10
+        },
+        {
+          "lineIndex": 12,
+          "symbolId": "CHERRY",
+          "matchCount": 3,
+          "winAmount": 10
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785376567362_3xg6",
+    "timestamp": "2026-07-30T01:56:07.362Z",
+    "timeOffsetMs": 1914389,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 51,
+    "balance": 910,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -90,
+    "payload": {
+      "choice": "RED",
+      "success": false,
+      "cardDisplay": "♠️ 黑桃",
+      "actualColor": "BLACK",
+      "previousWinAmount": 20,
+      "newWinAmount": 0
+    }
+  },
+  {
+    "eventId": "evt_1785376568162_us77",
+    "timestamp": "2026-07-30T01:56:08.162Z",
+    "timeOffsetMs": 1915189,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 51,
+    "balance": 910,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -90,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376568644_5lp0",
+    "timestamp": "2026-07-30T01:56:08.644Z",
+    "timeOffsetMs": 1915671,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 52,
+    "balance": 910,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -90,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 20,
+      "netChange": 0,
+      "winningLinesCount": 1,
+      "winningLines": [
+        {
+          "lineIndex": 17,
+          "symbolId": "DIAMOND",
+          "matchCount": 3,
+          "winAmount": 20
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785376570130_1vft",
+    "timestamp": "2026-07-30T01:56:10.130Z",
+    "timeOffsetMs": 1917157,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 52,
+    "balance": 890,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -110,
+    "payload": {
+      "choice": "RED",
+      "success": false,
+      "cardDisplay": "♠️ 黑桃",
+      "actualColor": "BLACK",
+      "previousWinAmount": 20,
+      "newWinAmount": 0
+    }
+  },
+  {
+    "eventId": "evt_1785376571114_rkwf",
+    "timestamp": "2026-07-30T01:56:11.114Z",
+    "timeOffsetMs": 1918141,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 52,
+    "balance": 890,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -110,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376571612_ytn0",
+    "timestamp": "2026-07-30T01:56:11.612Z",
+    "timeOffsetMs": 1918639,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 53,
+    "balance": 880,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -120,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 10,
+      "netChange": -10,
+      "winningLinesCount": 2,
+      "winningLines": [
+        {
+          "lineIndex": 9,
+          "symbolId": "ORANGE",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 10,
+          "symbolId": "ORANGE",
+          "matchCount": 3,
+          "winAmount": 5
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785376572786_qq3g",
+    "timestamp": "2026-07-30T01:56:12.786Z",
+    "timeOffsetMs": 1919813,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 53,
+    "balance": 870,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -130,
+    "payload": {
+      "choice": "RED",
+      "success": false,
+      "cardDisplay": "♠️ 黑桃",
+      "actualColor": "BLACK",
+      "previousWinAmount": 10,
+      "newWinAmount": 0
+    }
+  },
+  {
+    "eventId": "evt_1785376573652_05rs",
+    "timestamp": "2026-07-30T01:56:13.652Z",
+    "timeOffsetMs": 1920679,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 53,
+    "balance": 870,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -130,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376574136_e2bl",
+    "timestamp": "2026-07-30T01:56:14.136Z",
+    "timeOffsetMs": 1921163,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 54,
+    "balance": 855,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -145,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 5,
+      "netChange": -15,
+      "winningLinesCount": 1,
+      "winningLines": [
+        {
+          "lineIndex": 10,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785376575128_5a53",
+    "timestamp": "2026-07-30T01:56:15.128Z",
+    "timeOffsetMs": 1922155,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 54,
+    "balance": 860,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -140,
+    "payload": {
+      "choice": "RED",
+      "success": true,
+      "cardDisplay": "♥️ 紅心",
+      "actualColor": "RED",
+      "previousWinAmount": 5,
+      "newWinAmount": 10
+    }
+  },
+  {
+    "eventId": "evt_1785376577206_pzur",
+    "timestamp": "2026-07-30T01:56:17.206Z",
+    "timeOffsetMs": 1924233,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 54,
+    "balance": 850,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -150,
+    "payload": {
+      "choice": "RED",
+      "success": false,
+      "cardDisplay": "♠️ 黑桃",
+      "actualColor": "BLACK",
+      "previousWinAmount": 10,
+      "newWinAmount": 0
+    }
+  },
+  {
+    "eventId": "evt_1785376578042_hyt7",
+    "timestamp": "2026-07-30T01:56:18.042Z",
+    "timeOffsetMs": 1925069,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 54,
+    "balance": 850,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -150,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376578528_tv4k",
+    "timestamp": "2026-07-30T01:56:18.528Z",
+    "timeOffsetMs": 1925555,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 55,
+    "balance": 830,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -170,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785376579413_m09f",
+    "timestamp": "2026-07-30T01:56:19.413Z",
+    "timeOffsetMs": 1926440,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 55,
+    "balance": 830,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -170,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376579906_owsj",
+    "timestamp": "2026-07-30T01:56:19.906Z",
+    "timeOffsetMs": 1926933,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 56,
+    "balance": 820,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -180,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 10,
+      "netChange": -10,
+      "winningLinesCount": 2,
+      "winningLines": [
+        {
+          "lineIndex": 5,
+          "symbolId": "ORANGE",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 6,
+          "symbolId": "ORANGE",
+          "matchCount": 3,
+          "winAmount": 5
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785376580874_b4rr",
+    "timestamp": "2026-07-30T01:56:20.874Z",
+    "timeOffsetMs": 1927901,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 56,
+    "balance": 830,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -170,
+    "payload": {
+      "choice": "RED",
+      "success": true,
+      "cardDisplay": "♥️ 紅心",
+      "actualColor": "RED",
+      "previousWinAmount": 10,
+      "newWinAmount": 20
+    }
+  },
+  {
+    "eventId": "evt_1785376581957_rjux",
+    "timestamp": "2026-07-30T01:56:21.957Z",
+    "timeOffsetMs": 1928984,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 56,
+    "balance": 830,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -170,
+    "payload": {
+      "choice": "TAKE_WIN",
+      "winAmount": 20
+    }
+  },
+  {
+    "eventId": "evt_1785376582638_sr1u",
+    "timestamp": "2026-07-30T01:56:22.638Z",
+    "timeOffsetMs": 1929665,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 56,
+    "balance": 830,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -170,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376583121_8db6",
+    "timestamp": "2026-07-30T01:56:23.121Z",
+    "timeOffsetMs": 1930148,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 57,
+    "balance": 810,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -190,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785376583738_ee9b",
+    "timestamp": "2026-07-30T01:56:23.738Z",
+    "timeOffsetMs": 1930765,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 57,
+    "balance": 810,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -190,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376584226_pbww",
+    "timestamp": "2026-07-30T01:56:24.226Z",
+    "timeOffsetMs": 1931253,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 58,
+    "balance": 790,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -210,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785376584746_tm68",
+    "timestamp": "2026-07-30T01:56:24.746Z",
+    "timeOffsetMs": 1931773,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 58,
+    "balance": 790,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -210,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376585230_ctpr",
+    "timestamp": "2026-07-30T01:56:25.230Z",
+    "timeOffsetMs": 1932257,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 59,
+    "balance": 770,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -230,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785376585735_c6t8",
+    "timestamp": "2026-07-30T01:56:25.735Z",
+    "timeOffsetMs": 1932762,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 59,
+    "balance": 770,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -230,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376586225_tura",
+    "timestamp": "2026-07-30T01:56:26.225Z",
+    "timeOffsetMs": 1933252,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 60,
+    "balance": 770,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -230,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 20,
+      "netChange": 0,
+      "winningLinesCount": 4,
+      "winningLines": [
+        {
+          "lineIndex": 2,
+          "symbolId": "ORANGE",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 3,
+          "symbolId": "ORANGE",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 12,
+          "symbolId": "ORANGE",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 19,
+          "symbolId": "ORANGE",
+          "matchCount": 3,
+          "winAmount": 5
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785376587884_cjyx",
+    "timestamp": "2026-07-30T01:56:27.884Z",
+    "timeOffsetMs": 1934911,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 60,
+    "balance": 790,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -210,
+    "payload": {
+      "choice": "RED",
+      "success": true,
+      "cardDisplay": "♥️ 紅心",
+      "actualColor": "RED",
+      "previousWinAmount": 20,
+      "newWinAmount": 40
+    }
+  },
+  {
+    "eventId": "evt_1785376589310_288o",
+    "timestamp": "2026-07-30T01:56:29.310Z",
+    "timeOffsetMs": 1936337,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 60,
+    "balance": 790,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -210,
+    "payload": {
+      "choice": "TAKE_WIN",
+      "winAmount": 40
+    }
+  },
+  {
+    "eventId": "evt_1785376590088_f3ys",
+    "timestamp": "2026-07-30T01:56:30.088Z",
+    "timeOffsetMs": 1937115,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 60,
+    "balance": 790,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -210,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376590580_n2rx",
+    "timestamp": "2026-07-30T01:56:30.580Z",
+    "timeOffsetMs": 1937607,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 61,
+    "balance": 785,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -215,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 15,
+      "netChange": -5,
+      "winningLinesCount": 1,
+      "winningLines": [
+        {
+          "lineIndex": 17,
+          "symbolId": "BELL",
+          "matchCount": 3,
+          "winAmount": 15
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785376592502_3ww2",
+    "timestamp": "2026-07-30T01:56:32.502Z",
+    "timeOffsetMs": 1939529,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 61,
+    "balance": 800,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -200,
+    "payload": {
+      "choice": "RED",
+      "success": true,
+      "cardDisplay": "♥️ 紅心",
+      "actualColor": "RED",
+      "previousWinAmount": 15,
+      "newWinAmount": 30
+    }
+  },
+  {
+    "eventId": "evt_1785376593512_pubg",
+    "timestamp": "2026-07-30T01:56:33.512Z",
+    "timeOffsetMs": 1940539,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 61,
+    "balance": 800,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -200,
+    "payload": {
+      "choice": "TAKE_WIN",
+      "winAmount": 30
+    }
+  },
+  {
+    "eventId": "evt_1785376594187_hl0s",
+    "timestamp": "2026-07-30T01:56:34.187Z",
+    "timeOffsetMs": 1941214,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 61,
+    "balance": 800,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -200,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785376594674_2jgs",
+    "timestamp": "2026-07-30T01:56:34.674Z",
+    "timeOffsetMs": 1941701,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 62,
+    "balance": 805,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -195,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 25,
+      "netChange": 5,
+      "winningLinesCount": 3,
+      "winningLines": [
+        {
+          "lineIndex": 6,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 7,
+          "symbolId": "ORANGE",
+          "matchCount": 4,
+          "winAmount": 15
+        },
+        {
+          "lineIndex": 13,
+          "symbolId": "ORANGE",
+          "matchCount": 3,
+          "winAmount": 5
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785376596340_luee",
+    "timestamp": "2026-07-30T01:56:36.340Z",
+    "timeOffsetMs": 1943367,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 62,
+    "balance": 830,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -170,
+    "payload": {
+      "choice": "RED",
+      "success": true,
+      "cardDisplay": "♥️ 紅心",
+      "actualColor": "RED",
+      "previousWinAmount": 25,
+      "newWinAmount": 50
+    }
+  },
+  {
+    "eventId": "evt_1785376598089_y1tf",
+    "timestamp": "2026-07-30T01:56:38.089Z",
+    "timeOffsetMs": 1945116,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 62,
+    "balance": 880,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -120,
+    "payload": {
+      "choice": "RED",
+      "success": true,
+      "cardDisplay": "♥️ 紅心",
+      "actualColor": "RED",
+      "previousWinAmount": 50,
+      "newWinAmount": 100
+    }
+  },
+  {
+    "eventId": "evt_1785376599292_us2k",
+    "timestamp": "2026-07-30T01:56:39.292Z",
+    "timeOffsetMs": 1946319,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 62,
+    "balance": 880,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -120,
+    "payload": {
+      "choice": "TAKE_WIN",
+      "winAmount": 100
+    }
+  },
+  {
+    "eventId": "evt_1785412155845_nq43",
+    "timestamp": "2026-07-30T11:49:15.845Z",
+    "timeOffsetMs": 37502872,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 62,
+    "balance": 880,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -120,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785412156337_3vf8",
+    "timestamp": "2026-07-30T11:49:16.337Z",
+    "timeOffsetMs": 37503364,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 63,
+    "balance": 860,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -140,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785412157831_4kzd",
+    "timestamp": "2026-07-30T11:49:17.831Z",
+    "timeOffsetMs": 37504858,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 63,
+    "balance": 860,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -140,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785412158322_ecla",
+    "timestamp": "2026-07-30T11:49:18.322Z",
+    "timeOffsetMs": 37505349,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 64,
+    "balance": 1060,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 60,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 220,
+      "netChange": 200,
+      "winningLinesCount": 5,
+      "winningLines": [
+        {
+          "lineIndex": 3,
+          "symbolId": "BELL",
+          "matchCount": 4,
+          "winAmount": 50
+        },
+        {
+          "lineIndex": 4,
+          "symbolId": "BELL",
+          "matchCount": 4,
+          "winAmount": 50
+        },
+        {
+          "lineIndex": 10,
+          "symbolId": "LEMON",
+          "matchCount": 4,
+          "winAmount": 20
+        },
+        {
+          "lineIndex": 11,
+          "symbolId": "BELL",
+          "matchCount": 4,
+          "winAmount": 50
+        },
+        {
+          "lineIndex": 12,
+          "symbolId": "BELL",
+          "matchCount": 4,
+          "winAmount": 50
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785412160875_5s3l",
+    "timestamp": "2026-07-30T11:49:20.875Z",
+    "timeOffsetMs": 37507902,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 64,
+    "balance": 1280,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 280,
+    "payload": {
+      "choice": "RED",
+      "success": true,
+      "cardDisplay": "♥️ 紅心",
+      "actualColor": "RED",
+      "previousWinAmount": 220,
+      "newWinAmount": 440
+    }
+  },
+  {
+    "eventId": "evt_1785412164347_e56v",
+    "timestamp": "2026-07-30T11:49:24.347Z",
+    "timeOffsetMs": 37511374,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 64,
+    "balance": 840,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -160,
+    "payload": {
+      "choice": "RED",
+      "success": false,
+      "cardDisplay": "♠️ 黑桃",
+      "actualColor": "BLACK",
+      "previousWinAmount": 440,
+      "newWinAmount": 0
+    }
+  },
+  {
+    "eventId": "evt_1785412168425_8woy",
+    "timestamp": "2026-07-30T11:49:28.425Z",
+    "timeOffsetMs": 37515452,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 64,
+    "balance": 840,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -160,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785412168922_nh0d",
+    "timestamp": "2026-07-30T11:49:28.922Z",
+    "timeOffsetMs": 37515949,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 65,
+    "balance": 820,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -180,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785412169517_a8r1",
+    "timestamp": "2026-07-30T11:49:29.517Z",
+    "timeOffsetMs": 37516544,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 65,
+    "balance": 820,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -180,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785412170008_j1ul",
+    "timestamp": "2026-07-30T11:49:30.008Z",
+    "timeOffsetMs": 37517035,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 66,
+    "balance": 850,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -150,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 50,
+      "netChange": 30,
+      "winningLinesCount": 4,
+      "winningLines": [
+        {
+          "lineIndex": 1,
+          "symbolId": "CHERRY",
+          "matchCount": 3,
+          "winAmount": 10
+        },
+        {
+          "lineIndex": 4,
+          "symbolId": "BELL",
+          "matchCount": 3,
+          "winAmount": 15
+        },
+        {
+          "lineIndex": 5,
+          "symbolId": "LEMON",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 9,
+          "symbolId": "LEMON",
+          "matchCount": 4,
+          "winAmount": 20
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785412171313_yl57",
+    "timestamp": "2026-07-30T11:49:31.313Z",
+    "timeOffsetMs": 37518340,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 66,
+    "balance": 900,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -100,
+    "payload": {
+      "choice": "RED",
+      "success": true,
+      "cardDisplay": "♥️ 紅心",
+      "actualColor": "RED",
+      "previousWinAmount": 50,
+      "newWinAmount": 100
+    }
+  },
+  {
+    "eventId": "evt_1785412172579_7bm7",
+    "timestamp": "2026-07-30T11:49:32.579Z",
+    "timeOffsetMs": 37519606,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 66,
+    "balance": 900,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -100,
+    "payload": {
+      "choice": "TAKE_WIN",
+      "winAmount": 100
+    }
+  },
+  {
+    "eventId": "evt_1785412173383_tcnd",
+    "timestamp": "2026-07-30T11:49:33.383Z",
+    "timeOffsetMs": 37520410,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 66,
+    "balance": 900,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -100,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785412173871_vx6j",
+    "timestamp": "2026-07-30T11:49:33.871Z",
+    "timeOffsetMs": 37520898,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 67,
+    "balance": 910,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -90,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 30,
+      "netChange": 10,
+      "winningLinesCount": 3,
+      "winningLines": [
+        {
+          "lineIndex": 5,
+          "symbolId": "CHERRY",
+          "matchCount": 3,
+          "winAmount": 10
+        },
+        {
+          "lineIndex": 15,
+          "symbolId": "CHERRY",
+          "matchCount": 3,
+          "winAmount": 10
+        },
+        {
+          "lineIndex": 16,
+          "symbolId": "CHERRY",
+          "matchCount": 3,
+          "winAmount": 10
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785412175249_wn20",
+    "timestamp": "2026-07-30T11:49:35.249Z",
+    "timeOffsetMs": 37522276,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 67,
+    "balance": 880,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -120,
+    "payload": {
+      "choice": "RED",
+      "success": false,
+      "cardDisplay": "♠️ 黑桃",
+      "actualColor": "BLACK",
+      "previousWinAmount": 30,
+      "newWinAmount": 0
+    }
+  },
+  {
+    "eventId": "evt_1785412176083_z3ef",
+    "timestamp": "2026-07-30T11:49:36.083Z",
+    "timeOffsetMs": 37523110,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 67,
+    "balance": 880,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -120,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785412176570_06r7",
+    "timestamp": "2026-07-30T11:49:36.570Z",
+    "timeOffsetMs": 37523597,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 68,
+    "balance": 860,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -140,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785412177113_g54r",
+    "timestamp": "2026-07-30T11:49:37.113Z",
+    "timeOffsetMs": 37524140,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 68,
+    "balance": 860,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -140,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785412177610_67wm",
+    "timestamp": "2026-07-30T11:49:37.610Z",
+    "timeOffsetMs": 37524637,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 69,
+    "balance": 840,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -160,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785412178177_5dxf",
+    "timestamp": "2026-07-30T11:49:38.177Z",
+    "timeOffsetMs": 37525204,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 69,
+    "balance": 840,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -160,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785412178666_61fj",
+    "timestamp": "2026-07-30T11:49:38.666Z",
+    "timeOffsetMs": 37525693,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 70,
+    "balance": 820,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -180,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785412179383_nfla",
+    "timestamp": "2026-07-30T11:49:39.383Z",
+    "timeOffsetMs": 37526410,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 70,
+    "balance": 820,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -180,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785412179867_ehab",
+    "timestamp": "2026-07-30T11:49:39.867Z",
+    "timeOffsetMs": 37526894,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 71,
+    "balance": 800,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -200,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785412180549_p7yk",
+    "timestamp": "2026-07-30T11:49:40.549Z",
+    "timeOffsetMs": 37527576,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 71,
+    "balance": 800,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -200,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785412181047_ti7x",
+    "timestamp": "2026-07-30T11:49:41.047Z",
+    "timeOffsetMs": 37528074,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 72,
+    "balance": 790,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -210,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 10,
+      "netChange": -10,
+      "winningLinesCount": 2,
+      "winningLines": [
+        {
+          "lineIndex": 6,
+          "symbolId": "ORANGE",
+          "matchCount": 3,
+          "winAmount": 5
+        },
+        {
+          "lineIndex": 19,
+          "symbolId": "ORANGE",
+          "matchCount": 3,
+          "winAmount": 5
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785412182515_kl2d",
+    "timestamp": "2026-07-30T11:49:42.515Z",
+    "timeOffsetMs": 37529542,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 72,
+    "balance": 790,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -210,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785412183004_jhs9",
+    "timestamp": "2026-07-30T11:49:43.004Z",
+    "timeOffsetMs": 37530031,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 73,
+    "balance": 775,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -225,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 5,
+      "netChange": -15,
+      "winningLinesCount": 1,
+      "winningLines": [
+        {
+          "lineIndex": 18,
+          "symbolId": "ORANGE",
+          "matchCount": 3,
+          "winAmount": 5
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785412184933_zxjj",
+    "timestamp": "2026-07-30T11:49:44.933Z",
+    "timeOffsetMs": 37531960,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 73,
+    "balance": 775,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -225,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785412185421_xeiq",
+    "timestamp": "2026-07-30T11:49:45.421Z",
+    "timeOffsetMs": 37532448,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 74,
+    "balance": 755,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -245,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785412186755_nz8m",
+    "timestamp": "2026-07-30T11:49:46.755Z",
+    "timeOffsetMs": 37533782,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 74,
+    "balance": 755,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -245,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785412187238_pt4k",
+    "timestamp": "2026-07-30T11:49:47.238Z",
+    "timeOffsetMs": 37534265,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 75,
+    "balance": 735,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -265,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785412187932_zzxx",
+    "timestamp": "2026-07-30T11:49:47.932Z",
+    "timeOffsetMs": 37534959,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 75,
+    "balance": 735,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -265,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785412188415_f5vk",
+    "timestamp": "2026-07-30T11:49:48.415Z",
+    "timeOffsetMs": 37535442,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 76,
+    "balance": 715,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -285,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 0,
+      "netChange": -20,
+      "winningLinesCount": 0,
+      "winningLines": []
+    }
+  },
+  {
+    "eventId": "evt_1785412188907_fb09",
+    "timestamp": "2026-07-30T11:49:48.907Z",
+    "timeOffsetMs": 37535934,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 76,
+    "balance": 715,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -285,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785412189393_i25q",
+    "timestamp": "2026-07-30T11:49:49.393Z",
+    "timeOffsetMs": 37536420,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 77,
+    "balance": 710,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -290,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 15,
+      "netChange": -5,
+      "winningLinesCount": 1,
+      "winningLines": [
+        {
+          "lineIndex": 11,
+          "symbolId": "ORANGE",
+          "matchCount": 4,
+          "winAmount": 15
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785412191383_9m4m",
+    "timestamp": "2026-07-30T11:49:51.383Z",
+    "timeOffsetMs": 37538410,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 77,
+    "balance": 710,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -290,
+    "payload": {
+      "choice": "TAKE_WIN",
+      "winAmount": 15
+    }
+  },
+  {
+    "eventId": "evt_1785412192019_pend",
+    "timestamp": "2026-07-30T11:49:52.019Z",
+    "timeOffsetMs": 37539046,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 77,
+    "balance": 710,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -290,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785412192504_wbwm",
+    "timestamp": "2026-07-30T11:49:52.504Z",
+    "timeOffsetMs": 37539531,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 78,
+    "balance": 710,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -290,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 20,
+      "netChange": 0,
+      "winningLinesCount": 2,
+      "winningLines": [
+        {
+          "lineIndex": 5,
+          "symbolId": "CHERRY",
+          "matchCount": 3,
+          "winAmount": 10
+        },
+        {
+          "lineIndex": 18,
+          "symbolId": "CHERRY",
+          "matchCount": 3,
+          "winAmount": 10
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785412194458_dou4",
+    "timestamp": "2026-07-30T11:49:54.458Z",
+    "timeOffsetMs": 37541485,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 78,
+    "balance": 730,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -270,
+    "payload": {
+      "choice": "RED",
+      "success": true,
+      "cardDisplay": "♥️ 紅心",
+      "actualColor": "RED",
+      "previousWinAmount": 20,
+      "newWinAmount": 40
+    }
+  },
+  {
+    "eventId": "evt_1785412195995_4kju",
+    "timestamp": "2026-07-30T11:49:55.995Z",
+    "timeOffsetMs": 37543022,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 78,
+    "balance": 690,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -310,
+    "payload": {
+      "choice": "RED",
+      "success": false,
+      "cardDisplay": "♠️ 黑桃",
+      "actualColor": "BLACK",
+      "previousWinAmount": 40,
+      "newWinAmount": 0
+    }
+  },
+  {
+    "eventId": "evt_1785412196877_6l1q",
+    "timestamp": "2026-07-30T11:49:56.877Z",
+    "timeOffsetMs": 37543904,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_INITIATED",
+    "spinCount": 78,
+    "balance": 690,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -310,
+    "payload": {
+      "betPerLine": 1,
+      "totalBet": 20,
+      "isAutoSpin": false
+    }
+  },
+  {
+    "eventId": "evt_1785412197364_ldpj",
+    "timestamp": "2026-07-30T11:49:57.364Z",
+    "timeOffsetMs": 37544391,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "SPIN_RESULT",
+    "spinCount": 79,
+    "balance": 790,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -210,
+    "payload": {
+      "totalBet": 20,
+      "totalWin": 120,
+      "netChange": 100,
+      "winningLinesCount": 3,
+      "winningLines": [
+        {
+          "lineIndex": 0,
+          "symbolId": "CHERRY",
+          "matchCount": 3,
+          "winAmount": 10
+        },
+        {
+          "lineIndex": 9,
+          "symbolId": "CHERRY",
+          "matchCount": 5,
+          "winAmount": 100
+        },
+        {
+          "lineIndex": 14,
+          "symbolId": "CHERRY",
+          "matchCount": 3,
+          "winAmount": 10
+        }
+      ]
+    }
+  },
+  {
+    "eventId": "evt_1785412198683_smua",
+    "timestamp": "2026-07-30T11:49:58.683Z",
+    "timeOffsetMs": 37545710,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 79,
+    "balance": 910,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": -90,
+    "payload": {
+      "choice": "RED",
+      "success": true,
+      "cardDisplay": "♥️ 紅心",
+      "actualColor": "RED",
+      "previousWinAmount": 120,
+      "newWinAmount": 240
+    }
+  },
+  {
+    "eventId": "evt_1785412200211_zydl",
+    "timestamp": "2026-07-30T11:50:00.211Z",
+    "timeOffsetMs": 37547238,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 79,
+    "balance": 1150,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 150,
+    "payload": {
+      "choice": "RED",
+      "success": true,
+      "cardDisplay": "♥️ 紅心",
+      "actualColor": "RED",
+      "previousWinAmount": 240,
+      "newWinAmount": 480
+    }
+  },
+  {
+    "eventId": "evt_1785412201933_ha4t",
+    "timestamp": "2026-07-30T11:50:01.933Z",
+    "timeOffsetMs": 37548960,
+    "sessionId": "sess_ms6tyywd_klche",
+    "mbtiGroup": "HUMAN",
+    "variant": "CONTROL",
+    "eventType": "GAMBLE_DECISION",
+    "spinCount": 79,
+    "balance": 1150,
+    "betPerLine": 1,
+    "totalBet": 20,
+    "watermark": 150,
+    "payload": {
+      "choice": "TAKE_WIN",
+      "winAmount": 480
+    }
+  }
+]
