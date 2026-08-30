@@ -34,7 +34,7 @@ body {
 
 .app-container {
     width: 100%;
-    max-width: 950px;
+    max-width: 1140px;
     background: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: 16px;
@@ -49,14 +49,22 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.2rem 2rem;
-    background: rgba(10, 12, 20, 0.8);
+    padding: 1rem 1.5rem;
+    background: rgba(10, 12, 20, 0.85);
     border-bottom: 1px solid var(--border-color);
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.logo-zone {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
 }
 
 .logo-zone h1 {
     font-family: var(--font-heading);
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     letter-spacing: 2px;
 }
 
@@ -78,18 +86,26 @@ body {
 
 .nav-tabs {
     display: flex;
-    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
 }
 
 .tab-btn {
-    background: transparent;
+    background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.1);
     color: var(--text-muted);
-    padding: 8px 16px;
+    padding: 7px 12px;
     border-radius: 8px;
     cursor: pointer;
-    font-size: 0.9rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap; /* 核心防線：按鈕文字絕不折行斷字 */
+    flex-shrink: 0;
     transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
 }
 
 .tab-btn:disabled {
@@ -102,6 +118,7 @@ body {
     border-color: var(--accent-neon-cyan);
     color: var(--accent-neon-cyan);
     font-weight: bold;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
 }
 
 /* Slot Game Container */
@@ -1767,10 +1784,13 @@ button, .tab-btn, .btn-action, .btn-spin, .ctrl-btn, .btn-gamble {
     }
 
     .nav-tabs {
+        display: flex;
+        flex-wrap: nowrap;
         overflow-x: auto;
-        padding-bottom: 4px;
+        padding-bottom: 6px;
         scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
+        gap: 6px;
     }
 
     .nav-tabs::-webkit-scrollbar {
@@ -1778,9 +1798,10 @@ button, .tab-btn, .btn-action, .btn-spin, .ctrl-btn, .btn-gamble {
     }
 
     .tab-btn {
-        padding: 6px 12px;
-        font-size: 0.8rem;
+        padding: 6px 11px;
+        font-size: 0.78rem;
         white-space: nowrap;
+        flex-shrink: 0;
     }
 
     .slot-container {
