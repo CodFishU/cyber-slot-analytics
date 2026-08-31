@@ -467,7 +467,7 @@ class TelemetryLogger {
 const MBTI_PROFILES = {
     ESTP: {
         id: 'ESTP',
-        name: 'ESTP (激進冒險型)',
+        name: '激進冒險型',
         title: '極限挑戰者 / 高風險玩家',
         avatar: '⚡',
         color: '#ff0055',
@@ -480,7 +480,7 @@ const MBTI_PROFILES = {
     },
     ISTJ: {
         id: 'ISTJ',
-        name: 'ISTJ (嚴謹保守型)',
+        name: '嚴謹保守型',
         title: '紀律守護者 / 風控工程師',
         avatar: '🛡️',
         color: '#00f0ff',
@@ -493,7 +493,7 @@ const MBTI_PROFILES = {
     },
     ENFP: {
         id: 'ENFP',
-        name: 'ENFP (隨性追勝型)',
+        name: '隨性追勝型',
         title: '直覺冒險家 / 順勢加碼者',
         avatar: '🌊',
         color: '#ffb700',
@@ -506,7 +506,7 @@ const MBTI_PROFILES = {
     },
     INTJ: {
         id: 'INTJ',
-        name: 'INTJ (理性策略型)',
+        name: '理性策略型',
         title: '冷酷戰略家 / 動態比率注碼',
         avatar: '🎯',
         color: '#a855f7',
@@ -3661,7 +3661,7 @@ function updateSimProfileCard(profileKey) {
     if (!profile) return;
 
     simBotAvatar.textContent = profile.avatar;
-    simBotName.textContent = profile.name;
+    simBotName.textContent = `${profile.id} (${profile.name})`;
     simBotTitle.textContent = profile.title;
     simBotDesc.textContent = profile.description;
 
@@ -3878,9 +3878,12 @@ function renderComparisonTable(results) {
         const roiColor = roiNum >= 0 ? '#00ff88' : '#ff0055';
         const roiSign = roiNum >= 0 ? '+' : '';
 
+        const profileName = MBTI_PROFILES[r.mbtiType] ? MBTI_PROFILES[r.mbtiType].name : '';
+        const displayName = profileName ? `${r.mbtiType} (${profileName})` : r.mbtiType;
+
         return `
             <tr>
-                <td><strong>${r.avatar} ${r.mbtiType}</strong></td>
+                <td><strong>${r.avatar} ${displayName}</strong></td>
                 <td>${r.spinsExecuted} 局</td>
                 <td style="font-family:var(--font-heading); color:var(--accent-gold);">$${r.finalBalance.toLocaleString()}</td>
                 <td style="font-family:var(--font-code); color:${roiColor}; font-weight:bold;">${roiSign}${r.roi}%</td>

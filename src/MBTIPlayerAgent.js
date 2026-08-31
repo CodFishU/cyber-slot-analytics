@@ -6,7 +6,7 @@
 export const MBTI_PROFILES = {
     ESTP: {
         id: 'ESTP',
-        name: 'ESTP (激進冒險型)',
+        name: '激進冒險型',
         title: '極限挑戰者 / 高風險玩家',
         avatar: '⚡',
         color: '#ff0055',
@@ -19,7 +19,7 @@ export const MBTI_PROFILES = {
     },
     ISTJ: {
         id: 'ISTJ',
-        name: 'ISTJ (嚴謹保守型)',
+        name: '嚴謹保守型',
         title: '紀律守護者 / 風控工程師',
         avatar: '🛡️',
         color: '#00f0ff',
@@ -32,7 +32,7 @@ export const MBTI_PROFILES = {
     },
     ENFP: {
         id: 'ENFP',
-        name: 'ENFP (隨性追勝型)',
+        name: '隨性追勝型',
         title: '直覺冒險家 / 順勢加碼者',
         avatar: '🌊',
         color: '#ffb700',
@@ -45,7 +45,7 @@ export const MBTI_PROFILES = {
     },
     INTJ: {
         id: 'INTJ',
-        name: 'INTJ (理性策略型)',
+        name: '理性策略型',
         title: '冷酷戰略家 / 動態比率注碼',
         avatar: '🎯',
         color: '#a855f7',

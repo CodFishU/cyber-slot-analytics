@@ -674,7 +674,7 @@ function updateSimProfileCard(profileKey) {
     if (!profile) return;
 
     simBotAvatar.textContent = profile.avatar;
-    simBotName.textContent = profile.name;
+    simBotName.textContent = `${profile.id} (${profile.name})`;
     simBotTitle.textContent = profile.title;
     simBotDesc.textContent = profile.description;
 
@@ -891,9 +891,12 @@ function renderComparisonTable(results) {
         const roiColor = roiNum >= 0 ? '#00ff88' : '#ff0055';
         const roiSign = roiNum >= 0 ? '+' : '';
 
+        const profileName = MBTI_PROFILES[r.mbtiType] ? MBTI_PROFILES[r.mbtiType].name : '';
+        const displayName = profileName ? `${r.mbtiType} (${profileName})` : r.mbtiType;
+
         return `
             <tr>
-                <td><strong>${r.avatar} ${r.mbtiType}</strong></td>
+                <td><strong>${r.avatar} ${displayName}</strong></td>
                 <td>${r.spinsExecuted} 局</td>
                 <td style="font-family:var(--font-heading); color:var(--accent-gold);">$${r.finalBalance.toLocaleString()}</td>
                 <td style="font-family:var(--font-code); color:${roiColor}; font-weight:bold;">${roiSign}${r.roi}%</td>
