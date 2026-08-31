@@ -92,7 +92,12 @@
                                 <h3>📊 4 大 MBTI 人格莊家營運指標 (Seaborn 1x3 獨立子圖分佈)</h3>
                                 <span class="chart-note">Subplots: 1. 莊家淨收益率 % (House Net Margin) | 2. 玩家籌碼清盤率 (95% CI) | 3. Gamble 莊家勝率 %</span>
                             </div>
-                            <div style="display:flex; align-items:center; gap:8px;">
+                            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                <div class="segmented-control" id="exec-view-segmented">
+                                    <button class="seg-btn active" data-view="all" id="btn-seg-all" title="同時顯示背景歷史數據雲與前景本次發光光點">🔘 疊加對照</button>
+                                    <button class="seg-btn" data-view="current" id="btn-seg-current" title="僅顯示本次基準測試之發光光點">⚡ 僅看本次</button>
+                                    <button class="seg-btn" data-view="history" id="btn-seg-history" title="僅顯示歷史大數據池之散點分佈">📚 僅看歷史</button>
+                                </div>
                                 <span id="exec-pool-status" class="badge-event badge-session" style="font-size:0.75rem; padding:4px 8px;">📊 累計數據池: N=60 樣本</span>
                                 <button id="btn-exec-clear-pool" class="btn-action red" style="padding:3px 8px; font-size:0.75rem;">🗑️ 清空大數據池</button>
                             </div>

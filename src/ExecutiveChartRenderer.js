@@ -25,15 +25,13 @@ export class ExecutiveChartRenderer {
     }
 
     /**
-     * 繪製 4 大 MBTI 人格全方位績效指標直方圖 (ROI %, 破產率 %, Gamble 勝率 %)
-     */
-    /**
      * 繪製 4 大 MBTI 人格全方位統計圖 (1x3 Subplots Layout, 參考 Seaborn 統計視覺化)
-     * Subplot 1: 淨 ROI % 密度與分佈 (sns.violinplot + inner quartile)
-     * Subplot 2: 破產率 % (95% CI 風控區間 PointPlot)
-     * Subplot 3: Gamble 勝率 % 分佈與期望值 (sns.boxplot + showmeans)
+     * 支援 Layered Dot Plot (相同半徑 dot plot + 歷史灰點背景雲 + 前景霓虹發光焦點)
+     * Subplot 1: 莊家淨收益率 % (House Net Margin % 分佈與中位數)
+     * Subplot 2: 玩家籌碼清盤率 % (Player Depletion Rate, 95% CI 風控區間)
+     * Subplot 3: Gamble 莊家勝率 % (House Gamble Win Rate 分佈與期望值)
      */
-    static renderMBTIRadarBarChart(canvas, mbtiMatrix) {
+    static renderMBTIRadarBarChart(canvas, mbtiMatrix, viewMode = 'all') {
         const setup = this.setupCanvas(canvas);
         if (!setup) return;
         const { ctx, width, height } = setup;
@@ -50,13 +48,14 @@ export class ExecutiveChartRenderer {
 
         // 定義 Seaborn 風格專屬調色盤 (ESTP: #FF1744, ISTJ: #00E5FF, ENFP: #00E676, INTJ: #D500F9)
         const palette = {
-            ESTP: { color: '#FF1744', name: 'ESTP 激進', glow: 'rgba(255, 23, 68, 0.4)' },
-            ISTJ: { color: '#00E5FF', name: 'ISTJ 嚴謹', glow: 'rgba(0, 229, 255, 0.4)' },
-            ENFP: { color: '#00E676', name: 'ENFP 隨性', glow: 'rgba(0, 230, 118, 0.4)' },
-            INTJ: { color: '#D500F9', name: 'INTJ 理性', glow: 'rgba(213, 0, 249, 0.4)' }
+            ESTP: { color: '#FF1744', name: 'ESTP 激進', glow: 'rgba(255, 23, 68, 0.6)' },
+            ISTJ: { color: '#00E5FF', name: 'ISTJ 嚴謹', glow: 'rgba(0, 229, 255, 0.6)' },
+            ENFP: { color: '#00E676', name: 'ENFP 隨性', glow: 'rgba(0, 230, 118, 0.6)' },
+            INTJ: { color: '#D500F9', name: 'INTJ 理性', glow: 'rgba(213, 0, 249, 0.6)' }
         };
 
         const botKeys = ['ESTP', 'ISTJ', 'ENFP', 'INTJ'];
+        const dotRadius = 3.5; // 固定相同半徑，遵循視覺編碼單一原則
 
         // Layout: 1x3 獨立子圖佈局
         const outerPadding = { top: 40, right: 20, bottom: 45, left: 45 };
@@ -112,7 +111,7 @@ export class ExecutiveChartRenderer {
                 }
             }
 
-            // 4. 基準水平虛线
+            // 4. 基準水平虛線
             if (sp.zeroLine) {
                 const zeroY = spBottom - ((0 - sp.minY) / (sp.maxY - sp.minY)) * subplotH;
                 ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
@@ -141,6 +140,7 @@ export class ExecutiveChartRenderer {
                 const item = mbtiMatrix.find(m => m.mbtiType === key) || {};
                 const pColor = palette[key] ? palette[key].color : '#ffffff';
                 const pGlow = palette[key] ? palette[key].glow : 'rgba(255,255,255,0.2)';
+                const samples = item.historicalSamples || [];
 
                 // X 軸標籤 (人格 Key)
                 ctx.fillStyle = pColor;
@@ -150,39 +150,62 @@ export class ExecutiveChartRenderer {
 
                 if (sp.id === 'houseMargin') {
                     // --- Subplot 1: 莊家淨收益率 % (House Margin = - Player ROI) ---
-                    const playerRoi = parseFloat(item.roi || 0);
-                    const houseMarginVal = -playerRoi;
-                    const valClamped = Math.max(sp.minY, Math.min(sp.maxY, houseMarginVal));
-                    const yPos = spBottom - ((valClamped - sp.minY) / (sp.maxY - sp.minY)) * subplotH;
                     const zeroY = spBottom - ((0 - sp.minY) / (sp.maxY - sp.minY)) * subplotH;
 
-                    // 小提琴密度波浪 (Violin Body)
-                    const violinW = botStep * 0.38;
-                    ctx.fillStyle = pGlow;
-                    ctx.beginPath();
-                    ctx.ellipse(xCenter, (yPos + zeroY) / 2, violinW, Math.abs(zeroY - yPos) / 2 + 6, 0, 0, Math.PI * 2);
-                    ctx.fill();
+                    // A. 歷史大數據散點雲 (Historical Dot Cloud) - 半徑相同，低飽和淡灰
+                    if ((viewMode === 'all' || viewMode === 'history') && samples.length > 0) {
+                        samples.forEach((s, sIdx) => {
+                            const val = -parseFloat(s.roi || 0);
+                            const valClamped = Math.max(sp.minY, Math.min(sp.maxY, val));
+                            const yDot = spBottom - ((valClamped - sp.minY) / (sp.maxY - sp.minY)) * subplotH;
+                            const jitter = Math.sin(sIdx * 13.37 + bIdx * 42.19) * (botStep * 0.35);
 
-                    // 箱體 (Inner Quartile Box)
-                    const boxW = 8;
-                    const boxH = Math.max(6, Math.abs(zeroY - yPos));
-                    const boxY = Math.min(zeroY, yPos);
-                    ctx.fillStyle = pColor;
-                    ctx.fillRect(xCenter - boxW / 2, boxY, boxW, boxH);
+                            ctx.fillStyle = 'rgba(148, 163, 184, 0.3)';
+                            ctx.beginPath();
+                            ctx.arc(xCenter + jitter, yDot, dotRadius, 0, Math.PI * 2);
+                            ctx.fill();
+                        });
 
-                    // 中位數刻度 (Quartile Line)
-                    ctx.strokeStyle = '#ffffff';
-                    ctx.lineWidth = 2;
-                    ctx.beginPath();
-                    ctx.moveTo(xCenter - boxW / 2 - 2, yPos);
-                    ctx.lineTo(xCenter + boxW / 2 + 2, yPos);
-                    ctx.stroke();
+                        // 歷史中位數標記線 (Median Bar)
+                        const medianVal = -parseFloat(item.medianROI || item.roi || 0);
+                        const yMedian = spBottom - ((Math.max(sp.minY, Math.min(sp.maxY, medianVal)) - sp.minY) / (sp.maxY - sp.minY)) * subplotH;
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+                        ctx.lineWidth = 1.5;
+                        ctx.setLineDash([3, 3]);
+                        ctx.beginPath();
+                        ctx.moveTo(xCenter - 10, yMedian);
+                        ctx.lineTo(xCenter + 10, yMedian);
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+                    }
 
-                    // 數據標籤
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = 'bold 10px "Fira Code", monospace';
-                    const sign = houseMarginVal >= 0 ? '+' : '';
-                    ctx.fillText(`${sign}${Math.round(houseMarginVal)}%`, xCenter, yPos < zeroY ? yPos - 8 : yPos + 14);
+                    // B. 本次最新測試光點 (Current Run Focus) - 相同半徑，高飽和霓虹外發光 + 頂層渲染
+                    if (viewMode === 'all' || viewMode === 'current') {
+                        const latestVal = item.latestRun ? -parseFloat(item.latestRun.roi) : -parseFloat(item.roi || 0);
+                        const valClamped = Math.max(sp.minY, Math.min(sp.maxY, latestVal));
+                        const yPos = spBottom - ((valClamped - sp.minY) / (sp.maxY - sp.minY)) * subplotH;
+
+                        // 霓虹發光外圈
+                        ctx.shadowColor = pColor;
+                        ctx.shadowBlur = 10;
+                        ctx.fillStyle = pColor;
+                        ctx.beginPath();
+                        ctx.arc(xCenter, yPos, dotRadius, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.shadowBlur = 0;
+
+                        // 純白核心高亮
+                        ctx.fillStyle = '#ffffff';
+                        ctx.beginPath();
+                        ctx.arc(xCenter, yPos, 1.2, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // 數值標籤
+                        ctx.fillStyle = '#ffffff';
+                        ctx.font = 'bold 10px "Fira Code", monospace';
+                        const sign = latestVal >= 0 ? '+' : '';
+                        ctx.fillText(`${sign}${Math.round(latestVal)}%`, xCenter, yPos < zeroY ? yPos - 8 : yPos + 14);
+                    }
 
                 } else if (sp.id === 'bankrupt') {
                     // --- Subplot 2: 玩家籌碼清盤率 PointPlot + 95% CI 風控棒 ---
@@ -213,19 +236,42 @@ export class ExecutiveChartRenderer {
                     ctx.lineTo(xCenter + capW, yCiBot);
                     ctx.stroke();
 
-                    // 點估計標記 (Point Marker)
-                    ctx.fillStyle = pColor;
-                    ctx.shadowColor = pGlow;
-                    ctx.shadowBlur = 8;
-                    ctx.beginPath();
-                    ctx.arc(xCenter, yPoint, 5, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.shadowBlur = 0;
+                    // A. 歷史大數據散點雲 (Historical Dot Cloud)
+                    if ((viewMode === 'all' || viewMode === 'history') && samples.length > 0) {
+                        samples.forEach((s, sIdx) => {
+                            const depVal = s.isBankrupt ? 100 : 0;
+                            const yDot = spBottom - ((depVal - sp.minY) / (sp.maxY - sp.minY)) * subplotH;
+                            const jitterX = Math.sin(sIdx * 11.19 + bIdx * 37.81) * (botStep * 0.3);
+                            const jitterY = Math.cos(sIdx * 7.7) * 3;
 
-                    // 數值標記
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = 'bold 10px "Fira Code", monospace';
-                    ctx.fillText(`${Math.round(bankruptRate)}%`, xCenter, yCiTop - 6);
+                            ctx.fillStyle = 'rgba(148, 163, 184, 0.28)';
+                            ctx.beginPath();
+                            ctx.arc(xCenter + jitterX, yDot + jitterY, dotRadius, 0, Math.PI * 2);
+                            ctx.fill();
+                        });
+                    }
+
+                    // B. 本次最新測試光點 (Current Run Focus) - 相同半徑 + 霓虹發光
+                    if (viewMode === 'all' || viewMode === 'current') {
+                        ctx.fillStyle = pColor;
+                        ctx.shadowColor = pColor;
+                        ctx.shadowBlur = 10;
+                        ctx.beginPath();
+                        ctx.arc(xCenter, yPoint, dotRadius, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.shadowBlur = 0;
+
+                        // 純白核心高亮
+                        ctx.fillStyle = '#ffffff';
+                        ctx.beginPath();
+                        ctx.arc(xCenter, yPoint, 1.2, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // 數值標記
+                        ctx.fillStyle = '#ffffff';
+                        ctx.font = 'bold 10px "Fira Code", monospace';
+                        ctx.fillText(`${Math.round(bankruptRate)}%`, xCenter, yCiTop - 6);
+                    }
 
                 } else if (sp.id === 'gamble') {
                     // --- Subplot 3: Gamble 莊家勝率 (House Gamble Win Rate = 100 - Player Win Rate) ---
@@ -239,34 +285,69 @@ export class ExecutiveChartRenderer {
                     const boxH = 22;
                     const boxY = yCenter - boxH / 2;
 
-                    ctx.fillStyle = pGlow;
-                    ctx.strokeStyle = pColor;
-                    ctx.lineWidth = 1.5;
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+                    ctx.lineWidth = 1;
                     ctx.fillRect(xCenter - boxW / 2, boxY, boxW, boxH);
                     ctx.strokeRect(xCenter - boxW / 2, boxY, boxW, boxH);
 
                     // 中位線 (Median Line)
                     ctx.strokeStyle = '#ffffff';
-                    ctx.lineWidth = 2;
+                    ctx.lineWidth = 1.5;
                     ctx.beginPath();
                     ctx.moveTo(xCenter - boxW / 2, yCenter);
                     ctx.lineTo(xCenter + boxW / 2, yCenter);
                     ctx.stroke();
 
-                    // 均值標記菱形 (Diamond Mean Marker showmeans=True)
-                    ctx.fillStyle = '#ffd700';
-                    ctx.beginPath();
-                    ctx.moveTo(xCenter, yCenter - 5);
-                    ctx.lineTo(xCenter + 5, yCenter);
-                    ctx.lineTo(xCenter, yCenter + 5);
-                    ctx.lineTo(xCenter - 5, yCenter);
-                    ctx.closePath();
-                    ctx.fill();
+                    // A. 歷史大數據散點雲 (Historical Dot Cloud)
+                    if ((viewMode === 'all' || viewMode === 'history') && samples.length > 0) {
+                        samples.forEach((s, sIdx) => {
+                            const gRate = 100 - parseFloat(s.gambleWinRate !== undefined ? s.gambleWinRate : 50);
+                            const valClamped = Math.max(sp.minY, Math.min(sp.maxY, gRate));
+                            const yDot = spBottom - ((valClamped - sp.minY) / (sp.maxY - sp.minY)) * subplotH;
+                            const jitter = Math.sin(sIdx * 14.83 + bIdx * 51.13) * (botStep * 0.32);
 
-                    // 數值標記
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = 'bold 10px "Fira Code", monospace';
-                    ctx.fillText(`${Math.round(houseWinRate)}%`, xCenter, boxY - 6);
+                            ctx.fillStyle = 'rgba(148, 163, 184, 0.3)';
+                            ctx.beginPath();
+                            ctx.arc(xCenter + jitter, yDot, dotRadius, 0, Math.PI * 2);
+                            ctx.fill();
+                        });
+                    }
+
+                    // B. 本次最新測試光點 (Current Run Focus) - 相同半徑 + 霓虹發光
+                    if (viewMode === 'all' || viewMode === 'current') {
+                        const latestGamble = item.latestRun ? (100 - parseFloat(item.latestRun.gambleWinRate || 50)) : houseWinRate;
+                        const yLatest = spBottom - ((Math.max(sp.minY, Math.min(sp.maxY, latestGamble)) - sp.minY) / (sp.maxY - sp.minY)) * subplotH;
+
+                        ctx.fillStyle = pColor;
+                        ctx.shadowColor = pColor;
+                        ctx.shadowBlur = 10;
+                        ctx.beginPath();
+                        ctx.arc(xCenter, yLatest, dotRadius, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.shadowBlur = 0;
+
+                        // 純白核心高亮
+                        ctx.fillStyle = '#ffffff';
+                        ctx.beginPath();
+                        ctx.arc(xCenter, yLatest, 1.2, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // 均值標記菱形 (Diamond Mean Marker)
+                        ctx.fillStyle = '#ffd700';
+                        ctx.beginPath();
+                        ctx.moveTo(xCenter, yLatest - 4);
+                        ctx.lineTo(xCenter + 4, yLatest);
+                        ctx.lineTo(xCenter, yLatest + 4);
+                        ctx.lineTo(xCenter - 4, yLatest);
+                        ctx.closePath();
+                        ctx.fill();
+
+                        // 數值標記
+                        ctx.fillStyle = '#ffffff';
+                        ctx.font = 'bold 10px "Fira Code", monospace';
+                        ctx.fillText(`${Math.round(latestGamble)}%`, xCenter, boxY - 6);
+                    }
                 }
             });
         });

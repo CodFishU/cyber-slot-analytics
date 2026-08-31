@@ -76,6 +76,7 @@ let isAutoSpinning = false;
 let autoSpinTimer = null;
 let isSpinning = false;
 let currentWinAmount = 0;
+let execChartViewMode = 'all'; // 'all' | 'current' | 'history'
 
 // 記錄 SESSION_START
 telemetry.logEvent('SESSION_START', {
@@ -1323,7 +1324,7 @@ function renderExecUI() {
         }
 
         // 2. Canvas 圖表
-        ExecutiveChartRenderer.renderMBTIRadarBarChart(canvasExecMbti, mbtiMatrix);
+        ExecutiveChartRenderer.renderMBTIRadarBarChart(canvasExecMbti, mbtiMatrix, execChartViewMode);
         ExecutiveChartRenderer.renderSystemRevenueStream(canvasExecStream, telemetry.logs);
 
         // 3. MBTI 莊家營收與風控貢獻對比表格
@@ -1469,6 +1470,17 @@ if (btnExecClearPool) {
         renderExecUI();
     });
 }
+
+// 📊 圖表視圖模式切換 (疊加 / 僅看本次 / 僅看歷史)
+const segBtns = document.querySelectorAll('#exec-view-segmented .seg-btn');
+segBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        segBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        execChartViewMode = btn.getAttribute('data-view') || 'all';
+        renderExecUI();
+    });
+});
 
 // 簡易 Markdown 轉換為 HTML 格式化函式
 function renderMarkdownToHTML(md) {

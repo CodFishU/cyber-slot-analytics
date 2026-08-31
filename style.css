@@ -1398,6 +1398,42 @@ body {
     height: 320px;
 }
 
+/* 3-State View Segmented Control */
+.segmented-control {
+    display: inline-flex;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    border-radius: 6px;
+    padding: 2px;
+    gap: 2px;
+}
+
+.seg-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.seg-btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.seg-btn.active {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.3), rgba(0, 136, 255, 0.3));
+    color: var(--accent-neon-cyan);
+    font-weight: 700;
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+    border: 1px solid rgba(0, 240, 255, 0.4);
+}
+
 @media (max-width: 800px) {
     .exec-charts-grid {
         grid-template-columns: 1fr;

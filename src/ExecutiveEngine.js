@@ -259,8 +259,19 @@ export class ExecutiveEngine {
             const meanGambleWinRate = gambleWinRateArray.reduce((a, b) => a + b, 0) / n;
             const medianGambleWinRate = gambleWinRateArray[Math.floor(n / 2)];
 
-            const avgFinalBalance = Math.round(samples.reduce((a, b) => a + b.finalBalance, 0) / n);
-            const avgSpins = Math.round(samples.reduce((a, b) => a + b.spinsExecuted, 0) / n);
+            const latestRun = (multiBotResults && multiBotResults[key]) ? {
+                roi: parseFloat(multiBotResults[key].roi),
+                finalBalance: multiBotResults[key].finalBalance,
+                isBankrupt: multiBotResults[key].finalBalance <= 0,
+                gambleWinRate: parseFloat(multiBotResults[key].gambleWinRate),
+                spinsExecuted: multiBotResults[key].spinsExecuted
+            } : (samples.length > 0 ? {
+                roi: samples[samples.length - 1].roi,
+                finalBalance: samples[samples.length - 1].finalBalance,
+                isBankrupt: samples[samples.length - 1].isBankrupt,
+                gambleWinRate: samples[samples.length - 1].gambleWinRate,
+                spinsExecuted: samples[samples.length - 1].spinsExecuted
+            } : null);
 
             return {
                 mbtiType: key,
@@ -286,7 +297,9 @@ export class ExecutiveEngine {
                 ci95Lower: parseFloat(ci95Lower.toFixed(1)),
                 ci95Upper: parseFloat(ci95Upper.toFixed(1)),
                 meanGambleWinRate: parseFloat(meanGambleWinRate.toFixed(1)),
-                medianGambleWinRate: parseFloat(medianGambleWinRate.toFixed(1))
+                medianGambleWinRate: parseFloat(medianGambleWinRate.toFixed(1)),
+                latestRun,
+                historicalSamples: samples
             };
         });
     }
