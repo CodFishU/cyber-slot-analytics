@@ -2308,6 +2308,9 @@ class ExecutiveEngine {
             const meanGambleWinRate = gambleWinRateArray.reduce((a, b) => a + b, 0) / n;
             const medianGambleWinRate = gambleWinRateArray[Math.floor(n / 2)];
 
+            const avgFinalBalance = Math.round(samples.reduce((a, b) => a + (b.finalBalance || 0), 0) / n);
+            const avgSpins = Math.round(samples.reduce((a, b) => a + (b.spinsExecuted || 100), 0) / n);
+
             const latestRun = (multiBotResults && multiBotResults[key]) ? {
                 roi: parseFloat(multiBotResults[key].roi),
                 finalBalance: multiBotResults[key].finalBalance,
