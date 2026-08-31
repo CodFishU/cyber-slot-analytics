@@ -2044,8 +2044,28 @@ class ExecutiveEngine {
         this.telemetry = telemetryLogger;
         this.simEngine = simEngine;
         this.abTestingEngine = abTestingEngine;
-        this.lastBenchmarkReport = null;
+        this.lastBenchmarkReport = this.loadLastBenchmarkReport();
         this.globalPool = this.loadGlobalPool();
+    }
+
+    loadLastBenchmarkReport() {
+        try {
+            const raw = localStorage.getItem('cyberslot_last_benchmark_report');
+            return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+            console.error('Failed to load last benchmark report from localStorage:', e);
+            return null;
+        }
+    }
+
+    saveLastBenchmarkReport() {
+        try {
+            if (this.lastBenchmarkReport) {
+                localStorage.setItem('cyberslot_last_benchmark_report', JSON.stringify(this.lastBenchmarkReport));
+            }
+        } catch (e) {
+            console.error('Failed to save last benchmark report to localStorage:', e);
+        }
     }
 
     /**
@@ -2104,7 +2124,9 @@ class ExecutiveEngine {
 
     clearGlobalPool() {
         this.globalPool = [];
+        this.lastBenchmarkReport = null;
         localStorage.removeItem('cyberslot_mbti_global_pool');
+        localStorage.removeItem('cyberslot_last_benchmark_report');
         this.globalPool = this.generateSeedGlobalPool();
         this.saveGlobalPool();
     }
@@ -2403,6 +2425,7 @@ class ExecutiveEngine {
         };
 
         this.lastBenchmarkReport = benchmarkReport;
+        this.saveLastBenchmarkReport();
         updateProgress(100, '✅ 全系統基準測試順利完成！');
 
         return benchmarkReport;
