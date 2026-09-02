@@ -1648,7 +1648,13 @@ function renderCloudStatusUI(status) {
     }
 
     if (diagLatency) {
-        diagLatency.textContent = `延遲: ~${status.latencyMs}ms (Ping 正常)`;
+        if (status.isConnected) {
+            diagLatency.textContent = `延遲: ~${status.latencyMs}ms (Ping 正常)`;
+            diagLatency.style.color = 'var(--text-muted)';
+        } else {
+            diagLatency.textContent = status.errorReason || '請確認是否已在 Firebase Console 建立 Firestore Database';
+            diagLatency.style.color = '#ff0055';
+        }
     }
 
     if (diagUploaded) {

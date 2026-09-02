@@ -452,21 +452,44 @@ export class CloudDataLakeEngine {
      */
     async pingCloud() {
         const start = Date.now();
+        this.lastErrorReason = null;
+
         if (this.mode === 'live' && this.db) {
             try {
-                await this.db.collection('aggregates').doc('overview').get({ source: 'server' });
-                this.latencyMs = Date.now() - start;
+                const doc = await this.db.collection('aggregates').doc('overview').get();
+                this.latencyMs = Math.max(5, Date.now() - start);
                 this.isConnected = true;
+                this.lastErrorReason = null;
+
+                if (!doc.exists) {
+                    await this.seedFirestoreOverview();
+                }
             } catch (e) {
+                console.warn('[CloudDataLake] Ping 失敗原因:', e);
                 this.latencyMs = 0;
                 this.isConnected = false;
+                
+                const errCode = e.code || '';
+                const errMsg = e.message || '';
+
+                if (errCode === 'not-found' || errMsg.includes('does not exist')) {
+                    this.lastErrorReason = '尚未在 Firebase Console 建立 Firestore Database。請先點擊「建立資料庫」！';
+                } else if (errCode === 'permission-denied' || errMsg.includes('Missing or insufficient permissions')) {
+                    this.lastErrorReason = 'Firestore 安全規則阻擋讀取。請至 Firebase Console -> Rules 貼上 firestore.rules 或啟用測試模式！';
+                } else if (errCode === 'unavailable' || errMsg.includes('offline')) {
+                    this.lastErrorReason = '網路無法連線至 Google Firestore 伺服器，或資料庫剛建立仍在佈署中。';
+                } else {
+                    this.lastErrorReason = errMsg || '連線失敗';
+                }
             }
         } else {
             this.latencyMs = 2; // 本地模擬延遲 ~2ms
             this.isConnected = true;
+            this.lastErrorReason = null;
         }
+
         this.notifyStatusChange();
-        return { isConnected: this.isConnected, latencyMs: this.latencyMs };
+        return { isConnected: this.isConnected, latencyMs: this.latencyMs, error: this.lastErrorReason };
     }
 
     /**
@@ -543,9 +566,10 @@ export class CloudDataLakeEngine {
             isCustomConfig: isCustom,
             isConnected: this.isConnected,
             latencyMs: this.latencyMs,
+            errorReason: this.lastErrorReason,
             pendingQueueCount: this.pendingQueue.length,
             totalUploaded: this.totalUploadedEvents,
-            projectId: isCustom ? config.projectId : 'cyberslot-analytics-demo (Mock / Fallback)'
+            projectId: isCustom ? config.projectId : (config ? config.projectId : 'cyber-slot-analytics')
         };
     }
 
