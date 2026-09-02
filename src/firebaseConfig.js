@@ -3,14 +3,15 @@
  * 支援「自定義 Firebase 專案憑證 (LocalStorage 持久化)」與「展示/離線 Mock 數據湖模式」無縫切換。
  */
 
-// 預設示範配置 (若使用者尚未設定專屬 Firebase，可作為佔位或測試用)
+// 專案預設 Firebase 配置 (cyber-slot-analytics)
 export const DEFAULT_FIREBASE_CONFIG = {
-    apiKey: "AIzaSyCYBER_SLOT_DEMO_KEY_PLACEHOLDER_2026",
-    authDomain: "cyberslot-analytics-demo.firebaseapp.com",
-    projectId: "cyberslot-analytics-demo",
-    storageBucket: "cyberslot-analytics-demo.appspot.com",
-    messagingSenderId: "102938475612",
-    appId: "1:102938475612:web:a1b2c3d4e5f6a7b8c9d0e1"
+    apiKey: "AIzaSyAddl2P_U2pPQdOWJzU1QUz2VSlPaztOqM",
+    authDomain: "cyber-slot-analytics.firebaseapp.com",
+    projectId: "cyber-slot-analytics",
+    storageBucket: "cyber-slot-analytics.firebasestorage.app",
+    messagingSenderId: "208095963958",
+    appId: "1:208095963958:web:e8af9224b0a0dcd41ae197",
+    measurementId: "G-LPZQTQFN4N"
 };
 
 const STORAGE_KEY_FIREBASE_CONFIG = 'cyberslot_custom_firebase_config';
@@ -87,7 +88,7 @@ export function getCloudMode() {
     if (saved === 'live' || saved === 'mock') {
         return saved;
     }
-    return isCustomFirebaseConfigured() ? 'live' : 'mock';
+    return 'live';
 }
 
 /**
