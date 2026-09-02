@@ -39,11 +39,17 @@
                         <h2>👑 高階大數據總覽儀表板 (Executive Dashboard)</h2>
                         <p class="exec-subtitle">全系統即時營收 KPI、MBTI 策略矩陣、A/B 實驗勝率與高階決策分析</p>
                     </div>
-                    <div class="exec-datasource-toggle">
-                        <span class="source-label">數據來源 (Data Source):</span>
-                        <div class="segmented-control">
-                            <button id="btn-source-cloud" class="seg-btn active" title="調閱跨裝置全球雲端即時聚合大數據">🌐 全球雲端數據湖</button>
-                            <button id="btn-source-local" class="seg-btn" title="僅調閱當前本機單一瀏覽器 Session 數據">💾 本地裝置數據</button>
+                    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                        <button id="exec-cloud-pill" class="exec-cloud-pill" title="點擊檢視/設定 Firebase Firestore 雲端數據湖">
+                            <span class="status-led led-green" id="exec-led-dot"></span>
+                            <span id="exec-cloud-status-text">雲端數據湖: 連線中...</span>
+                        </button>
+                        <div class="exec-datasource-toggle">
+                            <span class="source-label">數據來源:</span>
+                            <div class="segmented-control">
+                                <button id="btn-source-cloud" class="seg-btn active" title="調閱跨裝置全球雲端即時聚合大數據">🌐 全球雲端</button>
+                                <button id="btn-source-local" class="seg-btn" title="僅調閱當前本機單一瀏覽器 Session 數據">💾 本地數據</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -56,20 +62,6 @@
                         <button id="btn-exec-export-json" class="btn-action purple">📥 匯出系統數據包 (JSON)</button>
                         <button id="btn-exec-export-csv" class="btn-action yellow">📥 匯出綜合報表 (CSV)</button>
                         <button id="btn-exec-refresh" class="btn-action cyan">🔄 刷新儀表板</button>
-                    </div>
-                </div>
-
-                <!-- 全球即時大數據動態牆 (Global Live Activity Feed) -->
-                <div class="global-live-feed-card">
-                    <div class="live-feed-header">
-                        <div class="live-feed-title">
-                            <span class="live-feed-dot pulse"></span>
-                            <h4>🌐 全球即時遙測動態串流 (Global Live Telemetry Stream)</h4>
-                        </div>
-                        <span id="live-feed-sync-time" class="live-sync-time">🟢 實時監聽中 (Live onSnapshot)</span>
-                    </div>
-                    <div class="live-feed-container" id="global-live-feed-list">
-                        <div class="live-feed-item placeholder">正在連接雲端數據湖串流...</div>
                     </div>
                 </div>
 

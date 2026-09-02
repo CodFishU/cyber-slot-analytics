@@ -5575,6 +5575,10 @@ if (btnSourceCloud && btnSourceLocal) {
     });
 }
 
+const execCloudPill = document.getElementById('exec-cloud-pill');
+const execLedDot = document.getElementById('exec-led-dot');
+const execCloudStatusText = document.getElementById('exec-cloud-status-text');
+
 // 雲端數據湖狀態渲染
 function renderCloudStatusUI(status) {
     if (!status) return;
@@ -5586,6 +5590,21 @@ function renderCloudStatusUI(status) {
         } else {
             headerCloudStatus.textContent = '🌐 展示數據湖 (Mock)';
             headerCloudStatus.style.color = '#00f0ff';
+        }
+    }
+
+    if (execCloudStatusText && execLedDot) {
+        if (status.mode === 'live') {
+            if (status.isConnected) {
+                execLedDot.className = 'status-led led-green';
+                execCloudStatusText.textContent = `雲端數據湖: 🟢 連線正常 (${status.latencyMs}ms)`;
+            } else {
+                execLedDot.className = 'status-led led-red';
+                execCloudStatusText.textContent = '雲端數據湖: 🔴 離線中';
+            }
+        } else {
+            execLedDot.className = 'status-led led-yellow';
+            execCloudStatusText.textContent = '數據湖模式: 🌐 本地展示';
         }
     }
 
@@ -5716,18 +5735,24 @@ function getMaskedConfigString(cfg, mask = true) {
     return JSON.stringify(cloned, null, 2);
 }
 
+const openCloudModal = () => {
+    cloudConfigModal.classList.remove('hidden');
+    if (customFirebaseConfigInput) {
+        const currentCfg = getFirebaseConfig();
+        isKeyMasked = true;
+        if (btnToggleKeyMask) btnToggleKeyMask.textContent = '👁️ 顯示完整 Key';
+        customFirebaseConfigInput.value = getMaskedConfigString(currentCfg, isKeyMasked);
+    }
+    cloudEngine.pingCloud();
+};
+
 // 雲端設定彈窗交互
 if (btnCloudModal && cloudConfigModal) {
-    btnCloudModal.addEventListener('click', () => {
-        cloudConfigModal.classList.remove('hidden');
-        if (customFirebaseConfigInput) {
-            const currentCfg = getFirebaseConfig();
-            isKeyMasked = true;
-            if (btnToggleKeyMask) btnToggleKeyMask.textContent = '👁️ 顯示完整 Key';
-            customFirebaseConfigInput.value = getMaskedConfigString(currentCfg, isKeyMasked);
-        }
-        cloudEngine.pingCloud();
-    });
+    btnCloudModal.addEventListener('click', openCloudModal);
+}
+
+if (execCloudPill && cloudConfigModal) {
+    execCloudPill.addEventListener('click', openCloudModal);
 }
 
 if (btnToggleKeyMask && customFirebaseConfigInput) {

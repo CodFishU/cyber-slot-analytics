@@ -1974,20 +1974,55 @@ button, .tab-btn, .btn-action, .btn-spin, .ctrl-btn, .btn-gamble {
     box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
 }
 
-.exec-datasource-toggle {
+.exec-cloud-pill {
+    background: rgba(13, 17, 23, 0.7);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    border-radius: 20px;
+    padding: 6px 14px;
     display: flex;
     align-items: center;
-    gap: 10px;
-    background: rgba(13, 17, 23, 0.6);
-    padding: 6px 12px;
-    border-radius: 8px;
-    border: 1px solid rgba(0, 240, 255, 0.2);
+    gap: 8px;
+    font-size: 0.8rem;
+    font-family: var(--font-code);
+    color: #c9d1d9;
+    cursor: pointer;
+    transition: all 0.25s ease;
 }
 
-.source-label {
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    font-family: var(--font-code);
+.exec-cloud-pill:hover {
+    background: rgba(0, 255, 136, 0.1);
+    border-color: #00ff88;
+    box-shadow: 0 0 12px rgba(0, 255, 136, 0.3);
+    transform: translateY(-1px);
+}
+
+.status-led {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.led-green {
+    background: #00ff88;
+    box-shadow: 0 0 8px #00ff88;
+    animation: ledPulse 2s infinite;
+}
+
+.led-yellow {
+    background: #ffd700;
+    box-shadow: 0 0 8px #ffd700;
+}
+
+.led-red {
+    background: #ff0055;
+    box-shadow: 0 0 8px #ff0055;
+}
+
+@keyframes ledPulse {
+    0% { transform: scale(0.9); opacity: 0.7; box-shadow: 0 0 4px #00ff88; }
+    50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 10px #00ff88; }
+    100% { transform: scale(0.9); opacity: 0.7; box-shadow: 0 0 4px #00ff88; }
 }
 
 /* 全球即時大數據動態牆 (Global Live Activity Feed) */
