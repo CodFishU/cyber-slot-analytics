@@ -1,4 +1,6 @@
 import { SlotEngine, SYMBOLS } from './SlotEngine.js';
+import { CloudDataLakeEngine } from './CloudDataLakeEngine.js';
+import { getFirebaseConfig, saveFirebaseConfig, resetFirebaseConfig, setCloudMode } from './firebaseConfig.js';
 import { TelemetryLogger } from './TelemetryLogger.js';
 import { SimulationEngine } from './SimulationEngine.js';
 import { MBTI_PROFILES } from './MBTIPlayerAgent.js';
@@ -7,12 +9,13 @@ import { ABChartRenderer } from './ABChartRenderer.js';
 import { ExecutiveEngine } from './ExecutiveEngine.js';
 import { ExecutiveChartRenderer } from './ExecutiveChartRenderer.js';
 
-// 初始化遊戲引擎與 Telemetry Logger
+// 初始化雲端遙測數據湖與遊戲引擎
+const cloudEngine = new CloudDataLakeEngine();
+const telemetry = new TelemetryLogger('cyberslot_telemetry_logs', cloudEngine);
 const engine = new SlotEngine(1000);
-const telemetry = new TelemetryLogger();
 const simEngine = new SimulationEngine(telemetry);
 const abEngine = new ABTestingEngine(telemetry);
-const execEngine = new ExecutiveEngine(telemetry, simEngine, abEngine);
+const execEngine = new ExecutiveEngine(telemetry, simEngine, abEngine, cloudEngine);
 
 // DOM 元素引用 - 導覽與分頁
 const tabExec = document.getElementById('tab-exec');
@@ -1574,6 +1577,252 @@ psychTabBtns.forEach(btn => {
     });
 });
 
+// ========================================================
+// ☁️ 雲端遙測數據湖 (Cloud Data Lake) UI 與事件監聽整合
+// ========================================================
+
+const btnCloudModal = document.getElementById('btn-cloud-modal');
+const headerCloudStatus = document.getElementById('header-cloud-status');
+const cloudConfigModal = document.getElementById('cloud-config-modal');
+const btnCloseCloudModal = document.getElementById('btn-close-cloud-modal');
+const btnCloseCloudModalBottom = document.getElementById('btn-close-cloud-modal-bottom');
+
+const diagMode = document.getElementById('diag-mode');
+const diagStatus = document.getElementById('diag-status');
+const diagLatency = document.getElementById('diag-latency');
+const diagUploaded = document.getElementById('diag-uploaded');
+const diagQueue = document.getElementById('diag-queue');
+const diagProjectId = document.getElementById('diag-project-id');
+
+const customFirebaseConfigInput = document.getElementById('custom-firebase-config-input');
+const btnSaveCloudConfig = document.getElementById('btn-save-cloud-config');
+const btnSwitchMockCloud = document.getElementById('btn-switch-mock-cloud');
+const btnResetCloudConfig = document.getElementById('btn-reset-cloud-config');
+const btnPingCloud = document.getElementById('btn-ping-cloud');
+
+const globalLiveFeedList = document.getElementById('global-live-feed-list');
+const liveFeedSyncTime = document.getElementById('live-feed-sync-time');
+
+const btnSourceCloud = document.getElementById('btn-source-cloud');
+const btnSourceLocal = document.getElementById('btn-source-local');
+
+// 數據來源切換 (Cloud Data Lake vs Local Device)
+if (btnSourceCloud && btnSourceLocal) {
+    btnSourceCloud.addEventListener('click', () => {
+        btnSourceCloud.classList.add('active');
+        btnSourceLocal.classList.remove('active');
+        execEngine.setDataSource('cloud');
+        renderExecUI();
+    });
+
+    btnSourceLocal.addEventListener('click', () => {
+        btnSourceLocal.classList.add('active');
+        btnSourceCloud.classList.remove('active');
+        execEngine.setDataSource('local');
+        renderExecUI();
+    });
+}
+
+// 雲端數據湖狀態渲染
+function renderCloudStatusUI(status) {
+    if (!status) return;
+
+    if (headerCloudStatus) {
+        if (status.mode === 'live') {
+            headerCloudStatus.textContent = status.isConnected ? '🟢 連線正常' : '🔴 斷線重試中';
+            headerCloudStatus.style.color = status.isConnected ? '#00ff88' : '#ff0055';
+        } else {
+            headerCloudStatus.textContent = '🌐 展示數據湖 (Mock)';
+            headerCloudStatus.style.color = '#00f0ff';
+        }
+    }
+
+    if (diagMode) {
+        diagMode.textContent = status.mode === 'live' ? '🔥 Firebase Firestore (Live)' : '🌐 智慧展示數據湖 (Mock Lake)';
+        diagMode.style.color = status.mode === 'live' ? 'var(--accent-gold)' : 'var(--accent-neon-cyan)';
+    }
+
+    if (diagStatus) {
+        diagStatus.textContent = status.isConnected ? '🟢 連線正常 (Connected)' : '🔴 未連線 (Offline)';
+        diagStatus.style.color = status.isConnected ? '#00ff88' : '#ff0055';
+    }
+
+    if (diagLatency) {
+        diagLatency.textContent = `延遲: ~${status.latencyMs}ms (Ping 正常)`;
+    }
+
+    if (diagUploaded) {
+        diagUploaded.textContent = `${(status.totalUploaded || 0).toLocaleString()} 筆`;
+    }
+
+    if (diagQueue) {
+        diagQueue.textContent = `緩衝佇列: ${status.pendingQueueCount || 0} 筆待發送`;
+    }
+
+    if (diagProjectId) {
+        diagProjectId.textContent = status.projectId;
+    }
+}
+
+// 全球即時動態牆渲染
+function renderLiveFeed(events) {
+    if (!globalLiveFeedList || !Array.isArray(events) || events.length === 0) return;
+
+    if (liveFeedSyncTime) {
+        const timeStr = new Date().toLocaleTimeString();
+        liveFeedSyncTime.textContent = `🟢 實時更新 (${timeStr})`;
+    }
+
+    globalLiveFeedList.innerHTML = events.slice(0, 12).map(evt => {
+        const payload = evt.payload || {};
+        let itemClass = 'live-feed-item';
+        let text = '';
+
+        if (evt.eventType === 'SPIN_RESULT') {
+            const win = payload.totalWin || 0;
+            const bet = payload.totalBet || evt.totalBet || 20;
+            const isBot = evt.isBot || payload.isBot;
+            const actor = isBot ? `🤖 ${payload.botType || evt.mbtiGroup || 'Bot'}` : `🎮 玩家`;
+
+            if (win >= bet * 10) {
+                itemClass += ' big-win';
+                text = `💥 ${actor} 狂中大獎 $${win.toLocaleString()} (${(win / bet).toFixed(1)}x)`;
+            } else if (win > 0) {
+                itemClass += ' win';
+                text = `💰 ${actor} 贏得 $${win.toLocaleString()}`;
+            } else if (payload.nearMiss) {
+                text = `👀 ${actor} 近似大獎 (Near-Miss)`;
+            } else {
+                text = `🎰 ${actor} 旋轉下注 $${bet}`;
+            }
+        } else if (evt.eventType === 'GAMBLE_DECISION') {
+            if (payload.success) {
+                itemClass += ' big-win';
+                text = `⚡ 猜牌翻倍成功! 贏得 $${(payload.wonAmount || 0).toLocaleString()}`;
+            } else {
+                text = `🎲 雙倍博弈扣款 $${payload.stakedAmount || 0}`;
+            }
+        } else if (evt.eventType === 'SESSION_START') {
+            text = `🚀 全新連線加入 (${payload.screenResolution || 'Online'})`;
+        } else if (evt.eventType === 'AB_EXPERIMENT_COMPLETED') {
+            itemClass += ' big-win';
+            text = `📊 蒙地卡羅 A/B 實驗完成: ${payload.winner || 'Finished'}`;
+        } else {
+            text = `📜 記錄事件 ${evt.eventType}`;
+        }
+
+        const timeAgo = Math.max(0, Math.round((Date.now() - new Date(evt.timestamp).getTime()) / 1000));
+        const timeText = timeAgo < 60 ? `${timeAgo}s 前` : `${Math.round(timeAgo / 60)}m 前`;
+
+        return `
+            <div class="${itemClass}">
+                <span>${text}</span>
+                <span style="opacity:0.6; font-size:0.68rem;">[${timeText}]</span>
+            </div>
+        `;
+    }).join('');
+}
+
+// 訂閱雲端數據湖即時串流
+cloudEngine.subscribeStatus(renderCloudStatusUI);
+cloudEngine.subscribeLiveFeed(renderLiveFeed);
+cloudEngine.subscribeOverview(() => {
+    if (execSection && !execSection.classList.contains('hidden')) {
+        renderExecUI();
+    }
+});
+
+// 雲端設定彈窗交互
+if (btnCloudModal && cloudConfigModal) {
+    btnCloudModal.addEventListener('click', () => {
+        cloudConfigModal.classList.remove('hidden');
+        if (customFirebaseConfigInput) {
+            const currentCfg = getFirebaseConfig();
+            customFirebaseConfigInput.value = JSON.stringify(currentCfg, null, 2);
+        }
+        cloudEngine.pingCloud();
+    });
+}
+
+if (btnCloseCloudModal && cloudConfigModal) {
+    btnCloseCloudModal.addEventListener('click', () => {
+        cloudConfigModal.classList.add('hidden');
+    });
+}
+
+if (btnCloseCloudModalBottom && cloudConfigModal) {
+    btnCloseCloudModalBottom.addEventListener('click', () => {
+        cloudConfigModal.classList.add('hidden');
+    });
+}
+
+if (cloudConfigModal) {
+    cloudConfigModal.addEventListener('click', (e) => {
+        if (e.target === cloudConfigModal) {
+            cloudConfigModal.classList.add('hidden');
+        }
+    });
+}
+
+// 儲存自定義 Firebase
+if (btnSaveCloudConfig) {
+    btnSaveCloudConfig.addEventListener('click', async () => {
+        try {
+            const raw = customFirebaseConfigInput.value;
+            const res = saveFirebaseConfig(raw);
+            if (!res.success) {
+                alert(`⚠️ 設定格式錯誤：${res.error}`);
+                return;
+            }
+            alert('✅ Firebase 配置已成功儲存！正在重新連線至雲端數據湖...');
+            await cloudEngine.init();
+            renderExecUI();
+        } catch (err) {
+            alert(`⚠️ 儲存失敗：${err.message || err}`);
+        }
+    });
+}
+
+// 切換為 Mock 數據湖
+if (btnSwitchMockCloud) {
+    btnSwitchMockCloud.addEventListener('click', () => {
+        setCloudMode('mock');
+        cloudEngine.initMockMode();
+        cloudEngine.notifyStatusChange();
+        renderExecUI();
+        alert('🌐 已切換為「智慧展示數據湖 (Mock Lake & BroadcastChannel)」模式！');
+    });
+}
+
+// 清除設定恢復預設
+if (btnResetCloudConfig) {
+    btnResetCloudConfig.addEventListener('click', () => {
+        if (confirm('確定要清除自定義 Firebase 憑證並恢復預設展示模式嗎？')) {
+            resetFirebaseConfig();
+            cloudEngine.initMockMode();
+            if (customFirebaseConfigInput) {
+                customFirebaseConfigInput.value = JSON.stringify(getFirebaseConfig(), null, 2);
+            }
+            renderExecUI();
+            alert('🗑️ 已重設為預設展示配置。');
+        }
+    });
+}
+
+// Ping 測試
+if (btnPingCloud) {
+    btnPingCloud.addEventListener('click', async () => {
+        btnPingCloud.disabled = true;
+        btnPingCloud.textContent = '⏳ 測試中...';
+        const res = await cloudEngine.pingCloud();
+        btnPingCloud.disabled = false;
+        btnPingCloud.textContent = '⚡ 測試連線延遲 (Ping Test)';
+        alert(res.isConnected 
+            ? `🟢 連線成功！延遲: ~${res.latencyMs}ms (網路狀態極佳)` 
+            : `🔴 連線失敗：無法與 Firestore 建立連線，請檢查 API Key 或網路環境。`);
+    });
+}
+
 // 全局 ESC 鍵關閉彈窗
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -1588,6 +1837,9 @@ document.addEventListener('keydown', (e) => {
         }
         if (jsonModal && !jsonModal.classList.contains('hidden')) {
             jsonModal.classList.add('hidden');
+        }
+        if (cloudConfigModal && !cloudConfigModal.classList.contains('hidden')) {
+            cloudConfigModal.classList.add('hidden');
         }
     }
 });

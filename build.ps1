@@ -1,4 +1,6 @@
 $files = @(
+    'src/firebaseConfig.js',
+    'src/CloudDataLakeEngine.js',
     'src/SlotEngine.js',
     'src/TelemetryLogger.js',
     'src/MBTIPlayerAgent.js',
@@ -19,7 +21,10 @@ foreach ($f in $files) {
     $content = [regex]::Replace($content, "export\s+class\s+", "class ")
     $content = [regex]::Replace($content, "export\s+const\s+", "const ")
     $content = [regex]::Replace($content, "export\s+let\s+", "let ")
+    $content = [regex]::Replace($content, "export\s+function\s+", "function ")
+    $content = [regex]::Replace($content, "export\s+async\s+function\s+", "async function ")
     $content = [regex]::Replace($content, "export\s+default\s+", "")
+    $content = [regex]::Replace($content, "(?m)^export\s+\{[^}]*\};?\r?\n", "")
     $bundle += $content + "`n`n"
 }
 

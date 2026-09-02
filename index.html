@@ -26,6 +26,7 @@
                 <button id="tab-sim" class="tab-btn">🤖 MBTI 模擬</button>
                 <button id="tab-ab" class="tab-btn">📊 A/B 數據儀表板</button>
                 <button id="btn-psych-modal" class="tab-btn glow-purple">🧠 行為心理學與 UX 策略</button>
+                <button id="btn-cloud-modal" class="tab-btn cloud-nav-btn glow-cyan" title="點擊設定 Firebase Firestore 雲端數據湖">☁️ 雲端數據湖: <span id="header-cloud-status">連線中</span></button>
             </nav>
         </header>
 
@@ -34,8 +35,17 @@
             <!-- 👑 總覽儀表板 (Executive Dashboard Section) -->
             <section id="exec-section" class="exec-container">
                 <div class="exec-header">
-                    <h2>👑 高階大數據總覽儀表板 (Executive Dashboard)</h2>
-                    <p class="exec-subtitle">全系統即時營收 KPI、MBTI 策略矩陣、A/B 實驗勝率與高階決策分析</p>
+                    <div>
+                        <h2>👑 高階大數據總覽儀表板 (Executive Dashboard)</h2>
+                        <p class="exec-subtitle">全系統即時營收 KPI、MBTI 策略矩陣、A/B 實驗勝率與高階決策分析</p>
+                    </div>
+                    <div class="exec-datasource-toggle">
+                        <span class="source-label">數據來源 (Data Source):</span>
+                        <div class="segmented-control">
+                            <button id="btn-source-cloud" class="seg-btn active" title="調閱跨裝置全球雲端即時聚合大數據">🌐 全球雲端數據湖</button>
+                            <button id="btn-source-local" class="seg-btn" title="僅調閱當前本機單一瀏覽器 Session 數據">💾 本地裝置數據</button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- 控制設定與一鍵 Benchmark 列 -->
@@ -46,6 +56,20 @@
                         <button id="btn-exec-export-json" class="btn-action purple">📥 匯出系統數據包 (JSON)</button>
                         <button id="btn-exec-export-csv" class="btn-action yellow">📥 匯出綜合報表 (CSV)</button>
                         <button id="btn-exec-refresh" class="btn-action cyan">🔄 刷新儀表板</button>
+                    </div>
+                </div>
+
+                <!-- 全球即時大數據動態牆 (Global Live Activity Feed) -->
+                <div class="global-live-feed-card">
+                    <div class="live-feed-header">
+                        <div class="live-feed-title">
+                            <span class="live-feed-dot pulse"></span>
+                            <h4>🌐 全球即時遙測動態串流 (Global Live Telemetry Stream)</h4>
+                        </div>
+                        <span id="live-feed-sync-time" class="live-sync-time">🟢 實時監聽中 (Live onSnapshot)</span>
+                    </div>
+                    <div class="live-feed-container" id="global-live-feed-list">
+                        <div class="live-feed-item placeholder">正在連接雲端數據湖串流...</div>
                     </div>
                 </div>
 
@@ -950,11 +974,75 @@
             </div>
         </div>
 
+        <!-- ☁️ 雲端遙測數據湖設定與資安管理彈窗 (Cloud Config & Diagnostics Modal) -->
+        <div id="cloud-config-modal" class="modal-backdrop hidden">
+            <div class="modal-container cyber-modal large-modal">
+                <div class="modal-header">
+                    <div class="header-title-wrap">
+                        <span class="modal-icon">☁️</span>
+                        <h2>Firebase Firestore 雲端遙測數據湖設定 (Cloud Data Lake)</h2>
+                    </div>
+                    <button id="btn-close-cloud-modal" class="btn-close">&times;</button>
+                </div>
+                <div class="modal-body cloud-modal-body">
+                    <!-- 數據湖連線狀態儀表板 -->
+                    <div class="cloud-diagnostics-grid">
+                        <div class="diag-card">
+                            <span class="diag-label">運行模式 (Mode)</span>
+                            <span id="diag-mode" class="diag-value neon-blue">🌐 智慧展示數據湖 (Mock Lake)</span>
+                            <span class="diag-sub">跨分頁 BroadcastChannel 即時連動</span>
+                        </div>
+                        <div class="diag-card">
+                            <span class="diag-label">連線狀態 (Connection)</span>
+                            <span id="diag-status" class="diag-value neon-green">🟢 連線正常 (Connected)</span>
+                            <span id="diag-latency" class="diag-sub">延遲: ~2ms (Ping)</span>
+                        </div>
+                        <div class="diag-card">
+                            <span class="diag-label">累積推送事件數</span>
+                            <span id="diag-uploaded" class="diag-value gold">0 筆</span>
+                            <span id="diag-queue" class="diag-sub">緩衝佇列: 0 筆待發送</span>
+                        </div>
+                        <div class="diag-card">
+                            <span class="diag-label">當前專案 Project ID</span>
+                            <span id="diag-project-id" class="diag-value pink">cyberslot-analytics-demo</span>
+                            <span class="diag-sub">安全規則: firestore.rules (啟用中)</span>
+                        </div>
+                    </div>
+
+                    <div class="cloud-instruction-box">
+                        <h3>💡 雲端數據湖雙軌運作機制 (Dual-Mode Architecture)</h3>
+                        <p>本系統採用 <strong>Firebase Firestore NoSQL</strong> 作為跨裝置即時大數據湖，具備 <code>Smart Event Batching (500ms / 25 筆)</code> 緩衝限流與 <code>FieldValue.increment</code> 全域原子聚合。</p>
+                        <p>若尚未綁定專屬 Firebase，系統會自動在<strong>智慧展示數據湖模式</strong>下運作（100% 離線可用且支援跨分頁廣播聯動）。若您已在 Firebase Console 建立專案，請將 <code>firebaseConfig</code> 貼在下方即可一秒切換為跨球即時雲端數據湖！</p>
+                    </div>
+
+                    <div class="cloud-config-form">
+                        <label for="custom-firebase-config-input"><strong>自定義 Firebase 專案配置 (JSON 格式):</strong></label>
+                        <textarea id="custom-firebase-config-input" class="cloud-json-input" placeholder='{\n  "apiKey": "AIzaSy...",\n  "authDomain": "your-project.firebaseapp.com",\n  "projectId": "your-project-id",\n  "storageBucket": "your-project.appspot.com",\n  "messagingSenderId": "...",\n  "appId": "1:...:web:..."\n}'></textarea>
+                    </div>
+
+                    <div class="cloud-actions-row">
+                        <button id="btn-save-cloud-config" class="btn-action green glow">💾 儲存並啟用真實 Firebase</button>
+                        <button id="btn-switch-mock-cloud" class="btn-action blue">🌐 切換為展示數據湖 (Mock Lake)</button>
+                        <button id="btn-reset-cloud-config" class="btn-action red">🗑️ 清除自定義設定</button>
+                        <button id="btn-ping-cloud" class="btn-action cyan">⚡ 測試連線延遲 (Ping Test)</button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <span class="footer-note">🛡️ 詳細架構與安全規則請查閱 <code>docs/CLOUD_DATA_LAKE_ARCHITECTURE.md</code> 與 <code>firestore.rules</code></span>
+                    <button id="btn-close-cloud-modal-bottom" class="btn-action cyan">關閉設定</button>
+                </div>
+            </div>
+        </div>
+
         <!-- 頁尾資訊 -->
         <footer class="app-footer">
             <p>CYBER SLOT Game Engine & Telemetry Simulator &copy; 2026 | Portfolio Project</p>
         </footer>
     </div>
+
+    <!-- Firebase App & Firestore SDK (Compat v10.8.0) -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
     <!-- 模組與 Bundle JS 載入 -->
     <script src="./src/bundle.js"></script>

@@ -50,13 +50,15 @@
   - 🎨 **ISFP (藝術家)**：感性型，Gamble 觸發率 **45%**，對聽牌與聲光刺激極敏感。
   - 🚀 **ENFP (探索家)**：探索型，Gamble 觸發率 **50%**，下注隨機性高，高旋轉局數貢獻者。
 
-### 4. 💼 莊家商業轉換矩陣 (Operator Yield) 與 A/B 假說檢定 (Welch's t-test)
-- **莊家三大核心財務指標大統一**：
-  1. **莊家淨收益率 % (House Net Margin %)**: `House Net Margin % = -ROI %`（正值代表莊家實質毛利 GGR 佔比）。
-  2. **玩家籌碼清盤率 % (Player Depletion Rate, 95% CI)**: 評估莊家收割速率與破產風控。
-  3. **Gamble 莊家勝率 % (House Gamble Win Rate)**: 雙倍博弈期望值監控。
-- **Welch's t-test A/B 統計檢定**：精確校正不對等變異數與自由度 (Welch-Satterthwaite)，以 $p < 0.05$ 雙尾檢定確認 Variant B 改版收益具備統計顯著性。
-- **純淨大數據池 (Global Pool Guard)**：LocalStorage 容量 5,000 筆樣本，自動過濾排除手動試玩與中途離開紀錄。
+### 5. ☁️ 雲端遙測數據湖 (Cloud Telemetry & Data Lake) 與跨裝置即時串流
+- **Firebase Firestore NoSQL 架構**：支援跨球跨裝置多端即時數據湖，海量收集全球玩家試玩與 Bot 模擬遙測事件。
+- **高吞吐智慧緩衝佇列 (Smart Event Batching & Throttling)**：
+  - 內建 `500ms` 時間視窗與 `25 筆` 數量門檻，自動打包調用 `writeBatch` 批次寫入，減少 **96%** 以上 API 請求，徹底消除模擬器頻寬瓶頸。
+- **全域 O(1) 原子累加 (Atomic Aggregation)**：
+  - 在同一 Batch 內以 `FieldValue.increment` 即時累加全域總事件、局數、投注、派彩與 GGR 莊家毛利。
+- **雙軌運作與離線優雅降級 (Dual-Mode Architecture)**：
+  - 內建「智慧展示數據湖 (Mock Lake)」透過 `BroadcastChannel` 實現多瀏覽器分頁即時聯動。
+  - 支援一鍵無縫切換真實 Firebase 專案，並搭配生產級 `firestore.rules` 嚴格防禦日誌篡改。
 
 ---
 
@@ -69,6 +71,7 @@ flowchart TD
         B[Fixed Control Dock 0-Displacement]
         C[Executive Dashboard & Seaborn 1x3 Charts]
         D[Interactive Psych Brief Modal 4-Tabs]
+        E2[Global Live Stream Feed & Cloud Settings Modal]
     end
 
     subgraph Core_Engines [核心計算與模擬引擎]
@@ -78,15 +81,25 @@ flowchart TD
         I[ABTestingEngine 實驗引擎] -->|Variant A vs B| F
     end
 
+    subgraph Cloud_Data_Lake [☁️ 雲端遙測數據湖層]
+        F -->|Smart Batching 500ms/25| CL[CloudDataLakeEngine 數據湖引擎]
+        CL -->|writeBatch| FB1[(/telemetry_events 原始日誌串流)]
+        CL -->|FieldValue.increment| FB2[(/aggregates/overview 全域大數據 KPI)]
+        CL -->|arrayUnion| FB3[(/aggregates/mbti_pool 全球 MBTI 樣本庫)]
+        CL -.->|離線容錯 / 展示通道| BC[(BroadcastChannel 跨分頁同步)]
+    end
+
     subgraph Analytics_Layer [分析與統計層]
         F -->|Events Stream| J[ExecutiveEngine 莊家營運核心]
+        CL -->|onSnapshot Live Stream| J
         J -->|Welch's t-test p-value| K[ABChartRenderer]
         J -->|Subplots 1x3 / Stream| L[ExecutiveChartRenderer]
-        J -->|LocalStorage N=5,000| M[(cyberslot_mbti_global_pool)]
+        J -->|Global Cloud Pool N>5,000| M[(cyberslot_mbti_global_pool)]
     end
 
     Core_Engines --> UI_Presentation
     Analytics_Layer --> UI_Presentation
+    Cloud_Data_Lake --> UI_Presentation
 ```
 
 ---
@@ -97,12 +110,14 @@ flowchart TD
 
 | 目標科技產業領域 | 專案核心映射模組 | 核心工程與架構價值 |
 | :--- | :--- | :--- |
-| 🎰 **博弈與 iGaming** | SlotEngine, GGR, Depletion Rate, Telemetry | 建立完整的莊家財務指標，實時監控 House Net Margin 與清盤率，並以結構化 Telemetry 日誌滿足 GLI-19 國際合規審計。 |
-| 🎮 **遊戲開發 & 手遊** | VR Schedule, Near-Miss 減速, Gacha A/B | 將斯金納箱時程與聽牌近失效應數位化，延長玩家 Session 長度，並利用 Welch's t-test 驗證 Live-Ops 轉蛋付費轉換率。 |
+| 🎰 **博弈與 iGaming** | SlotEngine, GGR, Depletion Rate, Telemetry, Data Lake | 建立完整的莊家財務指標，實時監控 House Net Margin 與清盤率，並以不可篡改之 Append-only Telemetry 日誌滿足 GLI-19 國際合規審計。 |
+| 🎮 **遊戲開發 & 手遊** | VR Schedule, Near-Miss 減速, Gacha A/B, Live Feed | 將斯金納箱時程與聽牌近失效應數位化，延長玩家 Session 長度，並利用 Welch's t-test 驗證 Live-Ops 轉蛋付費轉換率。 |
 | 🏭 **半導體** | Welch's t-test, SPC 統計製程, Monte Carlo | 莊家勝率與清盤率控制本質上即為**統計製程管制 (SPC)** 與**良率最佳化 (Yield)**；A/B 檢定引擎能精準驗證製程改進顯著性，避免 Type I/II 決策風險。 |
 | 🏥 **生醫科技 / 醫療 AI** | Telemetry Logger, MBTI Cohorts, Clinical A/B | 高精度遙測管線可直接應用於患者穿戴時序日誌；MBTI 代理人分群模擬能對應**患者風險階層化 (Risk Stratification)** 臨床研究模型。 |
 
-> 📖 **完整跨領域架構推導與系統白皮書**: 請參閱 [`docs/BEHAVIORAL_PSYCHOLOGY_BRIEF.md`](docs/BEHAVIORAL_PSYCHOLOGY_BRIEF.md)。
+> 📖 **完整架構白皮書**: 
+> - 心理學與數學推導：[`docs/BEHAVIORAL_PSYCHOLOGY_BRIEF.md`](docs/BEHAVIORAL_PSYCHOLOGY_BRIEF.md)
+> - 雲端數據湖與資安：[`docs/CLOUD_DATA_LAKE_ARCHITECTURE.md`](docs/CLOUD_DATA_LAKE_ARCHITECTURE.md)
 
 ---
 
@@ -110,22 +125,26 @@ flowchart TD
 
 ```
 game_slot/
-├── index.html                   # 主應用入口 (含 4-Tab 行為心理學 Modal 與總覽儀表板)
-├── style.css                    # 賽博龐克主題、固定控制區人體工學與微交互樣式
+├── index.html                   # 主應用入口 (含 4-Tab 行為心理學 Modal、總覽儀表板與雲端設定彈窗)
+├── style.css                    # 賽博龐克主題、動態串流牆、雲端設定彈窗樣式
 ├── build.ps1                    # 自動化 Bundle 打包腳本 (ES6 -> Standalone Bundle)
+├── firestore.rules              # Firebase Firestore 生產級安全性防護規則
 ├── README.md                    # [Tier 1] GitHub 入口與高階架構導覽
 ├── docs/
-│   └── BEHAVIORAL_PSYCHOLOGY_BRIEF.md  # [Tier 3] 完整行為心理學、數學模型與面試戰略手冊
+│   ├── BEHAVIORAL_PSYCHOLOGY_BRIEF.md  # [Tier 3] 行為心理學、數學模型與面試戰略手冊
+│   └── CLOUD_DATA_LAKE_ARCHITECTURE.md # [Tier 3] 雲端數據湖架構、ETL、批次緩衝與資安白皮書
 ├── src/
+│   ├── firebaseConfig.js        # Firebase 連線配置、憑證持久化與雙軌模式管理
+│   ├── CloudDataLakeEngine.js   # 雲端數據湖核心 (Smart Batching, Atomic Increment, onSnapshot)
 │   ├── SlotEngine.js            # 5 軸 20 線拉霸機核心、符號權重與派彩判定
-│   ├── TelemetryLogger.js       # 多源事件遙測記錄器 (支援 JSON/CSV 匯出與 Filter Guard)
+│   ├── TelemetryLogger.js       # 多源事件遙測記錄器 (支援雲端非同步管線、JSON/CSV 匯出)
 │   ├── MBTIPlayerAgent.js       # ESTP / INTJ / ISFP / ENFP 代理人決策模型
 │   ├── SimulationEngine.js      # Monte Carlo 高速批量模擬引擎
 │   ├── ABTestingEngine.js       # A/B 假說檢定 (Welch's t-test 與信賴區間)
 │   ├── ABChartRenderer.js       # A/B 測試 Chart.js 視覺化渲染
-│   ├── ExecutiveEngine.js       # 莊家財務指標計算 (House Margin, Depletion Rate, Global Pool)
+│   ├── ExecutiveEngine.js       # 莊家財務指標計算 (House Margin, Global Cloud Pool Sync)
 │   ├── ExecutiveChartRenderer.js# Seaborn 1x3 獨立子圖與營收走勢圖渲染
-│   ├── app.js                   # DOM 事件綁定、Modal 控制與全域生命週期管理
+│   ├── app.js                   # DOM 事件綁定、即時動態牆、Modal 控制與全域生命週期管理
 │   └── bundle.js                # 一體化打包腳本產物
 └── saved_data/                  # Telemetry 遙測數據保存目錄
 ```
@@ -137,10 +156,10 @@ game_slot/
 ### 方式一：直接在瀏覽器開啟
 1. Clone 本專案：
    ```bash
-   git clone https://github.com/<your-username>/cyber-slot-analytics.git
+   git clone https://github.com/CodFishU/cyber-slot-analytics.git
    cd cyber-slot-analytics
    ```
-2. 直接點擊 `index.html` 即可在任一現代瀏覽器中流暢運行（無需安裝額外後端依賴）。
+2. 直接點擊 `index.html` 即可在任一現代瀏覽器中流暢運行（預設啟用智慧展示數據湖，支援跨分頁即時同步）。
 
 ### 方式二：使用 Live Server (推薦)
 1. 使用 VSCode 安裝 **Live Server** 擴充套件。

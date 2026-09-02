@@ -1951,6 +1951,269 @@ button, .tab-btn, .btn-action, .btn-spin, .ctrl-btn, .btn-gamble {
     }
 }
 
+/* ========================================================
+   ☁️ CLOUD TELEMETRY & DATA LAKE STYLES (Day 5 - Option A)
+   ======================================================== */
 
+.cloud-nav-btn {
+    background: rgba(0, 240, 255, 0.08) !important;
+    border: 1px solid rgba(0, 240, 255, 0.4) !important;
+    color: #00f0ff !important;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
 
+.cloud-nav-btn:hover {
+    background: rgba(0, 240, 255, 0.2) !important;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+    transform: translateY(-1px);
+}
 
+.glow-cyan {
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
+}
+
+.exec-datasource-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(13, 17, 23, 0.6);
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 240, 255, 0.2);
+}
+
+.source-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-family: var(--font-code);
+}
+
+/* 全球即時大數據動態牆 (Global Live Activity Feed) */
+.global-live-feed-card {
+    background: linear-gradient(135deg, rgba(13, 20, 32, 0.85) 0%, rgba(20, 28, 45, 0.85) 100%);
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    border-radius: 12px;
+    padding: 0.85rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.live-feed-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.live-feed-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.live-feed-title h4 {
+    font-family: var(--font-heading);
+    font-size: 0.92rem;
+    color: #00f0ff;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+.live-feed-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00ff88;
+    box-shadow: 0 0 8px #00ff88;
+}
+
+.live-feed-dot.pulse {
+    animation: liveDotPulse 1.5s infinite;
+}
+
+@keyframes liveDotPulse {
+    0% { transform: scale(0.9); opacity: 0.6; box-shadow: 0 0 4px #00ff88; }
+    50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 12px #00ff88; }
+    100% { transform: scale(0.9); opacity: 0.6; box-shadow: 0 0 4px #00ff88; }
+}
+
+.live-sync-time {
+    font-size: 0.72rem;
+    color: #00ff88;
+    font-family: var(--font-code);
+    background: rgba(0, 255, 136, 0.1);
+    padding: 2px 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 255, 136, 0.3);
+}
+
+.live-feed-container {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 240, 255, 0.3) transparent;
+}
+
+.live-feed-container::-webkit-scrollbar {
+    height: 4px;
+}
+
+.live-feed-container::-webkit-scrollbar-thumb {
+    background: rgba(0, 240, 255, 0.3);
+    border-radius: 4px;
+}
+
+.live-feed-item {
+    background: rgba(8, 12, 20, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    font-family: var(--font-code);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    animation: fadeInSlide 0.3s ease;
+}
+
+@keyframes fadeInSlide {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.live-feed-item.win {
+    border-color: rgba(255, 215, 0, 0.4);
+    background: rgba(255, 215, 0, 0.08);
+}
+
+.live-feed-item.big-win {
+    border-color: rgba(255, 0, 128, 0.5);
+    background: rgba(255, 0, 128, 0.12);
+    box-shadow: 0 0 10px rgba(255, 0, 128, 0.2);
+}
+
+.live-feed-item.bot {
+    border-color: rgba(0, 240, 255, 0.3);
+    background: rgba(0, 240, 255, 0.06);
+}
+
+.live-feed-item.placeholder {
+    color: var(--text-muted);
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+    padding: 6px 14px;
+}
+
+/* ☁️ Cloud Diagnostics Modal Styles */
+.cloud-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.cloud-diagnostics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.diag-card {
+    background: rgba(10, 15, 24, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.diag-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-family: var(--font-code);
+}
+
+.diag-value {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.diag-sub {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.cloud-instruction-box {
+    background: rgba(0, 240, 255, 0.04);
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+}
+
+.cloud-instruction-box h3 {
+    font-size: 0.95rem;
+    color: #00f0ff;
+    margin-bottom: 0.5rem;
+}
+
+.cloud-instruction-box p {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #c9d1d9;
+    margin-bottom: 0.4rem;
+}
+
+.cloud-instruction-box code {
+    background: rgba(0, 240, 255, 0.1);
+    color: #00f0ff;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-family: var(--font-code);
+    font-size: 0.78rem;
+}
+
+.cloud-config-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.cloud-config-form label {
+    font-size: 0.85rem;
+    color: var(--text-main);
+}
+
+.cloud-json-input {
+    width: 100%;
+    height: 140px;
+    background: #080c14;
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    border-radius: 8px;
+    color: #00ff88;
+    font-family: var(--font-code);
+    font-size: 0.82rem;
+    padding: 10px;
+    resize: vertical;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.cloud-json-input:focus {
+    border-color: #00f0ff;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+}
+
+.cloud-actions-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}

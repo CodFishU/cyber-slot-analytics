@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // 1. 原始事件日誌流 (telemetry_events)
+    // 規則：只允許寫入 (Append-Only / Immutable)，禁止修改與刪除；讀取開放予儀表板即時串流。
+    match /telemetry_events/{eventId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasAll(['timestamp', 'sessionId', 'eventType', 'balance', 'totalBet'])
+                    && request.resource.data.balance is number
+                    && request.resource.data.totalBet is number
+                    && request.resource.data.eventType is string
+                    && request.resource.data.sessionId is string;
+      allow update, delete: if false; // 防竄改日誌
+    }
+
+    // 2. 全域大數據即時聚合指標 (aggregates/overview)
+    // 規則：允許讀取與原子累加更新 (FieldValue.increment)。
+    match /aggregates/overview {
+      allow read: if true;
+      allow write: if request.resource.data.totalEvents is number
+                   && request.resource.data.totalBets is number
+                   && request.resource.data.totalWins is number;
+    }
+
+    // 3. MBTI 全球大數據樣本池 (aggregates/mbti_pool)
+    match /aggregates/mbti_pool {
+      allow read: if true;
+      allow write: if request.resource.data.samples is list;
+    }
+
+    // 4. 系統基準測試報告存檔 (benchmarks)
+    match /benchmarks/{benchmarkId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasAll(['timestamp', 'overview', 'mbtiMatrix']);
+      allow update, delete: if false;
+    }
+  }
+}

@@ -12,13 +12,57 @@ export class ExecutiveEngine {
      * @param {TelemetryLogger} telemetryLogger 
      * @param {SimulationEngine} simEngine 
      * @param {ABTestingEngine} abTestingEngine 
+     * @param {CloudDataLakeEngine} cloudEngine 
      */
-    constructor(telemetryLogger, simEngine, abTestingEngine) {
+    constructor(telemetryLogger, simEngine, abTestingEngine, cloudEngine = null) {
         this.telemetry = telemetryLogger;
         this.simEngine = simEngine;
         this.abTestingEngine = abTestingEngine;
+        this.cloudEngine = cloudEngine;
+        this.dataSource = 'cloud'; // 'cloud' | 'local'
         this.lastBenchmarkReport = this.loadLastBenchmarkReport();
         this.globalPool = this.loadGlobalPool();
+
+        // 監聽雲端大數據池同步
+        if (this.cloudEngine && typeof this.cloudEngine.subscribeMBTIPool === 'function') {
+            this.cloudEngine.subscribeMBTIPool((cloudSamples) => {
+                if (Array.isArray(cloudSamples) && cloudSamples.length > 0) {
+                    this.mergeCloudSamples(cloudSamples);
+                }
+            });
+        }
+    }
+
+    setCloudEngine(cloudEngine) {
+        this.cloudEngine = cloudEngine;
+        if (this.cloudEngine && typeof this.cloudEngine.subscribeMBTIPool === 'function') {
+            this.cloudEngine.subscribeMBTIPool((cloudSamples) => {
+                if (Array.isArray(cloudSamples) && cloudSamples.length > 0) {
+                    this.mergeCloudSamples(cloudSamples);
+                }
+            });
+        }
+    }
+
+    setDataSource(source = 'cloud') {
+        this.dataSource = source;
+    }
+
+    mergeCloudSamples(cloudSamples) {
+        const existingKeys = new Set(this.globalPool.map(s => `${s.timestamp}_${s.profileKey}_${s.roi}`));
+        let added = 0;
+        cloudSamples.forEach(sample => {
+            const key = `${sample.timestamp}_${sample.profileKey}_${sample.roi}`;
+            if (!existingKeys.has(key)) {
+                this.globalPool.push(sample);
+                existingKeys.add(key);
+                added++;
+            }
+        });
+        if (added > 0) {
+            this.saveGlobalPool();
+            console.log(`[ExecutiveEngine] 已從雲端數據湖同步合流 ${added} 筆 MBTI 樣本，當前池總數: ${this.globalPool.length}`);
+        }
     }
 
     loadLastBenchmarkReport() {
@@ -72,6 +116,7 @@ export class ExecutiveEngine {
 
     recordPlayerSimulations(playerRecords) {
         if (!Array.isArray(playerRecords)) return;
+        const validRecords = [];
         playerRecords.forEach(rec => {
             if (!rec) return;
             // 🛑 核心過濾：凡標記為中途離場(isAbandoned)、未完成(isUnfinished)或標記排除(excludedFromGlobalPool)的數據，一律不納入大數據池！
@@ -81,7 +126,7 @@ export class ExecutiveEngine {
             }
             if (rec.profileKey || rec.mbtiType) {
                 const key = rec.profileKey || rec.mbtiType;
-                this.globalPool.push({
+                const item = {
                     timestamp: new Date().toISOString(),
                     profileKey: key,
                     roi: parseFloat(rec.roi || 0),
@@ -89,10 +134,17 @@ export class ExecutiveEngine {
                     isBankrupt: !!rec.isBankrupt || rec.finalBalance <= 0,
                     gambleWinRate: parseFloat(rec.gambleWinRate || 50),
                     spinsExecuted: rec.spinsExecuted || 100
-                });
+                };
+                this.globalPool.push(item);
+                validRecords.push(item);
             }
         });
         this.saveGlobalPool();
+
+        // 同步推送至雲端數據湖
+        if (this.cloudEngine && typeof this.cloudEngine.syncMBTIPoolToCloud === 'function' && validRecords.length > 0) {
+            this.cloudEngine.syncMBTIPoolToCloud(validRecords);
+        }
     }
 
     clearGlobalPool() {
@@ -148,7 +200,7 @@ export class ExecutiveEngine {
     }
 
     /**
-     * 取得全系統即時大數據指標 (包含手動試玩 + Bot 模擬 + A/B 實驗埋點)
+     * 取得全系統即時大數據指標 (包含手動試玩 + Bot 模擬 + A/B 實驗埋點，支援雲端全域聚合)
      */
     getSystemOverviewStats() {
         const logs = this.telemetry.logs || [];
@@ -195,6 +247,32 @@ export class ExecutiveEngine {
             }
         });
 
+        // 若啟用雲端大數據模式且雲端有全域累積數據，將雲端跨裝置大數據注入
+        if (this.dataSource === 'cloud' && this.cloudEngine && this.cloudEngine.cachedCloudOverview) {
+            const cloud = this.cloudEngine.cachedCloudOverview;
+            const combinedEvents = Math.max(summaryStats.totalEvents, cloud.totalEvents || 0);
+            const combinedSpins = Math.max(totalSpins, cloud.totalSpins || 0);
+            const combinedBets = Math.max(totalBets, cloud.totalBets || 0);
+            const combinedWins = Math.max(totalWins, cloud.totalWins || 0);
+            const ggr = combinedBets - combinedWins;
+            const systemRTP = combinedBets > 0 ? ((combinedWins / combinedBets) * 100).toFixed(2) : '96.00';
+
+            return {
+                totalEvents: combinedEvents,
+                totalSpins: combinedSpins,
+                realUserSpins: Math.max(realUserSpins, cloud.realUserSpins || 0),
+                botSpins: Math.max(botSpins, cloud.botSpins || 0),
+                totalBets: combinedBets,
+                totalWins: combinedWins,
+                ggr,
+                systemRTP: parseFloat(systemRTP),
+                activeSessions: Math.max(sessionSet.size, cloud.activeSessionsCount || 1),
+                storageKB: summaryStats.storageKB,
+                isCloudAggregated: true,
+                mbtiStats
+            };
+        }
+
         const ggr = totalBets - totalWins;
         const systemRTP = totalBets > 0 ? ((totalWins / totalBets) * 100).toFixed(2) : '96.00';
 
@@ -209,6 +287,7 @@ export class ExecutiveEngine {
             systemRTP: parseFloat(systemRTP),
             activeSessions: sessionSet.size,
             storageKB: summaryStats.storageKB,
+            isCloudAggregated: false,
             mbtiStats
         };
     }

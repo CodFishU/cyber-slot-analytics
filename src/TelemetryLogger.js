@@ -3,9 +3,12 @@
  * 支援 SESSION_START, SPIN_INITIATED, SPIN_RESULT, GAMBLE_DECISION, BET_CHANGE, BALANCE_RESET
  */
 
+import { CloudDataLakeEngine } from './CloudDataLakeEngine.js';
+
 export class TelemetryLogger {
-    constructor(storageKey = 'cyberslot_telemetry_logs') {
+    constructor(storageKey = 'cyberslot_telemetry_logs', cloudEngine = null) {
         this.storageKey = storageKey;
+        this.cloudEngine = cloudEngine;
         this.sessionId = this.getOrCreateSessionId();
         this.sessionStartTime = Date.now();
         this.spinCount = 0;
@@ -20,6 +23,13 @@ export class TelemetryLogger {
         // 校正 spinCount
         const spinEvents = this.logs.filter(l => l.eventType === 'SPIN_RESULT');
         this.spinCount = spinEvents.length;
+    }
+
+    /**
+     * 設定雲端數據湖引擎
+     */
+    setCloudEngine(cloudEngine) {
+        this.cloudEngine = cloudEngine;
     }
 
     /**
@@ -106,6 +116,11 @@ export class TelemetryLogger {
 
         this.logs.push(eventRecord);
         this.saveLogs();
+
+        // 雲端遙測數據湖非同步批次緩衝
+        if (this.cloudEngine && typeof this.cloudEngine.pushEvent === 'function') {
+            this.cloudEngine.pushEvent(eventRecord);
+        }
 
         // 廣播給訂閱者 (即時 UI 監控)
         this.notifyListeners(eventRecord);
