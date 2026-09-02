@@ -166,16 +166,17 @@ export class CloudDataLakeEngine {
             console.error('[CloudDataLake] 監聽 aggregates/overview 失敗:', e);
         }
 
-        // 2. 監聽最新即時事件日誌流 (telemetry_events 限最新 15 筆)
+        // 2. 監聽最新即時重大事件串流 (限重要中獎、Gamble 與實驗事件)
         try {
             this.db.collection('telemetry_events')
                 .orderBy('timestamp', 'desc')
-                .limit(15)
+                .limit(25)
                 .onSnapshot(snapshot => {
-                    const events = [];
-                    snapshot.forEach(doc => events.push(doc.data()));
-                    this.recentLiveFeed = events;
-                    this.notifyLiveFeed(events);
+                    const rawEvents = [];
+                    snapshot.forEach(doc => rawEvents.push(doc.data()));
+                    const filtered = rawEvents.filter(e => this.isSignificantLiveEvent(e)).slice(0, 15);
+                    this.recentLiveFeed = filtered;
+                    this.notifyLiveFeed(filtered);
                 }, err => {
                     console.warn('[CloudDataLake] Live Feed Snapshot Error:', err);
                 });
@@ -493,10 +494,44 @@ export class CloudDataLakeEngine {
     }
 
     /**
-     * 加入最新 Live Feed (保留最新 20 筆)
+     * 判斷是否為高價值重大營運/玩家事件 (過濾掉普通未中獎下注與繁雜底層埋點)
+     */
+    isSignificantLiveEvent(evt) {
+        if (!evt) return false;
+        const type = evt.eventType;
+        const payload = evt.payload || {};
+
+        if (type === 'SPIN_RESULT') {
+            const win = payload.totalWin || 0;
+            const nearMiss = payload.nearMiss;
+            // 僅在中獎派彩 (Win > 0) 或 觸發聽牌近失 (Near-Miss) 時納入動態牆
+            return win > 0 || !!nearMiss;
+        }
+
+        if (type === 'GAMBLE_DECISION') {
+            return true; // 雙倍博弈翻倍與扣款
+        }
+
+        if (type === 'AB_EXPERIMENT_COMPLETED' || type === 'BENCHMARK_COMPLETED') {
+            return true; // 蒙地卡羅 A/B 實驗或全系統基準測試完成
+        }
+
+        if (type === 'SIMULATION_COMPLETED') {
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
+     * 加入最新重大 Live Feed (保留最新 15 筆高價值事件)
      */
     appendLiveFeed(newEvents) {
-        const sorted = [...newEvents, ...this.recentLiveFeed].slice(0, 20);
+        if (!Array.isArray(newEvents) || newEvents.length === 0) return;
+        const significant = newEvents.filter(e => this.isSignificantLiveEvent(e));
+        if (significant.length === 0) return;
+
+        const sorted = [...significant, ...this.recentLiveFeed].slice(0, 15);
         this.recentLiveFeed = sorted;
         this.notifyLiveFeed(sorted);
     }

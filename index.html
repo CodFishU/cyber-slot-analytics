@@ -1016,7 +1016,10 @@
                     </div>
 
                     <div class="cloud-config-form">
-                        <label for="custom-firebase-config-input"><strong>自定義 Firebase 專案配置 (JSON 格式):</strong></label>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                            <label for="custom-firebase-config-input"><strong>自定義 Firebase 專案配置 (JSON 格式):</strong></label>
+                            <button id="btn-toggle-key-mask" type="button" class="btn-action purple" style="padding:3px 8px; font-size:0.75rem;">👁️ 顯示完整 Key</button>
+                        </div>
                         <textarea id="custom-firebase-config-input" class="cloud-json-input" placeholder='{\n  "apiKey": "AIzaSy...",\n  "authDomain": "your-project.firebaseapp.com",\n  "projectId": "your-project-id",\n  "storageBucket": "your-project.appspot.com",\n  "messagingSenderId": "...",\n  "appId": "1:...:web:..."\n}'></textarea>
                     </div>
 

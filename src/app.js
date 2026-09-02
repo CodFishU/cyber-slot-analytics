@@ -1670,52 +1670,66 @@ function renderCloudStatusUI(status) {
     }
 }
 
-// 全球即時動態牆渲染
+// 全球即時動態牆渲染 (僅展示高價值重大營運與玩家事件)
 function renderLiveFeed(events) {
-    if (!globalLiveFeedList || !Array.isArray(events) || events.length === 0) return;
+    if (!globalLiveFeedList || !Array.isArray(events)) return;
 
     if (liveFeedSyncTime) {
         const timeStr = new Date().toLocaleTimeString();
         liveFeedSyncTime.textContent = `🟢 實時更新 (${timeStr})`;
     }
 
-    globalLiveFeedList.innerHTML = events.slice(0, 12).map(evt => {
+    const significantEvents = events.filter(evt => cloudEngine.isSignificantLiveEvent(evt));
+
+    if (significantEvents.length === 0) {
+        globalLiveFeedList.innerHTML = `
+            <div class="live-feed-item placeholder">
+                <span>⚡ 數據湖連線中，等待重大派彩或博弈事件...</span>
+            </div>
+        `;
+        return;
+    }
+
+    globalLiveFeedList.innerHTML = significantEvents.slice(0, 10).map(evt => {
         const payload = evt.payload || {};
         let itemClass = 'live-feed-item';
         let text = '';
 
+        const isBot = evt.isBot || payload.isBot;
+        const actor = isBot ? `🤖 ${payload.botType || evt.mbtiGroup || 'Bot'}` : `🎮 玩家`;
+
         if (evt.eventType === 'SPIN_RESULT') {
             const win = payload.totalWin || 0;
             const bet = payload.totalBet || evt.totalBet || 20;
-            const isBot = evt.isBot || payload.isBot;
-            const actor = isBot ? `🤖 ${payload.botType || evt.mbtiGroup || 'Bot'}` : `🎮 玩家`;
 
             if (win >= bet * 10) {
                 itemClass += ' big-win';
                 text = `💥 ${actor} 狂中大獎 $${win.toLocaleString()} (${(win / bet).toFixed(1)}x)`;
             } else if (win > 0) {
                 itemClass += ' win';
-                text = `💰 ${actor} 贏得 $${win.toLocaleString()}`;
+                text = `💰 ${actor} 中獎派彩 $${win.toLocaleString()} (${(win / bet).toFixed(1)}x)`;
             } else if (payload.nearMiss) {
-                text = `👀 ${actor} 近似大獎 (Near-Miss)`;
-            } else {
-                text = `🎰 ${actor} 旋轉下注 $${bet}`;
+                text = `👀 ${actor} 差一格大獎 (Near-Miss)`;
             }
         } else if (evt.eventType === 'GAMBLE_DECISION') {
             if (payload.success) {
                 itemClass += ' big-win';
-                text = `⚡ 猜牌翻倍成功! 贏得 $${(payload.wonAmount || 0).toLocaleString()}`;
+                text = `⚡ ${actor} 雙倍翻倍成功! 贏得 $${(payload.wonAmount || 0).toLocaleString()}`;
             } else {
-                text = `🎲 雙倍博弈扣款 $${payload.stakedAmount || 0}`;
+                text = `🎲 ${actor} 雙倍猜牌失利 (-$${payload.stakedAmount || 0})`;
             }
-        } else if (evt.eventType === 'SESSION_START') {
-            text = `🚀 全新連線加入 (${payload.screenResolution || 'Online'})`;
         } else if (evt.eventType === 'AB_EXPERIMENT_COMPLETED') {
             itemClass += ' big-win';
-            text = `📊 蒙地卡羅 A/B 實驗完成: ${payload.winner || 'Finished'}`;
-        } else {
-            text = `📜 記錄事件 ${evt.eventType}`;
+            const wName = payload.winner === 'VARIANT_B' ? 'Variant B 實驗組勝出' : payload.winner === 'VARIANT_A' ? 'Variant A 對照組勝出' : '兩組平手';
+            text = `📊 蒙地卡羅 A/B 實驗完成: ${wName}`;
+        } else if (evt.eventType === 'BENCHMARK_COMPLETED') {
+            itemClass += ' big-win';
+            text = `⚡ 全系統基準測試完成 (4 大 MBTI 對抗)`;
+        } else if (evt.eventType === 'SIMULATION_COMPLETED') {
+            text = `🤖 ${actor} 完成 ${payload.spinsExecuted || 100} 局模擬 (ROI: ${payload.roi || 0}%)`;
         }
+
+        if (!text) return '';
 
         const timeAgo = Math.max(0, Math.round((Date.now() - new Date(evt.timestamp).getTime()) / 1000));
         const timeText = timeAgo < 60 ? `${timeAgo}s 前` : `${Math.round(timeAgo / 60)}m 前`;
@@ -1726,7 +1740,7 @@ function renderLiveFeed(events) {
                 <span style="opacity:0.6; font-size:0.68rem;">[${timeText}]</span>
             </div>
         `;
-    }).join('');
+    }).filter(html => html !== '').join('');
 }
 
 // 訂閱雲端數據湖即時串流
@@ -1738,15 +1752,38 @@ cloudEngine.subscribeOverview(() => {
     }
 });
 
+const btnToggleKeyMask = document.getElementById('btn-toggle-key-mask');
+let isKeyMasked = true;
+
+function getMaskedConfigString(cfg, mask = true) {
+    if (!cfg) return '';
+    const cloned = { ...cfg };
+    if (mask && cloned.apiKey && cloned.apiKey.length > 12) {
+        cloned.apiKey = cloned.apiKey.substring(0, 8) + '••••••••••••••••' + cloned.apiKey.substring(cloned.apiKey.length - 4);
+    }
+    return JSON.stringify(cloned, null, 2);
+}
+
 // 雲端設定彈窗交互
 if (btnCloudModal && cloudConfigModal) {
     btnCloudModal.addEventListener('click', () => {
         cloudConfigModal.classList.remove('hidden');
         if (customFirebaseConfigInput) {
             const currentCfg = getFirebaseConfig();
-            customFirebaseConfigInput.value = JSON.stringify(currentCfg, null, 2);
+            isKeyMasked = true;
+            if (btnToggleKeyMask) btnToggleKeyMask.textContent = '👁️ 顯示完整 Key';
+            customFirebaseConfigInput.value = getMaskedConfigString(currentCfg, isKeyMasked);
         }
         cloudEngine.pingCloud();
+    });
+}
+
+if (btnToggleKeyMask && customFirebaseConfigInput) {
+    btnToggleKeyMask.addEventListener('click', () => {
+        isKeyMasked = !isKeyMasked;
+        const currentCfg = getFirebaseConfig();
+        customFirebaseConfigInput.value = getMaskedConfigString(currentCfg, isKeyMasked);
+        btnToggleKeyMask.textContent = isKeyMasked ? '👁️ 顯示完整 Key' : '🔒 隱藏/遮罩 Key';
     });
 }
 
@@ -1775,7 +1812,12 @@ if (btnSaveCloudConfig) {
     btnSaveCloudConfig.addEventListener('click', async () => {
         try {
             const raw = customFirebaseConfigInput.value;
-            const res = saveFirebaseConfig(raw);
+            const parsed = JSON.parse(raw);
+            if (parsed.apiKey && parsed.apiKey.includes('•')) {
+                const currentCfg = getFirebaseConfig();
+                parsed.apiKey = currentCfg.apiKey;
+            }
+            const res = saveFirebaseConfig(parsed);
             if (!res.success) {
                 alert(`⚠️ 設定格式錯誤：${res.error}`);
                 return;
