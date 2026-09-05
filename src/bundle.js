@@ -3562,7 +3562,7 @@ class ExecutiveChartRenderer {
 
                 if (spIdx === 0 || i % 2 === 0) {
                     ctx.textAlign = 'right';
-                    const txt = sp.id === 'bankrupt' ? (yVal / 100).toFixed(1) : `${Math.round(yVal)}%`;
+                    const txt = `${Math.round(yVal)}%`;
                     ctx.fillText(txt, spLeft - 6, yPos + 3);
                 }
             }
