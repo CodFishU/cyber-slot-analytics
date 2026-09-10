@@ -22,3 +22,5 @@ scratch/
 tmp/
 .temp/
 private_notes/
+cloudflared.exe
+server.ps1

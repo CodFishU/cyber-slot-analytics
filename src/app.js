@@ -57,6 +57,16 @@ const paytableModal = document.getElementById('paytable-modal');
 const btnPaytableModal = document.getElementById('btn-paytable-modal');
 const btnCloseModal = document.getElementById('btn-close-modal');
 
+// 離場結算 Modal DOM
+const exitSummaryModal = document.getElementById('exit-summary-modal');
+const btnCloseExitModal = document.getElementById('btn-close-exit-modal');
+const btnExitRestart = document.getElementById('btn-exit-restart');
+const btnExitViewTelemetry = document.getElementById('btn-exit-view-telemetry');
+const btnExitGame = document.getElementById('btn-exit-game');
+const exitValBalance = document.getElementById('exit-val-balance');
+const exitValRoi = document.getElementById('exit-val-roi');
+const exitValSpins = document.getElementById('exit-val-spins');
+
 // Telemetry 監控面板 DOM
 const statEvents = document.getElementById('telemetry-stat-events');
 const statSpins = document.getElementById('telemetry-stat-spins');
@@ -144,13 +154,132 @@ function hideGamblePanel() {
     if (messageBanner) messageBanner.style.display = 'flex';
 }
 
+// 觸發玩家退場結算 (自願離場 VOLUNTARY_EXIT 或資金不足破產強制退場 BANKRUPTCY)
+function triggerPlayerExit(reason = 'VOLUNTARY_EXIT', extra = {}) {
+    stopAutoSpin();
+    hideGamblePanel();
+
+    const minTotalBet = engine.lineCount * 1;
+    const finalBal = Math.max(0, engine.balance);
+    const netProfit = finalBal - 1000;
+    const roiVal = parseFloat(((netProfit / 1000) * 100).toFixed(1));
+    const spinsExecuted = telemetry.spinCount;
+    const isBankrupt = reason === 'BANKRUPTCY';
+
+    // 記錄 PLAYER_EXITED Telemetry 事件 (明確帶有 excludedFromGlobalPool: true 標記，避免污染大數據)
+    telemetry.logEvent('PLAYER_EXITED', {
+        exitReason: reason,
+        isBankrupt,
+        forced: isBankrupt,
+        finalBalance: finalBal,
+        netProfit,
+        roi: roiVal,
+        spinsExecuted,
+        isAbandoned: false,
+        excludedFromGlobalPool: true,
+        details: extra.reasonText || (isBankrupt ? `本金不足最低下注額 ($${minTotalBet})，系統強制結算離場` : '自願確定離場')
+    }, {
+        balance: finalBal,
+        betPerLine: currentBetPerLine,
+        totalBet: currentBetPerLine * engine.lineCount
+    });
+
+    const modalTitle = document.getElementById('exit-modal-title');
+    const statusBadge = document.getElementById('exit-status-badge');
+    const modalDesc = document.getElementById('exit-modal-desc');
+
+    if (modalTitle) {
+        modalTitle.textContent = isBankrupt 
+            ? '💥 玩家試玩資金耗盡強制退場報告 (Bankrupt Exit)' 
+            : '🚪 玩家試玩離場結算報告 (Session Exit)';
+    }
+
+    if (statusBadge) {
+        if (isBankrupt) {
+            statusBadge.textContent = '狀態：本金不足強制退場 (BANKRUPTCY)';
+            statusBadge.className = 'badge-event badge-exit';
+        } else {
+            statusBadge.textContent = '狀態：自願確定離場 (VOLUNTARY_EXIT)';
+            statusBadge.className = 'badge-event badge-session';
+        }
+    }
+
+    if (exitValBalance) exitValBalance.textContent = `$${finalBal.toLocaleString()}`;
+    if (exitValRoi) {
+        const sign = netProfit >= 0 ? '+' : '';
+        exitValRoi.textContent = `${sign}$${netProfit.toLocaleString()} (${sign}${roiVal}%)`;
+        exitValRoi.style.color = netProfit >= 0 ? 'var(--accent-gold)' : 'var(--accent-neon-pink)';
+    }
+    if (exitValSpins) exitValSpins.textContent = `${spinsExecuted} 局`;
+
+    if (modalDesc) {
+        if (isBankrupt) {
+            modalDesc.innerHTML = `⚠️ <b>資金耗盡提示</b>：您的本金剩餘 <b>$${finalBal.toLocaleString()}</b>，已低於單次旋轉之最低下注門檻 ($${minTotalBet})，無法再繼續下注。系統已為您自動強制退場結算。請點擊下方按鈕重設本金開啟新局！`;
+        } else {
+            modalDesc.innerHTML = `ℹ️ 提示：本次試玩離場紀錄已成功記錄至 Telemetry 監控日誌，並帶有 <code style="color:var(--accent-gold);">excludedFromGlobalPool: true</code> 特殊標記，確保不影響 MBTI 大數據分佈。`;
+        }
+    }
+
+    if (isBankrupt) {
+        btnSpin.disabled = true;
+        btnSpin.classList.add('disabled');
+        messageBanner.textContent = `💥 本金剩餘 $${finalBal.toLocaleString()}，已不足最低下注 ($${minTotalBet})！系統已強制退場結算，請點擊「重設本金」。`;
+        messageBanner.style.color = '#ff0055';
+    } else {
+        messageBanner.textContent = `🚪 您已完成試玩結算並確定離場！本金: $${finalBal.toLocaleString()} (淨損益: ${netProfit >= 0 ? '+' : ''}$${netProfit})`;
+        messageBanner.style.color = 'var(--accent-gold)';
+    }
+
+    // 顯示離場結算 Modal
+    if (exitSummaryModal) exitSummaryModal.classList.remove('hidden');
+}
+
 // 執行 Spin 旋轉手續與動畫 (含 Telemetry 埋點)
 function handleSpin() {
     if (isSpinning) return;
 
     hideGamblePanel();
 
+    const minTotalBet = engine.lineCount * 1; // 最低下注額 20
     const totalBet = currentBetPerLine * engine.lineCount;
+
+    // 1. 本金不足最低下注 (破產) 判定 -> 強制離場結算
+    if (engine.balance < minTotalBet) {
+        stopAutoSpin();
+        btnSpin.disabled = true;
+        btnSpin.classList.add('disabled');
+        triggerPlayerExit('BANKRUPTCY', {
+            reasonText: `本金剩餘 $${engine.balance}，不足最低下注額 ($${minTotalBet})，資金耗盡強制退場！`
+        });
+        return;
+    }
+
+    // 2. 本金足以支付最低注碼，但小於當前注碼 -> 自動調降線注至可承受最大值
+    if (engine.balance < totalBet) {
+        stopAutoSpin();
+        const maxAffordableBetPerLine = Math.floor(engine.balance / engine.lineCount);
+        if (maxAffordableBetPerLine >= 1 && maxAffordableBetPerLine !== currentBetPerLine) {
+            const oldBet = currentBetPerLine;
+            currentBetPerLine = maxAffordableBetPerLine;
+            updateUI();
+            messageBanner.textContent = `⚠️ 本金 ($${engine.balance}) 不足原注碼 ($${totalBet})，已自動調降線注為 $${currentBetPerLine} (總注 $${currentBetPerLine * engine.lineCount})！請再次點擊 SPIN 旋轉。`;
+            messageBanner.style.color = '#ffaa00';
+            telemetry.logEvent('BET_CHANGE', {
+                action: 'AUTO_ADJUST_INSUFFICIENT',
+                oldBetPerLine: oldBet,
+                newBetPerLine: currentBetPerLine,
+                totalBet: currentBetPerLine * engine.lineCount
+            }, {
+                balance: engine.balance,
+                betPerLine: currentBetPerLine,
+                totalBet: currentBetPerLine * engine.lineCount
+            });
+        } else {
+            messageBanner.textContent = `⚠️ 本金 ($${engine.balance}) 低於當前注碼 ($${totalBet})，請降低注碼或重設資金！`;
+            messageBanner.style.color = '#ff0055';
+        }
+        return;
+    }
 
     // 紀錄 SPIN_INITIATED
     telemetry.logEvent('SPIN_INITIATED', {
@@ -169,6 +298,11 @@ function handleSpin() {
         messageBanner.textContent = `⚠️ ${result.message}`;
         messageBanner.style.color = '#ff0055';
         stopAutoSpin();
+        if (result.isBankrupt || engine.balance < minTotalBet) {
+            triggerPlayerExit('BANKRUPTCY', {
+                reasonText: result.message
+            });
+        }
         return;
     }
 
@@ -218,7 +352,7 @@ function handleSpin() {
                 totalBet: result.totalBet
             });
 
-            // 更新提示訊息
+            // 更新提示訊息與破產檢測
             if (result.totalWin > 0) {
                 const winLinesCount = result.winningLines.length;
                 messageBanner.textContent = `🎉 大吉大利！命中 ${winLinesCount} 條線，榮獲 $${result.totalWin} 派彩！你可以選擇雙倍博弈 (Gamble)！`;
@@ -230,9 +364,35 @@ function handleSpin() {
             } else {
                 messageBanner.textContent = `銘謝惠顧，再接再厲！下注 $${result.totalBet}`;
                 messageBanner.style.color = '#8a99ad';
+
+                // 核心：若未中獎且本金已小於最低注碼 ($20) -> 破產觸發強制離場
+                if (engine.balance < minTotalBet) {
+                    stopAutoSpin();
+                    btnSpin.disabled = true;
+                    btnSpin.classList.add('disabled');
+                    messageBanner.textContent = `💥 本金剩餘 $${engine.balance}，已不足最低下注 ($${minTotalBet})！即將強制退場結算...`;
+                    messageBanner.style.color = '#ff0055';
+                    setTimeout(() => {
+                        triggerPlayerExit('BANKRUPTCY', {
+                            reasonText: `本金剩餘 $${engine.balance}，不足最低下注額 ($${minTotalBet})，資金耗盡！`
+                        });
+                    }, 800);
+                    return;
+                }
             }
 
             if (isAutoSpinning) {
+                if (engine.balance < minTotalBet) {
+                    stopAutoSpin();
+                    btnSpin.disabled = true;
+                    btnSpin.classList.add('disabled');
+                    setTimeout(() => {
+                        triggerPlayerExit('BANKRUPTCY', {
+                            reasonText: `自動旋轉中資金耗盡，本金剩餘 $${engine.balance}，不足最低下注額 ($${minTotalBet})！`
+                        });
+                    }, 800);
+                    return;
+                }
                 autoSpinTimer = setTimeout(handleSpin, 1200);
             }
         }
@@ -290,6 +450,19 @@ function handleGamble(choice) {
         messageBanner.style.color = '#ff0055';
         currentWinAmount = 0;
         hideGamblePanel();
+
+        // 檢查 Gamble 失敗扣款後是否破產
+        const minTotalBet = engine.lineCount * 1;
+        if (engine.balance < minTotalBet) {
+            btnSpin.disabled = true;
+            btnSpin.classList.add('disabled');
+            messageBanner.textContent = `💥 雙倍博弈失敗後本金剩餘 $${engine.balance}，已不足最低下注 ($${minTotalBet})！即將強制退場結算...`;
+            setTimeout(() => {
+                triggerPlayerExit('BANKRUPTCY', {
+                    reasonText: `雙倍博弈失敗後本金剩餘 $${engine.balance}，已不足最低下注額 ($${minTotalBet})！`
+                });
+            }, 800);
+        }
     }
     updateUI(currentWinAmount);
 }
@@ -357,75 +530,39 @@ btnReset.addEventListener('click', () => {
         exitReason: 'MIDGAME_RESET'
     }, {
         balance: 1000,
-        betPerLine: currentBetPerLine,
-        totalBet: currentBetPerLine * engine.lineCount
+        betPerLine: 1,
+        totalBet: 1 * engine.lineCount
     });
 
     engine.balance = 1000;
     currentBetPerLine = 1;
     currentWinAmount = 0;
+    btnSpin.disabled = false;
+    btnSpin.classList.remove('disabled');
     updateUI(0);
 
-    messageBanner.textContent = '資金已重設為 $1,000！(舊試玩未完紀錄已標記離場並排除於大數據池)';
+    messageBanner.textContent = '資金已重設為 $1,000！歡迎開始新一輪試玩。';
     messageBanner.style.color = '#00ff88';
 });
 
 // 🚪 確定離場按鈕控制與結算 Modal
-const btnExitGame = document.getElementById('btn-exit-game');
-const exitSummaryModal = document.getElementById('exit-summary-modal');
-const btnCloseExitModal = document.getElementById('btn-close-exit-modal');
-const btnExitRestart = document.getElementById('btn-exit-restart');
-const btnExitViewTelemetry = document.getElementById('btn-exit-view-telemetry');
-
-const exitValBalance = document.getElementById('exit-val-balance');
-const exitValRoi = document.getElementById('exit-val-roi');
-const exitValSpins = document.getElementById('exit-val-spins');
-
 if (btnExitGame) {
     btnExitGame.addEventListener('click', () => {
-        stopAutoSpin();
-        hideGamblePanel();
-
-        const finalBal = Math.max(0, engine.balance);
-        const netProfit = finalBal - 1000;
-        const roiVal = parseFloat(((netProfit / 1000) * 100).toFixed(1));
-        const spinsExecuted = telemetry.spinCount;
-
-        // 記錄 PLAYER_EXITED Telemetry 事件 (明確帶有 excludedFromGlobalPool: true 標記)
-        telemetry.logEvent('PLAYER_EXITED', {
-            exitReason: 'VOLUNTARY_EXIT',
-            finalBalance: finalBal,
-            netProfit,
-            roi: roiVal,
-            spinsExecuted,
-            isAbandoned: false,
-            excludedFromGlobalPool: true // 明確標記排除於 MBTI 大數據池
-        }, {
-            balance: finalBal,
-            betPerLine: currentBetPerLine,
-            totalBet: currentBetPerLine * engine.lineCount
-        });
-
-        // 填寫離場結算 Modal 數值
-        if (exitValBalance) exitValBalance.textContent = `$${finalBal.toLocaleString()}`;
-        if (exitValRoi) {
-            const sign = netProfit >= 0 ? '+' : '';
-            exitValRoi.textContent = `${sign}$${netProfit.toLocaleString()} (${sign}${roiVal}%)`;
-            exitValRoi.style.color = netProfit >= 0 ? 'var(--accent-gold)' : 'var(--accent-neon-pink)';
-        }
-        if (exitValSpins) exitValSpins.textContent = `${spinsExecuted} 局`;
-
-        // 顯示離場結算 Modal
-        if (exitSummaryModal) exitSummaryModal.classList.remove('hidden');
-
-        messageBanner.textContent = `🚪 您已完成試玩結算並確定離場！本金: $${finalBal.toLocaleString()} (淨損益: ${netProfit >= 0 ? '+' : ''}$${netProfit})`;
-        messageBanner.style.color = 'var(--accent-gold)';
+        triggerPlayerExit('VOLUNTARY_EXIT');
     });
 }
 
 if (btnCloseExitModal) {
     btnCloseExitModal.addEventListener('click', () => {
         if (exitSummaryModal) exitSummaryModal.classList.add('hidden');
+        // 若關閉 Modal 時依然處於破產狀態，保持 SPIN 按鈕停用並提醒重設本金
+        const minTotalBet = engine.lineCount * 1;
+        if (engine.balance < minTotalBet) {
+            btnSpin.disabled = true;
+            btnSpin.classList.add('disabled');
+            messageBanner.textContent = `💥 本金剩餘 $${engine.balance}，已不足最低下注 ($${minTotalBet})！請點擊「重設本金」以開啟新試玩。`;
+            messageBanner.style.color = '#ff0055';
+        }
     });
 }
 
@@ -460,6 +597,20 @@ btnGambleTake.addEventListener('click', () => {
     messageBanner.textContent = `💰 已見好就收，落袋為安 $${currentWinAmount}！`;
     messageBanner.style.color = '#ffd700';
     hideGamblePanel();
+
+    // 檢查本金
+    const minTotalBet = engine.lineCount * 1;
+    if (engine.balance < minTotalBet) {
+        btnSpin.disabled = true;
+        btnSpin.classList.add('disabled');
+        messageBanner.textContent = `💥 本金剩餘 $${engine.balance}，已不足最低下注 ($${minTotalBet})！即將強制退場結算...`;
+        messageBanner.style.color = '#ff0055';
+        setTimeout(() => {
+            triggerPlayerExit('BANKRUPTCY', {
+                reasonText: `本金剩餘 $${engine.balance}，不足最低下注額 ($${minTotalBet})！`
+            });
+        }, 800);
+    }
 });
 
 // Modal 彈窗事件
@@ -551,6 +702,7 @@ function getBadgeClass(eventType) {
         case 'BET_CHANGE': return 'badge-bet';
         case 'BALANCE_RESET': return 'badge-reset';
         case 'SESSION_START': return 'badge-session';
+        case 'PLAYER_EXITED': return 'badge-exit';
         default: return 'badge-spin-init';
     }
 }
@@ -576,6 +728,10 @@ function getPayloadSummary(log) {
             return `本金從 $${p.oldBalance} 重置為 $${p.newBalance}`;
         case 'SESSION_START':
             return `連線裝置：${p.screenResolution || 'Browser'}`;
+        case 'PLAYER_EXITED':
+            return p.exitReason === 'BANKRUPTCY'
+                ? `💥 資金不足強制退場！結算本金 $${p.finalBalance} (淨損益: ${p.netProfit >= 0 ? '+' : ''}$${p.netProfit}, ${p.spinsExecuted}局)`
+                : `🚪 自願離場結算：本金 $${p.finalBalance} (淨損益: ${p.netProfit >= 0 ? '+' : ''}$${p.netProfit}, ${p.spinsExecuted}局)`;
         default:
             return JSON.stringify(p);
     }
@@ -1277,6 +1433,7 @@ const execMbtiTbody = document.getElementById('exec-mbti-tbody');
 const execBenchmarkTbody = document.getElementById('exec-benchmark-tbody');
 const execPoolStatus = document.getElementById('exec-pool-status');
 const btnExecClearPool = document.getElementById('btn-exec-clear-pool');
+const btnExecClearLocal = document.getElementById('btn-exec-clear-local');
 
 const execReportModal = document.getElementById('exec-report-modal');
 const execReportContent = document.getElementById('exec-report-rendered-content');
@@ -1303,7 +1460,7 @@ function renderExecUI() {
             execKpiGgr.style.color = overview.ggr >= 0 ? 'var(--accent-gold)' : 'var(--accent-neon-pink)';
         }
 
-        if (mbtiMatrix && mbtiMatrix.length > 0) {
+        if (mbtiMatrix && mbtiMatrix.length > 0 && mbtiMatrix.some(r => (r.sampleCount && r.sampleCount > 0) || r.latestRun)) {
             const sortedByHouseYield = [...mbtiMatrix].sort((a, b) => (-parseFloat(b.roi)) - (-parseFloat(a.roi)));
             const top = sortedByHouseYield[0];
             const houseMarginVal = -parseFloat(top.roi);
@@ -1312,7 +1469,7 @@ function renderExecUI() {
                 execKpiTopBot.textContent = `${top.avatar} ${top.mbtiType} (${hmSign}${houseMarginVal.toFixed(1)}%)`;
             }
         } else if (execKpiTopBot) {
-            execKpiTopBot.textContent = '⚡ ESTP (+0.0%)';
+            execKpiTopBot.textContent = '尚無數據 (待測試)';
         }
 
         if (report && report.abReport) {
@@ -1471,6 +1628,17 @@ if (btnExecClearPool) {
     btnExecClearPool.addEventListener('click', () => {
         execEngine.clearGlobalPool();
         renderExecUI();
+    });
+}
+if (btnExecClearLocal) {
+    btnExecClearLocal.addEventListener('click', () => {
+        const msg = '🔄 確定要重置當前瀏覽器的本機模擬快取嗎？\n\n這只會清空您個人裝置上的本機 Telemetry 日誌與本機樣本池，絕不會刪除或影響全域 Firebase 雲端資料庫。';
+        if (confirm(msg)) {
+            execEngine.clearLocalSystemData();
+            renderExecUI();
+            renderTelemetryUI();
+            alert('✅ 本機模擬快取已安全重置！(雲端資料庫受規則嚴格保護)');
+        }
     });
 }
 

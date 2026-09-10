@@ -74,9 +74,18 @@ export class SlotEngine {
     spin(betPerLine = this.betPerLine) {
         this.betPerLine = betPerLine;
         const totalBet = this.betPerLine * this.lineCount;
+        const minTotalBet = this.lineCount * 1;
 
         if (this.balance < totalBet) {
-            return { error: 'INSUFFICIENT_FUNDS', message: '本金不足，請降低注碼或重設資金！' };
+            const isBankrupt = this.balance < minTotalBet;
+            return {
+                error: 'INSUFFICIENT_FUNDS',
+                isBankrupt,
+                minTotalBet,
+                message: isBankrupt
+                    ? `本金剩餘 $${this.balance}，已不足最低下注 ($${minTotalBet})！已觸發強制離場結算。`
+                    : `本金 ($${this.balance}) 不足當前注碼 ($${totalBet})，請降低注碼或重設資金！`
+            };
         }
 
         // 扣除本金

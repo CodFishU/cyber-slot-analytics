@@ -109,26 +109,35 @@ export class SimulationEngine {
             }
 
             // 2. 決策下注額
-            const betPerLine = this.currentAgent.decideBetPerLine(this.engine.lineCount);
-            const totalBet = betPerLine * this.engine.lineCount;
+            let betPerLine = this.currentAgent.decideBetPerLine(this.engine.lineCount);
+            let totalBet = betPerLine * this.engine.lineCount;
+            const minTotalBet = this.engine.lineCount * 1;
 
             if (this.engine.balance < totalBet) {
-                const reason = '本金不足以完成當前下注';
-                this.stopLive(reason);
-                if (onStepCallback) {
-                    onStepCallback({
-                        completedSpins: this.completedSpins,
-                        targetSpins: this.targetSpins,
-                        matrix: this.engine.generateMatrix(),
-                        winningLines: [],
-                        currentWin: 0,
-                        balance: this.engine.balance,
-                        agent: this.currentAgent,
-                        isStopped: true,
-                        stopReason: reason
-                    });
+                if (this.engine.balance < minTotalBet) {
+                    const reason = `💥 本金剩餘 $${this.engine.balance}，不足最低下注 ($${minTotalBet}) 破產離場！`;
+                    this.stopLive(reason);
+                    if (onStepCallback) {
+                        onStepCallback({
+                            completedSpins: this.completedSpins,
+                            targetSpins: this.targetSpins,
+                            matrix: this.engine.generateMatrix(),
+                            winningLines: [],
+                            currentWin: 0,
+                            balance: this.engine.balance,
+                            agent: this.currentAgent,
+                            isStopped: true,
+                            stopReason: reason
+                        });
+                    }
+                    return;
+                } else {
+                    // 若大於最低注碼但不足原高額注碼，自動調降至可承擔最大線注繼續博弈
+                    const maxAffordable = Math.floor(this.engine.balance / this.engine.lineCount);
+                    betPerLine = maxAffordable;
+                    totalBet = betPerLine * this.engine.lineCount;
+                    this.currentAgent.addThought(`⚠️ 資金不足原注碼，自動調降線注為 $${betPerLine} (總注 $${totalBet}) 繼續博弈`);
                 }
-                return;
             }
 
             // 3. 記錄 SPIN_INITIATED
@@ -304,12 +313,19 @@ export class SimulationEngine {
                 break;
             }
 
-            const betPerLine = agent.decideBetPerLine(engine.lineCount);
-            const totalBet = betPerLine * engine.lineCount;
+            let betPerLine = agent.decideBetPerLine(engine.lineCount);
+            let totalBet = betPerLine * engine.lineCount;
+            const minTotalBet = engine.lineCount * 1;
 
             if (engine.balance < totalBet) {
-                stopReason = '本金不足';
-                break;
+                if (engine.balance < minTotalBet) {
+                    stopReason = `💥 資金不足最低下注 ($${minTotalBet}) 破產 (Bankrupt)`;
+                    break;
+                } else {
+                    const maxAffordable = Math.floor(engine.balance / engine.lineCount);
+                    betPerLine = maxAffordable;
+                    totalBet = betPerLine * engine.lineCount;
+                }
             }
 
             // 記錄 SPIN_INITIATED

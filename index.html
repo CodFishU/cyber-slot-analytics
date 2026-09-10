@@ -62,6 +62,7 @@
                         <button id="btn-exec-export-json" class="btn-action purple">📥 匯出系統數據包 (JSON)</button>
                         <button id="btn-exec-export-csv" class="btn-action yellow">📥 匯出綜合報表 (CSV)</button>
                         <button id="btn-exec-refresh" class="btn-action cyan">🔄 刷新儀表板</button>
+                        <button id="btn-exec-clear-local" class="btn-action red" title="僅重設您當前瀏覽器的本機快取與歷史記錄，絕不影響全域雲端資料庫">🗑️ 重置本機快取 (Reset Local)</button>
                     </div>
                 </div>
 
@@ -290,6 +291,7 @@
                             <option value="BET_CHANGE">BET_CHANGE (注碼變更)</option>
                             <option value="BALANCE_RESET">BALANCE_RESET (本金重置)</option>
                             <option value="SESSION_START">SESSION_START (會話建立)</option>
+                            <option value="PLAYER_EXITED">PLAYER_EXITED (離場結算)</option>
                         </select>
 
                         <input type="text" id="telemetry-search" class="cyber-input" placeholder="搜尋 Key / Payload...">
@@ -716,12 +718,12 @@
         <div id="exit-summary-modal" class="modal-backdrop hidden">
             <div class="modal-content" style="max-width: 520px; border-color: var(--accent-neon-pink);">
                 <div class="modal-header">
-                    <h2>🚪 玩家試玩離場結算報告 (Session Exit)</h2>
+                    <h2 id="exit-modal-title">🚪 玩家試玩離場結算報告 (Session Exit)</h2>
                     <button id="btn-close-exit-modal" class="close-btn">&times;</button>
                 </div>
                 <div class="modal-body" style="line-height: 1.6;">
                     <div style="text-align: center; margin-bottom: 1.2rem;">
-                        <span class="badge-event badge-session" style="font-size: 0.85rem; padding: 4px 12px;">狀態：自願確定離場 (VOLUNTARY_EXIT)</span>
+                        <span id="exit-status-badge" class="badge-event badge-session" style="font-size: 0.85rem; padding: 4px 12px;">狀態：自願確定離場 (VOLUNTARY_EXIT)</span>
                     </div>
                     <div class="kpi-grid" style="grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.2rem;">
                         <div class="kpi-card">
@@ -741,11 +743,11 @@
                             <span class="kpi-value" style="font-size: 0.82rem; color: var(--accent-gold);">已標記排除 (不納入統計)</span>
                         </div>
                     </div>
-                    <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-bottom: 1rem;">
+                    <p id="exit-modal-desc" style="font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-bottom: 1rem;">
                         ℹ️ 提示：本次試玩離場紀錄已成功記錄至 Telemetry 監控日誌，並帶有 <code style="color:var(--accent-gold);">excludedFromGlobalPool: true</code> 特殊標記，確保不影響 MBTI 大數據分佈。
                     </p>
                     <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-                        <button id="btn-exit-restart" class="btn-action green">🔄 重新開始試玩新局</button>
+                        <button id="btn-exit-restart" class="btn-action green">🔄 重新開始試玩新局 (重設本金)</button>
                         <button id="btn-exit-view-telemetry" class="btn-action blue">📜 查看 Telemetry 紀錄</button>
                     </div>
                 </div>
@@ -1040,6 +1042,6 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
     <!-- 模組與 Bundle JS 載入 (附加版本號破除快取) -->
-    <script src="./src/bundle.js?v=20260905_1"></script>
+    <script src="./src/bundle.js?v=20260910_1"></script>
 </body>
 </html>

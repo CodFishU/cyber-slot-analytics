@@ -200,17 +200,26 @@ export class ABTestingEngine {
             let gambleWinCount = 0;
             let isBankrupt = false;
 
+            const minTotalBet = engine.lineCount * 1;
+
             for (let spin = 1; spin <= targetSpins; spin++) {
-                if (agent.currentBalance <= 0) {
+                if (agent.currentBalance < minTotalBet) {
                     isBankrupt = true;
                     break;
                 }
 
-                const betPerLine = agent.decideBetPerLine(engine.lineCount);
-                const totalBet = betPerLine * engine.lineCount;
+                let betPerLine = agent.decideBetPerLine(engine.lineCount);
+                let totalBet = betPerLine * engine.lineCount;
 
                 if (agent.currentBalance < totalBet) {
-                    break;
+                    if (agent.currentBalance < minTotalBet) {
+                        isBankrupt = true;
+                        break;
+                    } else {
+                        const maxAffordable = Math.floor(agent.currentBalance / engine.lineCount);
+                        betPerLine = maxAffordable;
+                        totalBet = betPerLine * engine.lineCount;
+                    }
                 }
 
                 spinsExecuted++;
@@ -267,7 +276,7 @@ export class ABTestingEngine {
 
                 const stopCheck = agent.checkStopCondition();
                 if (stopCheck.stop) {
-                    if (agent.currentBalance <= 0) isBankrupt = true;
+                    if (agent.currentBalance < minTotalBet) isBankrupt = true;
                     break;
                 }
             }
@@ -277,6 +286,7 @@ export class ABTestingEngine {
             totalGroupSpinsExecuted += spinsExecuted;
 
             const finalBal = Math.max(0, agent.currentBalance);
+            if (finalBal < minTotalBet) isBankrupt = true;
             while (history.length <= targetSpins) {
                 history.push(finalBal);
             }
@@ -368,17 +378,26 @@ export class ABTestingEngine {
             let gambleWinCount = 0;
             let isBankrupt = false;
 
+            const minTotalBet = engine.lineCount * 1;
+
             for (let spin = 1; spin <= targetSpins; spin++) {
-                if (agent.currentBalance <= 0) {
+                if (agent.currentBalance < minTotalBet) {
                     isBankrupt = true;
                     break;
                 }
 
-                const betPerLine = agent.decideBetPerLine(engine.lineCount);
-                const totalBet = betPerLine * engine.lineCount;
+                let betPerLine = agent.decideBetPerLine(engine.lineCount);
+                let totalBet = betPerLine * engine.lineCount;
 
                 if (agent.currentBalance < totalBet) {
-                    break;
+                    if (agent.currentBalance < minTotalBet) {
+                        isBankrupt = true;
+                        break;
+                    } else {
+                        const maxAffordable = Math.floor(agent.currentBalance / engine.lineCount);
+                        betPerLine = maxAffordable;
+                        totalBet = betPerLine * engine.lineCount;
+                    }
                 }
 
                 spinsExecuted++;
@@ -435,7 +454,7 @@ export class ABTestingEngine {
 
                 const stopCheck = agent.checkStopCondition();
                 if (stopCheck.stop) {
-                    if (agent.currentBalance <= 0) isBankrupt = true;
+                    if (agent.currentBalance < minTotalBet) isBankrupt = true;
                     break;
                 }
             }
@@ -445,6 +464,7 @@ export class ABTestingEngine {
             totalGroupSpinsExecuted += spinsExecuted;
 
             const finalBal = Math.max(0, agent.currentBalance);
+            if (finalBal < minTotalBet) isBankrupt = true;
             while (history.length <= targetSpins) {
                 history.push(finalBal);
             }

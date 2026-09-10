@@ -91,16 +91,16 @@ export class ExecutiveEngine {
     loadGlobalPool() {
         try {
             const raw = localStorage.getItem('cyberslot_mbti_global_pool');
-            if (raw) {
+            if (raw !== null) {
                 const parsed = JSON.parse(raw);
-                if (Array.isArray(parsed) && parsed.length > 0) {
+                if (Array.isArray(parsed)) {
                     return parsed;
                 }
             }
         } catch (e) {
             console.error('Failed to load global pool from localStorage:', e);
         }
-        return this.generateSeedGlobalPool();
+        return [];
     }
 
     saveGlobalPool() {
@@ -131,7 +131,7 @@ export class ExecutiveEngine {
                     profileKey: key,
                     roi: parseFloat(rec.roi || 0),
                     finalBalance: rec.finalBalance !== undefined ? rec.finalBalance : 1000,
-                    isBankrupt: !!rec.isBankrupt || rec.finalBalance <= 0,
+                    isBankrupt: !!rec.isBankrupt || rec.finalBalance < 20,
                     gambleWinRate: parseFloat(rec.gambleWinRate || 50),
                     spinsExecuted: rec.spinsExecuted || 100
                 };
@@ -150,10 +150,35 @@ export class ExecutiveEngine {
     clearGlobalPool() {
         this.globalPool = [];
         this.lastBenchmarkReport = null;
-        localStorage.removeItem('cyberslot_mbti_global_pool');
+        localStorage.setItem('cyberslot_mbti_global_pool', JSON.stringify([]));
         localStorage.removeItem('cyberslot_last_benchmark_report');
-        this.globalPool = this.generateSeedGlobalPool();
-        this.saveGlobalPool();
+    }
+
+    /**
+     * 🛡️ 重置本機模擬與遙測數據 (安全隔離版)
+     * 僅清除當前瀏覽器的 LocalStorage 快取，絕不呼叫遠端 Firebase 刪除指令：
+     * 1. 本地 Telemetry 事件日誌 (LocalStorage: cyberslot_telemetry_logs)
+     * 2. 本地 MBTI 樣本池與基準報告 (LocalStorage: cyberslot_mbti_global_pool, cyberslot_last_benchmark_report)
+     * 3. 若處於 Mock 展示模式，重置本地 Mock 數據湖緩存
+     */
+    clearLocalSystemData() {
+        // 1. 清空本機 Telemetry 日誌
+        this.telemetry.clearLogs();
+
+        // 2. 清空全系統 MBTI 樣本池與基準報告快取
+        this.clearGlobalPool();
+
+        // 3. 若處於 Mock 模式，重置本地 Mock 展示數據湖
+        if (this.cloudEngine && typeof this.cloudEngine.resetMockDataLake === 'function') {
+            this.cloudEngine.resetMockDataLake();
+        }
+
+        console.log('[ExecutiveEngine] 🛡️ 本機模擬數據快取已安全清空 (遠端 Firebase 保持鎖定受保護)！');
+
+        return {
+            success: true,
+            clearedAt: new Date().toISOString()
+        };
     }
 
     generateSeedGlobalPool() {
@@ -304,7 +329,7 @@ export class ExecutiveEngine {
                     profileKey: k,
                     roi: res.roi,
                     finalBalance: res.finalBalance,
-                    isBankrupt: res.finalBalance <= 0,
+                    isBankrupt: res.finalBalance < 20,
                     gambleWinRate: res.gambleWinRate,
                     spinsExecuted: res.spinsExecuted
                 });
@@ -366,7 +391,7 @@ export class ExecutiveEngine {
             const latestRun = (multiBotResults && multiBotResults[key]) ? {
                 roi: parseFloat(multiBotResults[key].roi),
                 finalBalance: multiBotResults[key].finalBalance,
-                isBankrupt: multiBotResults[key].finalBalance <= 0,
+                isBankrupt: multiBotResults[key].finalBalance < 20,
                 gambleWinRate: parseFloat(multiBotResults[key].gambleWinRate),
                 spinsExecuted: multiBotResults[key].spinsExecuted
             } : (samples.length > 0 ? {

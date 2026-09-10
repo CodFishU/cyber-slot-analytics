@@ -239,9 +239,12 @@ export class MBTIPlayerAgent {
      * 檢查停損 / 停利 離場條件
      */
     checkStopCondition() {
-        // 破產判定
-        if (this.currentBalance <= 0) {
-            const reason = '💥 資金已全數破產歸零 (Bankrupt)';
+        // 破產判定 (本金不足全遊戲最低下注額 $20 即視為實質破產)
+        const minTotalBet = 20;
+        if (this.currentBalance < minTotalBet) {
+            const reason = this.currentBalance <= 0
+                ? '💥 資金已全數破產歸零 (Bankrupt)'
+                : `💥 資金剩餘 $${this.currentBalance.toLocaleString()}，不足最低下注 ($${minTotalBet}) 宣告破產！`;
             this.addThought(reason);
             return { stop: true, reason };
         }

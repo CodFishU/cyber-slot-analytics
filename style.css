@@ -339,6 +339,13 @@ body {
 }
 
 .btn-spin:hover { transform: scale(1.05); }
+.btn-spin:disabled, .btn-spin.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none !important;
+    filter: grayscale(0.8);
+    box-shadow: none !important;
+}
 
 .btn-secondary {
     background: rgba(0, 240, 255, 0.1);
@@ -528,6 +535,7 @@ body {
 .badge-bet { background: rgba(255, 215, 0, 0.15); color: #ffd700; border: 1px solid rgba(255, 215, 0, 0.4); }
 .badge-reset { background: rgba(255, 85, 0, 0.15); color: #ff5500; border: 1px solid rgba(255, 85, 0, 0.4); }
 .badge-session { background: rgba(0, 255, 136, 0.15); color: #00ff88; border: 1px solid rgba(0, 255, 136, 0.4); }
+.badge-exit { background: rgba(255, 0, 85, 0.2); color: #ff0055; border: 1px solid rgba(255, 0, 85, 0.5); }
 
 .btn-json-inspect {
     background: rgba(255, 255, 255, 0.08);
@@ -1354,6 +1362,17 @@ body {
 .btn-action.yellow:hover {
     background: var(--accent-gold);
     color: #000;
+}
+
+.btn-action.red {
+    background: rgba(255, 0, 85, 0.15);
+    border-color: #ff0055;
+    color: #ff0055;
+}
+.btn-action.red:hover {
+    background: #ff0055;
+    color: #fff;
+    box-shadow: 0 0 14px rgba(255, 0, 85, 0.5);
 }
 
 /* Executive Hero KPI Cards Grid */

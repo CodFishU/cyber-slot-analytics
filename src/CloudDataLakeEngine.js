@@ -138,6 +138,15 @@ export class CloudDataLakeEngine {
                 if (data.records && Array.isArray(data.records)) {
                     this.notifyMBTIPool(data.records);
                 }
+            } else if (data.type === 'CLOUD_RESET') {
+                this.cachedCloudOverview = data.overview;
+                this.recentLiveFeed = [];
+                this.pendingQueue = [];
+                this.totalUploadedEvents = 0;
+                this.notifyOverview(data.overview);
+                this.notifyLiveFeed([]);
+                this.notifyMBTIPool([]);
+                this.notifyStatusChange();
             }
         };
     }
@@ -449,6 +458,52 @@ export class CloudDataLakeEngine {
     }
 
     /**
+     * 重置本地展示數據湖 (Reset Mock Lake - 僅影響本機離線展示與多分頁同步，絕不觸碰遠端 Firebase)
+     */
+    resetMockDataLake() {
+        const zeroMockOverview = {
+            totalEvents: 0,
+            totalSpins: 0,
+            realUserSpins: 0,
+            botSpins: 0,
+            totalBets: 0,
+            totalWins: 0,
+            ggr: 0,
+            systemRTP: 96.0,
+            activeSessionsCount: 1,
+            lastUpdated: new Date().toISOString()
+        };
+
+        this.saveMockOverview(zeroMockOverview);
+        this.cachedCloudOverview = zeroMockOverview;
+        localStorage.setItem('cyberslot_mock_cloud_mbti_pool', JSON.stringify([]));
+        this.recentLiveFeed = [];
+        this.pendingQueue = [];
+        this.totalUploadedEvents = 0;
+
+        // 通知所有訂閱者更新
+        this.notifyOverview(zeroMockOverview);
+        this.notifyLiveFeed([]);
+        this.notifyMBTIPool([]);
+        this.notifyStatusChange();
+
+        // 跨分頁 BroadcastChannel 同步重置
+        if (this.broadcastChannel) {
+            try {
+                this.broadcastChannel.postMessage({
+                    type: 'CLOUD_RESET',
+                    overview: zeroMockOverview
+                });
+            } catch (err) {}
+        }
+
+        return {
+            success: true,
+            overview: zeroMockOverview
+        };
+    }
+
+    /**
      * 測試雲端連線延遲 (Ping)
      */
     async pingCloud() {
@@ -616,15 +671,15 @@ export class CloudDataLakeEngine {
             if (raw) return JSON.parse(raw);
         } catch (e) {}
         return {
-            totalEvents: 12480,
-            totalSpins: 5820,
-            realUserSpins: 1420,
-            botSpins: 4400,
-            totalBets: 116400,
-            totalWins: 111744,
-            ggr: 4656,
+            totalEvents: 0,
+            totalSpins: 0,
+            realUserSpins: 0,
+            botSpins: 0,
+            totalBets: 0,
+            totalWins: 0,
+            ggr: 0,
             systemRTP: 96.0,
-            activeSessionsCount: 42,
+            activeSessionsCount: 1,
             lastUpdated: new Date().toISOString()
         };
     }

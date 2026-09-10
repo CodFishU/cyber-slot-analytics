@@ -3,7 +3,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
     
     // 1. 原始事件日誌流 (telemetry_events)
-    // 規則：只允許寫入 (Append-Only / Immutable)，禁止修改與刪除；讀取開放予儀表板即時串流。
+    // 規則：嚴格只允許寫入 (Append-Only / Immutable)，禁止前端客戶端修改與刪除；保護審計歷史不可篡改與防惡意清空。
     match /telemetry_events/{eventId} {
       allow read: if true;
       allow create: if request.resource.data.keys().hasAll(['timestamp', 'sessionId', 'eventType', 'balance', 'totalBet'])
@@ -11,29 +11,33 @@ service cloud.firestore {
                     && request.resource.data.totalBet is number
                     && request.resource.data.eventType is string
                     && request.resource.data.sessionId is string;
-      allow update, delete: if false; // 防竄改日誌
+      allow update, delete: if false; // 防竄改歷史與防公開清空 (安全鎖定)
     }
 
     // 2. 全域大數據即時聚合指標 (aggregates/overview)
-    // 規則：允許讀取與原子累加更新 (FieldValue.increment)。
+    // 規則：允許讀取與原子累加更新 (FieldValue.increment)，禁止前端刪除文檔。
     match /aggregates/overview {
       allow read: if true;
       allow write: if request.resource.data.totalEvents is number
                    && request.resource.data.totalBets is number
                    && request.resource.data.totalWins is number;
+      allow delete: if false; // 禁止前端刪除全域指標
     }
 
     // 3. MBTI 全球大數據樣本池 (aggregates/mbti_pool)
+    // 規則：允許讀取與陣列寫入，禁止前端刪除文檔。
     match /aggregates/mbti_pool {
       allow read: if true;
       allow write: if request.resource.data.samples is list;
+      allow delete: if false; // 禁止前端刪除樣本池
     }
 
     // 4. 系統基準測試報告存檔 (benchmarks)
+    // 規則：只允許寫入存檔，禁止前端修改或刪除。
     match /benchmarks/{benchmarkId} {
       allow read: if true;
       allow create: if request.resource.data.keys().hasAll(['timestamp', 'overview', 'mbtiMatrix']);
-      allow update, delete: if false;
+      allow update, delete: if false; // 基準報告防竄改與防刪除
     }
   }
 }

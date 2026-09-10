@@ -38,11 +38,12 @@ export class ExecutiveChartRenderer {
 
         ctx.clearRect(0, 0, width, height);
 
-        if (!mbtiMatrix || mbtiMatrix.length === 0) {
+        const hasData = mbtiMatrix && mbtiMatrix.some(m => (m.sampleCount && m.sampleCount > 0) || m.latestRun);
+        if (!hasData) {
             ctx.fillStyle = '#8a99ad';
             ctx.font = '14px "Noto Sans TC", sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('尚無 MBTI 模擬數據。請執行「⚡ 一鍵全系統基準測試」。', width / 2, height / 2);
+            ctx.fillText('📊 尚無 MBTI 模擬數據（數據池已清空）。請執行「⚡ 執行一鍵全系統基準測試」或「🤖 MBTI 模擬」。', width / 2, height / 2);
             return;
         }
 
