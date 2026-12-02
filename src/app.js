@@ -154,6 +154,85 @@ function hideGamblePanel() {
     if (messageBanner) messageBanner.style.display = 'flex';
 }
 
+// 根據玩家試玩歷程的下注與雙倍博弈 (Gamble) 行為特徵，自動歸類最接近之 MBTI 代理人型態
+function inferHumanSessionMBTI(sessionId = telemetry.sessionId) {
+    const logs = (telemetry.logs || []).filter(l => !sessionId || l.sessionId === sessionId);
+    let winSpins = 0;
+    let gambleAttempts = 0;
+    let gambleWins = 0;
+    let betChanges = 0;
+
+    logs.forEach(l => {
+        if (l.eventType === 'SPIN_RESULT' && (l.payload?.totalWin || 0) > 0) winSpins++;
+        if (l.eventType === 'GAMBLE_DECISION' && l.payload?.action === 'GAMBLE_DOUBLE') {
+            gambleAttempts++;
+            if (l.payload?.success) gambleWins++;
+        }
+        if (l.eventType === 'BET_CHANGE') betChanges++;
+    });
+
+    const gambleRate = winSpins > 0 ? gambleAttempts / winSpins : 0;
+    const gambleWinRate = gambleAttempts > 0 ? parseFloat(((gambleWins / gambleAttempts) * 100).toFixed(1)) : 50;
+
+    let profileKey = 'ISTJ';
+    if (gambleRate >= 0.45) {
+        profileKey = 'ESTP';
+    } else if (gambleRate >= 0.20) {
+        profileKey = 'ENFP';
+    } else if (betChanges >= 2 || gambleAttempts > 0) {
+        profileKey = 'INTJ';
+    } else {
+        profileKey = 'ISTJ';
+    }
+
+    return { profileKey, gambleWinRate, gambleAttempts };
+}
+
+// 自動回溯救援：若歷史 Telemetry 日誌中已有手動玩到破產 (isBankrupt: true) 之完整遊戲歷程，自動解除排除標記並納入大數據池
+(function rescueCompletedHumanBankruptcySessions() {
+    try {
+        const logs = telemetry.logs || [];
+        let updatedLogs = false;
+        const rescuedRecords = [];
+
+        logs.forEach(l => {
+            if (l.eventType === 'PLAYER_EXITED' && l.payload && (l.payload.isBankrupt || l.payload.spinsExecuted >= 30)) {
+                const { profileKey, gambleWinRate } = inferHumanSessionMBTI(l.sessionId);
+                if (l.payload.excludedFromGlobalPool) {
+                    l.payload.excludedFromGlobalPool = false;
+                    l.payload.inferredMBTI = profileKey;
+                    updatedLogs = true;
+                }
+                const alreadyInPool = (execEngine.globalPool || []).some(
+                    s => s.spinsExecuted === l.payload.spinsExecuted && Math.abs(s.roi - l.payload.roi) < 0.05
+                );
+                if (!alreadyInPool && l.payload.spinsExecuted > 0) {
+                    rescuedRecords.push({
+                        profileKey: l.payload.inferredMBTI || profileKey,
+                        roi: l.payload.roi,
+                        finalBalance: l.payload.finalBalance,
+                        isBankrupt: !!l.payload.isBankrupt,
+                        gambleWinRate,
+                        spinsExecuted: l.payload.spinsExecuted,
+                        isAbandoned: false,
+                        excludedFromGlobalPool: false,
+                        isHumanSession: true
+                    });
+                }
+            }
+        });
+
+        if (updatedLogs && typeof telemetry.saveLogs === 'function') {
+            telemetry.saveLogs();
+        }
+        if (rescuedRecords.length > 0) {
+            execEngine.recordPlayerSimulations(rescuedRecords);
+        }
+    } catch (e) {
+        console.warn('Rescue human bankruptcy sessions warning:', e);
+    }
+})();
+
 // 觸發玩家退場結算 (自願離場 VOLUNTARY_EXIT 或資金不足破產強制退場 BANKRUPTCY)
 function triggerPlayerExit(reason = 'VOLUNTARY_EXIT', extra = {}) {
     stopAutoSpin();
@@ -166,7 +245,11 @@ function triggerPlayerExit(reason = 'VOLUNTARY_EXIT', extra = {}) {
     const spinsExecuted = telemetry.spinCount;
     const isBankrupt = reason === 'BANKRUPTCY';
 
-    // 記錄 PLAYER_EXITED Telemetry 事件 (明確帶有 excludedFromGlobalPool: true 標記，避免污染大數據)
+    // 判定是否為「完整遊戲歷程」：玩到破產 (isBankrupt) 或有效局數達 30 局以上，皆屬完整歷程並納入大數據池！
+    const isCompleteLifecycle = isBankrupt || spinsExecuted >= 30;
+    const { profileKey: inferredMBTI, gambleWinRate } = inferHumanSessionMBTI(telemetry.sessionId);
+
+    // 記錄 PLAYER_EXITED Telemetry 事件
     telemetry.logEvent('PLAYER_EXITED', {
         exitReason: reason,
         isBankrupt,
@@ -175,18 +258,35 @@ function triggerPlayerExit(reason = 'VOLUNTARY_EXIT', extra = {}) {
         netProfit,
         roi: roiVal,
         spinsExecuted,
-        isAbandoned: false,
-        excludedFromGlobalPool: true,
-        details: extra.reasonText || (isBankrupt ? `本金不足最低下注額 ($${minTotalBet})，系統強制結算離場` : '自願確定離場')
+        inferredMBTI: isCompleteLifecycle ? inferredMBTI : null,
+        isAbandoned: !isCompleteLifecycle,
+        excludedFromGlobalPool: !isCompleteLifecycle,
+        details: extra.reasonText || (isBankrupt ? `本金不足最低下注額 ($${minTotalBet})，完成破產歷程結算離場` : '自願確定離場')
     }, {
         balance: finalBal,
         betPerLine: currentBetPerLine,
         totalBet: currentBetPerLine * engine.lineCount
     });
 
+    // 若為完整遊戲歷程 (如試玩至破產)，正式寫入全系統大數據池
+    if (isCompleteLifecycle && spinsExecuted > 0) {
+        execEngine.recordPlayerSimulations([{
+            profileKey: inferredMBTI,
+            roi: roiVal,
+            finalBalance: finalBal,
+            isBankrupt,
+            gambleWinRate,
+            spinsExecuted,
+            isAbandoned: false,
+            excludedFromGlobalPool: false,
+            isHumanSession: true
+        }]);
+    }
+
     const modalTitle = document.getElementById('exit-modal-title');
     const statusBadge = document.getElementById('exit-status-badge');
     const modalDesc = document.getElementById('exit-modal-desc');
+    const exitValPoolStatus = document.getElementById('exit-val-pool-status');
 
     if (modalTitle) {
         modalTitle.textContent = isBankrupt 
@@ -212,11 +312,23 @@ function triggerPlayerExit(reason = 'VOLUNTARY_EXIT', extra = {}) {
     }
     if (exitValSpins) exitValSpins.textContent = `${spinsExecuted} 局`;
 
+    if (exitValPoolStatus) {
+        if (isCompleteLifecycle) {
+            exitValPoolStatus.textContent = `✅ 已納入統計 (歸類: ${inferredMBTI})`;
+            exitValPoolStatus.style.color = 'var(--accent-neon-green)';
+        } else {
+            exitValPoolStatus.textContent = '已標記排除 (未滿 30 局試玩)';
+            exitValPoolStatus.style.color = 'var(--accent-gold)';
+        }
+    }
+
     if (modalDesc) {
         if (isBankrupt) {
-            modalDesc.innerHTML = `⚠️ <b>資金耗盡提示</b>：您的本金剩餘 <b>$${finalBal.toLocaleString()}</b>，已低於單次旋轉之最低下注門檻 ($${minTotalBet})，無法再繼續下注。系統已為您自動強制退場結算。請點擊下方按鈕重設本金開啟新局！`;
+            modalDesc.innerHTML = `✅ <b>完整破產歷程已納入統計</b>：您的本金剩餘 <b>$${finalBal.toLocaleString()}</b>，已低於單次旋轉最低下注門檻 ($${minTotalBet})。由於您完成了 <b>${spinsExecuted} 局</b> 完整破產歷程，系統已將此筆數據納入大數據池（行為歸類：<b>${MBTI_PROFILES[inferredMBTI]?.name || inferredMBTI}</b>）！`;
+        } else if (isCompleteLifecycle) {
+            modalDesc.innerHTML = `✅ <b>完整試玩歷程已納入統計</b>：您已完成 <b>${spinsExecuted} 局</b> 有效遊戲歷程，系統已依您的下注與博弈行為歸類為 <b>${MBTI_PROFILES[inferredMBTI]?.name || inferredMBTI}</b> 並納入大數據池統計！`;
         } else {
-            modalDesc.innerHTML = `ℹ️ 提示：本次試玩離場紀錄已成功記錄至 Telemetry 監控日誌，並帶有 <code style="color:var(--accent-gold);">excludedFromGlobalPool: true</code> 特殊標記，確保不影響 MBTI 大數據分佈。`;
+            modalDesc.innerHTML = `ℹ️ 提示：由於本次試玩僅執行 <b>${spinsExecuted} 局</b>（未滿 30 局且未達破產終局），為避免短局測試影響分佈，已標記排除於 MBTI 大數據池之外。`;
         }
     }
 
@@ -309,37 +421,97 @@ function handleSpin() {
     isSpinning = true;
     btnSpin.disabled = true;
     messageBanner.style.color = '#00f0ff';
-    messageBanner.textContent = '🎰 滾輪旋轉中...';
+    messageBanner.textContent = '🎰 5 軸虛擬輪帶旋轉中...';
 
-    // 簡意動態效果
-    let spinTicks = 0;
+    // 清除上一局高亮與聽牌光暈
+    document.querySelectorAll('.symbol-slot').forEach(slot => {
+        slot.classList.remove('winning', 'near-miss-lock');
+    });
+    reelColumns.forEach(col => col.classList.remove('near-miss-suspense'));
+
+    // 計算各軸停止時間：
+    // - 標準旋轉：5 軸依序停輪 (220ms -> 360ms -> 500ms -> 640ms -> 780ms)
+    // - 聽牌期待 (Near-Miss Suspense)：前 2 軸於 300ms / 580ms 鎖定高分符號後，第 3~5 軸動態遞延減速 (1.2s -> 1.8s -> 2.4s)
+    const isNearMissSpin = !!result.nearMiss;
+    const stopTimesMs = isNearMissSpin
+        ? [300, 580, 1200, 1800, 2400]
+        : [220, 360, 500, 640, 780];
+    const reelLocked = [false, false, false, false, false];
+    let suspenseAnnounced = false;
+    const startTime = Date.now();
+    const symKeys = Object.keys(SYMBOLS);
+
     const animInterval = setInterval(() => {
-        spinTicks++;
-        reelColumns.forEach(column => {
+        const elapsed = Date.now() - startTime;
+
+        reelColumns.forEach((column, reelIdx) => {
             const slots = column.querySelectorAll('.symbol-slot');
-            slots.forEach(slot => {
-                const keys = Object.keys(SYMBOLS);
-                const randomSym = SYMBOLS[keys[Math.floor(Math.random() * keys.length)]];
-                slot.textContent = randomSym.icon;
-            });
+
+            if (elapsed < stopTimesMs[reelIdx]) {
+                // 尚未到達該軸停輪時間：持續滾動符號
+                slots.forEach(slot => {
+                    const randomSym = SYMBOLS[symKeys[Math.floor(Math.random() * symKeys.length)]];
+                    slot.textContent = randomSym.icon;
+                });
+            } else if (!reelLocked[reelIdx]) {
+                // 鎖定該軸最終停輪符號
+                reelLocked[reelIdx] = true;
+                column.classList.remove('near-miss-suspense');
+                result.matrix[reelIdx].forEach((symbolId, rowIdx) => {
+                    const symbolObj = SYMBOLS[symbolId];
+                    slots[rowIdx].textContent = symbolObj ? symbolObj.icon : '🎰';
+                    slots[rowIdx].title = symbolObj ? symbolObj.name : '';
+                    slots[rowIdx].dataset.symbol = symbolId;
+                });
+
+                // 當第 2 軸鎖定且觸發聽牌 (Near-Miss) 時，啟動第 3~5 軸金色高亮光暈與遞延減速提示
+                if (isNearMissSpin && reelIdx === 1 && !suspenseAnnounced) {
+                    suspenseAnnounced = true;
+                    const symName = (result.nearMissSymbol && SYMBOLS[result.nearMissSymbol])
+                        ? `${SYMBOLS[result.nearMissSymbol].icon} ${SYMBOLS[result.nearMissSymbol].name}`
+                        : '頭獎符號';
+                    messageBanner.textContent = `🔥 大獎聽牌！【${symName}】高倍連線機會...`;
+                    messageBanner.style.color = '#ffd700';
+
+                    // 為前 2 軸聽牌位置加上鎖定框，為第 3~5 軸加上聽牌懸念光暈
+                    if (result.nearMissLines && result.nearMissLines.length > 0) {
+                        result.nearMissLines.forEach(nl => {
+                            const r0Slots = reelColumns[0].querySelectorAll('.symbol-slot');
+                            const r1Slots = reelColumns[1].querySelectorAll('.symbol-slot');
+                            if (r0Slots[nl.coords[0]]) r0Slots[nl.coords[0]].classList.add('near-miss-lock');
+                            if (r1Slots[nl.coords[1]]) r1Slots[nl.coords[1]].classList.add('near-miss-lock');
+                        });
+                    }
+                    for (let r = 2; r < 5; r++) {
+                        reelColumns[r].classList.add('near-miss-suspense');
+                    }
+                }
+            }
         });
 
-        if (spinTicks >= 8) {
+        // 5 軸全數停妥
+        if (reelLocked.every(Boolean)) {
             clearInterval(animInterval);
             isSpinning = false;
             btnSpin.disabled = false;
+            reelColumns.forEach(col => col.classList.remove('near-miss-suspense'));
+            document.querySelectorAll('.symbol-slot').forEach(slot => slot.classList.remove('near-miss-lock'));
 
-            // 渲染最終結果
+            // 渲染最終盤面與中獎線高亮
             renderMatrix(result.matrix, result.winningLines);
             currentWinAmount = result.totalWin;
             updateUI(currentWinAmount);
 
-            // 紀錄 SPIN_RESULT 事件
+            // 紀錄 SPIN_RESULT 事件 (含 LDW 假贏與 Near-Miss 聽牌指標)
             telemetry.logEvent('SPIN_RESULT', {
                 totalBet: result.totalBet,
                 totalWin: result.totalWin,
                 netChange: result.netChange,
                 winningLinesCount: result.winningLines.length,
+                isLDW: result.isLDW,
+                isTrueWin: result.isTrueWin,
+                nearMiss: result.nearMiss,
+                nearMissSymbol: result.nearMissSymbol,
                 winningLines: result.winningLines.map(l => ({
                     lineIndex: l.lineIndex,
                     symbolId: l.symbolId,
@@ -352,18 +524,28 @@ function handleSpin() {
                 totalBet: result.totalBet
             });
 
-            // 更新提示訊息與破產檢測
+            // 更新提示訊息 (明確區分 True Win 真贏 vs LDW 假贏 vs Near-Miss 聽牌擦身而過)
             if (result.totalWin > 0) {
                 const winLinesCount = result.winningLines.length;
-                messageBanner.textContent = `🎉 大吉大利！命中 ${winLinesCount} 條線，榮獲 $${result.totalWin} 派彩！你可以選擇雙倍博弈 (Gamble)！`;
-                messageBanner.style.color = '#ffd700';
+                if (result.isLDW) {
+                    messageBanner.textContent = `✨ 假贏獎勵 (LDW - Losses Disguised as Win)！命中 ${winLinesCount} 條線派彩 $${result.totalWin} (低於總注 $${result.totalBet})，可啟動 Gamble 翻倍追回本金！`;
+                    messageBanner.style.color = '#00f0ff';
+                } else {
+                    messageBanner.textContent = `🎉 真實獲利 (True Win)！命中 ${winLinesCount} 條線，榮獲 $${result.totalWin} 派彩 (淨利 +$${result.netChange})！可選擇雙倍博弈 (Gamble)！`;
+                    messageBanner.style.color = '#ffd700';
+                }
 
                 if (!isAutoSpinning) {
                     showGamblePanel(result.totalWin);
                 }
             } else {
-                messageBanner.textContent = `銘謝惠顧，再接再厲！下注 $${result.totalBet}`;
-                messageBanner.style.color = '#8a99ad';
+                if (result.nearMiss) {
+                    messageBanner.textContent = `👀 差一格大獎 (Near-Miss 聽牌惜敗)！前 2 軸高分連線擦身而過，下注 $${result.totalBet}`;
+                    messageBanner.style.color = '#ffaa00';
+                } else {
+                    messageBanner.textContent = `銘謝惠顧，再接再厲！下注 $${result.totalBet}`;
+                    messageBanner.style.color = '#8a99ad';
+                }
 
                 // 核心：若未中獎且本金已小於最低注碼 ($20) -> 破產觸發強制離場
                 if (engine.balance < minTotalBet) {
@@ -396,7 +578,7 @@ function handleSpin() {
                 autoSpinTimer = setTimeout(handleSpin, 1200);
             }
         }
-    }, 60);
+    }, 50);
 }
 
 // 自動旋轉控制
@@ -711,10 +893,14 @@ function getBadgeClass(eventType) {
 function getPayloadSummary(log) {
     const p = log.payload || {};
     switch (log.eventType) {
-        case 'SPIN_RESULT':
-            return p.totalWin > 0 
-                ? `🎉 中 ${p.winningLinesCount} 線，贏得 $${p.totalWin}` 
-                : `未中獎 (下注 $${p.totalBet})`;
+        case 'SPIN_RESULT': {
+            const nearTag = p.nearMiss ? ' [🔥聽牌 Near-Miss]' : '';
+            if (p.totalWin > 0) {
+                const winTypeTag = (p.isLDW || p.totalWin < (p.totalBet || 20)) ? '[✨假贏 LDW]' : '[🎉真贏 True Win]';
+                return `${winTypeTag} 中 ${p.winningLinesCount} 線，派彩 $${p.totalWin} (下注 $${p.totalBet})${nearTag}`;
+            }
+            return `未中獎 (下注 $${p.totalBet})${nearTag}`;
+        }
         case 'SPIN_INITIATED':
             return `線注 $${p.betPerLine} (總注 $${p.totalBet}) ${p.isAutoSpin ? '[Auto]' : ''}`;
         case 'GAMBLE_DECISION':
@@ -842,9 +1028,9 @@ function updateSimProfileCard(profileKey) {
 
     switch (profileKey) {
         case 'ESTP':
-            tagBetStrategy.textContent = '線注策略: 激進連勝加碼 ($5+)';
-            tagGambleStrategy.textContent = 'Gamble 策略: 強烈翻倍 (最多 3 次)';
-            tagRiskTolerance.textContent = '風控停損: 剩餘 < 10% 本金';
+            tagBetStrategy.textContent = '線注策略: 虧損追本加碼 (Martingale, $5+)';
+            tagGambleStrategy.textContent = 'Gamble 策略: 75% 觸發翻倍 (最多 3 次)';
+            tagRiskTolerance.textContent = '風控停損: 剩餘 < 5% 本金 (高清盤率)';
             break;
         case 'ISTJ':
             tagBetStrategy.textContent = '線注策略: 絕對固定底注 ($1)';
@@ -1151,11 +1337,11 @@ let lastAbReport = null;
 
 const AB_PRESET_DETAILS = {
     RTP_VOLATILITY: {
-        title: '🎰 實驗 1 內容對比 (Standard 96% RTP vs High Volatility 2.5x Wild)',
-        hypothesis: '💡 實驗假説：調高 Wild 機率 (2.5x) 與連線派彩加成 (1.5x)，能否在波動大獎中為玩家創造更高終值本金與留存率？',
-        variantA: '🛡️ Variant A (對照組)：標準 96% RTP 模型 | Wild 出現權重 1.0x | 派彩倍數 1.0x | 標準 2x/50% Gamble (包含 4 大 MBTI 族群)',
-        variantB: '⚡ Variant B (實驗組)：高波動大獎版 | Wild 出現權重 2.5x (大幅加碼) | 派彩倍數 1.5x 加成 | 標準 2x/50% Gamble (包含 4 大 MBTI 族群)',
-        metrics: '📊 主要評估指標：總體實測 RTP %、平均最終本金 (Avg Balance)、玩家破產率 (Bankrupt Rate %) 與 Welch\'s t-test 顯著性 (p-value)。'
+        title: '🎰 實驗 1：等 RTP (96.0%) 下之低波動 vs 高波動輪帶模型比較 (Iso-RTP Volatility Test)',
+        hypothesis: '💡 實驗假説：將 A、B 兩組理論 RTP 嚴格固定於 96.00% (控制莊家優勢同為 4.00%)，純粹改變波動度 (σ) 與假贏率 (LDW)，檢定其對玩家存活局數 (Time-on-Device) 與清盤率 (Risk of Ruin) 之影響。',
+        variantA: '🛡️ Variant A (對照組 - 低波動 σ=7.19)：理論 RTP 96.00% | 5 軸對稱輪帶 | 高中獎率與高假贏率 (LDW) 維持心流',
+        variantB: '⚡ Variant B (實驗組 - 高波動 σ=13.47)：理論 RTP 96.00% | 第 3 軸咽喉收緊 + 第 4/5 軸 Wild 2x 加倍 + 3,000x 頭獎',
+        metrics: '📊 主要評估指標：理論 vs 實測 RTP %、單線標準差 σ、假贏率 (LDW %)、存活局數 (Time-on-Device) 與破產率檢定。'
     },
     GAMBLE_RISK: {
         title: '⚡ 實驗 2 內容對比 (標準 2x 50/50 vs 高風險 3x 33.3% Gamble)',
@@ -1337,14 +1523,16 @@ function renderAbTable(report) {
     const valSpinsB = variantB.avgSessionSpins !== undefined ? variantB.avgSessionSpins : 0;
 
     const rows = [
-        { name: '平均 Return to Player (RTP %)', a: `${variantA.rtp}%`, b: `${variantB.rtp}%`, delta: `${deltas.rtp > 0 ? '+' : ''}${deltas.rtp}%`, sig: '基礎期望值' },
-        { name: '莊家優勢 (House Edge %)', a: `${variantA.houseEdge}%`, b: `${variantB.houseEdge}%`, delta: `${(variantB.houseEdge - variantA.houseEdge).toFixed(2)}%`, sig: '基礎期望值' },
-        { name: '破產率 (Bankrupt Rate %)', a: `${variantA.bankruptRate}% (${variantA.bankruptCount}/${variantA.playerCount})`, b: `${variantB.bankruptRate}% (${variantB.bankruptCount}/${variantB.playerCount})`, delta: `${deltas.bankruptRate > 0 ? '+' : ''}${deltas.bankruptRate}%`, sig: stats.bankruptZTest.isSignificant ? `<span class="sig-badge yes">顯著 (Z-p=${stats.bankruptZTest.pValue})</span>` : `<span class="sig-badge no">不顯著 (Z-p=${stats.bankruptZTest.pValue})</span>` },
-        { name: '平均最終本金 (Avg Final Balance)', a: `$${(variantA.avgFinalBalance || 0).toLocaleString()}`, b: `$${(variantB.avgFinalBalance || 0).toLocaleString()}`, delta: `${deltas.avgBalance > 0 ? '+' : ''}$${(deltas.avgBalance || 0).toLocaleString()}`, sig: stats.balanceTTest.isSignificant ? `<span class="sig-badge yes">顯著 (Welch-p=${stats.balanceTTest.pValue})</span>` : `<span class="sig-badge no">不顯著 (Welch-p=${stats.balanceTTest.pValue})</span>` },
+        { name: '理論精算 RTP (Theoretical PAR RTP %)', a: `${(variantA.theoreticalRTP || 96.0).toFixed(2)}%`, b: `${(variantB.theoreticalRTP || 96.0).toFixed(2)}%`, delta: '0.00%', sig: '控制變數基準 (Iso-RTP)' },
+        { name: '單線波動度標準差 (Volatility σ)', a: `σ = ${variantA.volatilitySigma || 7.19}`, b: `σ = ${variantB.volatilitySigma || 13.47}`, delta: `${deltas.volatilitySigma > 0 ? '+' : ''}${deltas.volatilitySigma || 0}`, sig: 'PAR Sheet 母體參數' },
+        { name: '實測 Return to Player (Simulated RTP %)', a: `${variantA.rtp}%`, b: `${variantB.rtp}%`, delta: `${deltas.rtp > 0 ? '+' : ''}${deltas.rtp}%`, sig: '蒙地卡羅收斂值' },
+        { name: '實測中獎率 (HF%) / 假贏率 (LDW%)', a: `HF ${variantA.hitFrequency || 0}% (LDW ${variantA.ldwRate || 0}%)`, b: `HF ${variantB.hitFrequency || 0}% (LDW ${variantB.ldwRate || 0}%)`, delta: `HF ${deltas.hitFrequency > 0 ? '+' : ''}${deltas.hitFrequency || 0}%`, sig: '斯金納箱增強頻率' },
+        { name: '破產清盤率 (Risk of Ruin / Bankrupt %)', a: `${variantA.bankruptRate}% (${variantA.bankruptCount}/${variantA.playerCount})`, b: `${variantB.bankruptRate}% (${variantB.bankruptCount}/${variantB.playerCount})`, delta: `${deltas.bankruptRate > 0 ? '+' : ''}${deltas.bankruptRate}%`, sig: stats.bankruptZTest.isSignificant ? `<span class="sig-badge yes">顯著 (Z-p=${stats.bankruptZTest.pValue})</span>` : `<span class="sig-badge no">不顯著 (Z-p=${stats.bankruptZTest.pValue})</span>` },
+        { name: '平均最終本金 (Avg Final Balance)', a: `$${(variantA.avgFinalBalance || 0).toLocaleString()}`, b: `$${(variantB.avgFinalBalance || 0).toLocaleString()}`, delta: `${deltas.avgBalance > 0 ? '+' : ''}$${(deltas.avgBalance || 0).toLocaleString()}`, sig: stats.balanceTTest.isSignificant ? `<span class="sig-badge yes">顯著 (Welch-p=${stats.balanceTTest.pValue}, df=${stats.balanceTTest.df})</span>` : `<span class="sig-badge no">不顯著 (Welch-p=${stats.balanceTTest.pValue})</span>` },
         { name: '本金中位數 (Median Balance)', a: `$${valMedA.toLocaleString()}`, b: `$${valMedB.toLocaleString()}`, delta: `$${(valMedB - valMedA).toLocaleString()}`, sig: '無母數分佈' },
         { name: '淨投資報酬率 (Net ROI %)', a: `${variantA.avgROI}%`, b: `${variantB.avgROI}%`, delta: `${deltas.avgROI > 0 ? '+' : ''}${deltas.avgROI}%`, sig: stats.roiTTest.isSignificant ? `<span class="sig-badge yes">顯著 (Welch-p=${stats.roiTTest.pValue})</span>` : `<span class="sig-badge no">不顯著 (Welch-p=${stats.roiTTest.pValue})</span>` },
-        { name: '平均最大回撤 (Avg Max Drawdown %)', a: `${variantA.avgMaxDrawdown}%`, b: `${variantB.avgMaxDrawdown}%`, delta: `${deltas.maxDrawdown > 0 ? '+' : ''}${deltas.maxDrawdown}%`, sig: '風險衝擊指標' },
-        { name: '平均遊玩局數 (Avg Session Spins)', a: `${valSpinsA} 局`, b: `${valSpinsB} 局`, delta: `${valSpinsB - valSpinsA} 局`, sig: '玩家黏著度' }
+        { name: '平均最大回撤 (Avg Max Drawdown %)', a: `${variantA.avgMaxDrawdown}%`, b: `${variantB.avgMaxDrawdown}%`, delta: `${deltas.maxDrawdown > 0 ? '+' : ''}${deltas.maxDrawdown}%`, sig: '資金峰谷痛感指標' },
+        { name: '平均存活局數 (Time-on-Device Spins)', a: `${valSpinsA} 局`, b: `${valSpinsB} 局`, delta: `${valSpinsB - valSpinsA > 0 ? '+' : ''}${valSpinsB - valSpinsA} 局`, sig: (stats.spinsTTest && stats.spinsTTest.isSignificant) ? `<span class="sig-badge yes">顯著 (Welch-p=${stats.spinsTTest.pValue})</span>` : '玩家留存時長 (TOD)' }
     ];
 
     abCompareTbody.innerHTML = rows.map(r => `
@@ -1510,12 +1698,17 @@ function renderExecUI() {
 
         // 4. Benchmark Summary 彙總表
         if (execBenchmarkTbody) {
+            const cltText = overview.cltBounds
+                ? `95% CLT 收斂區間: [${overview.cltBounds.lower}% ~ ${overview.cltBounds.upper}%]`
+                : '基準 RTP: 96.00%';
             const bRows = [
                 { cat: '系統維運', name: '全系統追蹤事件 (Total Events)', val: `${overview.totalEvents.toLocaleString()} Events`, note: `儲存空間 ${overview.storageKB} KB` },
                 { cat: '系統維運', name: '全系統總旋轉局數 (Total Spins)', val: `${overview.totalSpins.toLocaleString()} 局`, note: `手動: ${overview.realUserSpins} | Bot: ${overview.botSpins}` },
+                { cat: '數值企劃', name: 'PAR Sheet 理論 RTP / 單線標準差 σ', val: `96.00% / σ = ${overview.volatilitySigma || 7.19}`, note: '7⁵ = 16,807 組合精算值 (高波動組 σ = 13.47)' },
+                { cat: '數值企劃', name: '實測中獎率 (HF%) / 假贏率 (LDW%)', val: `HF ${overview.hitFrequency || 0}% / LDW ${overview.ldwRate || 0}%`, note: `真贏率 (True Win): ${overview.trueWinRate || 0}%` },
                 { cat: '營收水利', name: '全系統下注總額 (Total Handle)', val: `$${overview.totalBets.toLocaleString()}`, note: '玩家與 Bot 總投入' },
                 { cat: '營收水利', name: '全系統總派彩額 (Total Payout)', val: `$${overview.totalWins.toLocaleString()}`, note: '中獎與 Gamble 總派彩' },
-                { cat: '營收水利', name: '莊家毛利 (GGR) / 實測 RTP', val: `$${overview.ggr.toLocaleString()} / ${overview.systemRTP}%`, note: '基準 RTP: 96.00%' },
+                { cat: '營收水利', name: '莊家毛利 (GGR) / 實測 RTP', val: `$${overview.ggr.toLocaleString()} / ${overview.systemRTP}%`, note: cltText },
             ];
 
             if (report && report.abReport) {
@@ -1901,9 +2094,11 @@ function renderLiveFeed(events) {
         } else if (evt.eventType === 'GAMBLE_DECISION') {
             if (payload.success) {
                 itemClass += ' big-win';
-                text = `⚡ ${actor} 雙倍翻倍成功! 贏得 $${(payload.wonAmount || 0).toLocaleString()}`;
+                const wonVal = payload.newWinAmount !== undefined ? payload.newWinAmount : (payload.wonAmount || 0);
+                text = `⚡ ${actor} 雙倍翻倍成功! 贏得 $${wonVal.toLocaleString()}`;
             } else {
-                text = `🎲 ${actor} 雙倍猜牌失利 (-$${payload.stakedAmount || 0})`;
+                const lostVal = payload.previousWinAmount !== undefined ? payload.previousWinAmount : (payload.stakedAmount || 0);
+                text = `🎲 ${actor} 雙倍猜牌失利 (-$${lostVal.toLocaleString()})`;
             }
         } else if (evt.eventType === 'AB_EXPERIMENT_COMPLETED') {
             itemClass += ' big-win';

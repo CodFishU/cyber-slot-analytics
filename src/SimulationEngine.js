@@ -165,7 +165,11 @@ export class SimulationEngine {
                 totalBet: spinRes.totalBet,
                 totalWin: spinRes.totalWin,
                 netChange: spinRes.netChange,
-                winningLinesCount: spinRes.winningLines.length
+                winningLinesCount: spinRes.winningLines.length,
+                isLDW: spinRes.isLDW,
+                isTrueWin: spinRes.isTrueWin,
+                nearMiss: spinRes.nearMiss,
+                nearMissSymbol: spinRes.nearMissSymbol
             }, {
                 balance: spinRes.currentBalance,
                 betPerLine,
@@ -283,6 +287,9 @@ export class SimulationEngine {
         const engine = new SlotEngine(initialBalance);
 
         let winsCount = 0;
+        let ldwCount = 0;
+        let trueWinCount = 0;
+        let nearMissCount = 0;
         let totalWinAmount = 0;
         let totalBetAmount = 0;
         let gambleCount = 0;
@@ -348,6 +355,11 @@ export class SimulationEngine {
 
             if (spinRes.totalWin > 0) {
                 winsCount++;
+                if (spinRes.isLDW) ldwCount++;
+                if (spinRes.isTrueWin) trueWinCount++;
+            }
+            if (spinRes.nearMiss) {
+                nearMissCount++;
             }
 
             let currentWin = spinRes.totalWin;
@@ -418,7 +430,10 @@ export class SimulationEngine {
                 totalBet: spinRes.totalBet,
                 totalWin: currentWin,
                 netChange: currentWin - spinRes.totalBet,
-                winningLinesCount: spinRes.winningLines.length
+                winningLinesCount: spinRes.winningLines.length,
+                isLDW: spinRes.isLDW,
+                isTrueWin: spinRes.isTrueWin,
+                nearMiss: spinRes.nearMiss
             }, {
                 balance: engine.balance,
                 betPerLine,
@@ -429,6 +444,8 @@ export class SimulationEngine {
         const netProfit = engine.balance - initialBalance;
         const roi = ((netProfit / initialBalance) * 100).toFixed(1);
         const winRate = spinsExecuted > 0 ? ((winsCount / spinsExecuted) * 100).toFixed(1) : '0.0';
+        const ldwRate = spinsExecuted > 0 ? ((ldwCount / spinsExecuted) * 100).toFixed(1) : '0.0';
+        const trueWinRate = spinsExecuted > 0 ? ((trueWinCount / spinsExecuted) * 100).toFixed(1) : '0.0';
         const gambleWinRate = gambleCount > 0 ? ((gambleWins / gambleCount) * 100).toFixed(1) : '0.0';
 
         return {
@@ -442,6 +459,11 @@ export class SimulationEngine {
             netProfit,
             roi,
             winRate,
+            ldwCount,
+            ldwRate,
+            trueWinCount,
+            trueWinRate,
+            nearMissCount,
             totalBetAmount,
             totalWinAmount,
             gambleCount,

@@ -489,7 +489,7 @@
                         <div class="ctrl-item full-width">
                             <label for="ab-preset-select">選擇 A/B 實驗範本 (Experiment Preset)：</label>
                             <select id="ab-preset-select" class="cyber-select">
-                                <option value="RTP_VOLATILITY">🎰 實驗 1：RTP 與賠率波動度模型比較 (Standard vs High Volatility)</option>
+                                <option value="RTP_VOLATILITY">🎰 實驗 1：等 RTP (96.0%) 下之低波動 vs 高波動輪帶模型比較 (Iso-RTP Volatility Test)</option>
                                 <option value="GAMBLE_RISK">⚡ 實驗 2：Gamble 雙倍翻倍 vs 3 倍高風險博弈機制比較</option>
                                 <option value="MBTI_COHORT">🤖 實驗 3：MBTI 人格族群對比實驗 (激進冒險派 vs 保守理智派)</option>
                             </select>
@@ -678,25 +678,26 @@
                     <button id="btn-close-modal" class="close-btn">&times;</button>
                 </div>
                 <div class="modal-body">
-                    <h3>🎰 符號賠率表 (連線倍數乘算線注)</h3>
+                    <h3>🎰 標準 96.00% RTP 符號賠率表 (連線倍數乘算線注)</h3>
                     <table class="paytable-grid">
                         <thead>
-                            <tr><th>符號</th><th>名稱</th><th>3 連線</th><th>4 連線</th><th>5 連線 (滿線)</th></tr>
+                            <tr><th>符號</th><th>名稱</th><th>輪帶權重 (每軸)</th><th>3 連線</th><th>4 連線</th><th>5 連線 (滿線)</th><th>RTP 貢獻</th></tr>
                         </thead>
                         <tbody>
-                            <tr><td>🃏</td><td>Wild 萬能</td><td>50x</td><td>200x</td><td>1,000x</td></tr>
-                            <tr><td>7️⃣</td><td>777 幸運星</td><td>30x</td><td>100x</td><td>500x</td></tr>
-                            <tr><td>💎</td><td>鑽石</td><td>20x</td><td>80x</td><td>300x</td></tr>
-                            <tr><td>🔔</td><td>金鈴鐺</td><td>15x</td><td>50x</td><td>150x</td></tr>
-                            <tr><td>🍒</td><td>櫻桃</td><td>10x</td><td>30x</td><td>100x</td></tr>
-                            <tr><td>🍋</td><td>檸檬</td><td>5x</td><td>20x</td><td>50x</td></tr>
-                            <tr><td>🍊</td><td>橘子</td><td>5x</td><td>15x</td><td>40x</td></tr>
+                            <tr><td>🃏</td><td>Wild 萬能</td><td>4 / 100</td><td>50x</td><td>200x</td><td>1,000x</td><td>0.27%</td></tr>
+                            <tr><td>7️⃣</td><td>777 幸運星</td><td>8 / 100</td><td>30x</td><td>100x</td><td>500x</td><td>7.43%</td></tr>
+                            <tr><td>💎</td><td>鑽石</td><td>12 / 100</td><td>20x</td><td>80x</td><td>300x</td><td>14.30%</td></tr>
+                            <tr><td>🔔</td><td>金鈴鐺</td><td>16 / 100</td><td>15x</td><td>50x</td><td>150x</td><td>20.66%</td></tr>
+                            <tr><td>🍒</td><td>櫻桃</td><td>20 / 100</td><td>10x</td><td>30x</td><td>100x</td><td>25.94%</td></tr>
+                            <tr><td>🍋</td><td>檸檬</td><td>20 / 100</td><td>5x</td><td>20x</td><td>50x</td><td>14.21%</td></tr>
+                            <tr><td>🍊</td><td>橘子</td><td>20 / 100</td><td>5x</td><td>19x</td><td>40x</td><td>13.17%</td></tr>
                         </tbody>
                     </table>
-                    <h3 style="margin-top:1.2rem;">📐 中獎規則</h3>
-                    <p>• 從最左側第 1 軸 (Reel 0) 開始，沿 20 條中獎線連續出現 3 個以上相同符號即可派彩。</p>
-                    <p>• 🃏 萬能符號可替代任意符號組成中獎線。</p>
-                    <p>• 獲勝後可進行「雙倍翻倍博弈 (Gamble)」，猜中紅黑可使獎金翻倍！</p>
+                    <h3 style="margin-top:1.2rem;">📐 PAR Sheet 博弈數學規格與判定規則</h3>
+                    <p>• <strong>組合數學精算 RTP</strong>：展開 <strong>7<sup>5</sup> = 16,807</strong> 種單線組合，理論總 RTP 精準鎖定於 <strong>96.00%</strong> (莊家優勢 House Edge = 4.00%)。</p>
+                    <p>• <strong>波動度與假贏率 (LDW)</strong>：單線標準差 <strong>σ = 7.19</strong>，單線中獎率 5.50%（20 線綜合中獎率 ~67.7%），其中派彩小於總押注 ($20) 之<strong>假贏 (LDW)</strong> 佔中獎次數之 73.1%。</p>
+                    <p>• <strong>最高派彩原則 (Highest Win Per Line)</strong>：🃏 Wild 萬能符號可替代任意符號，當純 Wild 連線與替代符號連線同時成立時，系統自動取較高派彩倍數。</p>
+                    <p>• <strong>自然聽牌減速 (Near-Miss)</strong>：當前 2 軸於任一支付線鎖定頭獎級符號（🃏 Wild / 7️⃣ 777）時，第 3~5 軸觸發遞延減速與金色光暈。</p>
                 </div>
             </div>
         </div>
@@ -740,7 +741,7 @@
                         </div>
                         <div class="kpi-card">
                             <span class="kpi-label">大數據池狀態</span>
-                            <span class="kpi-value" style="font-size: 0.82rem; color: var(--accent-gold);">已標記排除 (不納入統計)</span>
+                            <span id="exit-val-pool-status" class="kpi-value" style="font-size: 0.82rem; color: var(--accent-gold);">已標記排除 (不納入統計)</span>
                         </div>
                     </div>
                     <p id="exit-modal-desc" style="font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-bottom: 1rem;">
@@ -896,25 +897,25 @@
                                         <span class="neon-green">🌟 莊家利潤冠軍 (Top Yield)</span>
                                     </div>
                                     <div class="mbti-mini-row">
-                                        <span class="neon-blue">🧠 INTJ 戰略家</span>
-                                        <span>理性計算、固定注碼</span>
-                                        <span class="neon-cyan">15% (極低)</span>
-                                        <span class="neon-green">極強 (紀律嚴明)</span>
-                                        <span class="neon-blue">🛡️ 高留存長線玩家</span>
+                                        <span class="neon-blue">🎯 INTJ 戰略家</span>
+                                        <span>理性 2% 本金動態注碼</span>
+                                        <span class="neon-cyan">15% (僅假贏補償)</span>
+                                        <span class="neon-green">強 (40%停損/250%停利)</span>
+                                        <span class="neon-blue">🛡️ 高存活長線玩家 (High TOD)</span>
                                     </div>
                                     <div class="mbti-mini-row">
-                                        <span class="pink">🎨 ISFP 藝術家</span>
-                                        <span>感性隨機、聽牌刺激敏感</span>
-                                        <span class="gold">45% (中等)</span>
-                                        <span class="gold">中等</span>
-                                        <span class="pink">⚖️ 穩健收益貢獻群</span>
+                                        <span class="pink">🛡️ ISTJ 守護者</span>
+                                        <span>嚴謹最小固定底注 ($1)</span>
+                                        <span class="gold">0% (零賭博紀律)</span>
+                                        <span class="neon-green">極強 (20%停損/130%停利)</span>
+                                        <span class="pink">⚖️ 極低破產率保守客群</span>
                                     </div>
                                     <div class="mbti-mini-row">
-                                        <span class="gold">🚀 ENFP 探索家</span>
-                                        <span>好奇嘗試、探索模式</span>
-                                        <span class="gold">50% (中偏高)</span>
-                                        <span class="pink">弱</span>
-                                        <span class="gold">📈 高旋轉局數活躍者</span>
+                                        <span class="gold">🌊 ENFP 探索家</span>
+                                        <span>熱手順勢加碼 (Reverse Martingale)</span>
+                                        <span class="gold">50% (賭場錢效應)</span>
+                                        <span class="pink">中弱 (50%停損)</span>
+                                        <span class="gold">📈 高波動與高旋轉貢獻者</span>
                                     </div>
                                 </div>
                             </div>
@@ -938,8 +939,8 @@
                             </div>
                             <div class="psych-card">
                                 <div class="card-icon">🧪</div>
-                                <h4>Welch's t-test A/B 實驗</h4>
-                                <p>嚴格統計檢定對照組 Variant A (RTP 96%) 與實驗組 Variant B (RTP 92.5% + Near-Miss)。以 <strong>p &lt; 0.05</strong> 雙尾檢定確認改版收益具備統計顯著性。</p>
+                                <h4>等 RTP 波動度 Welch's t-test</h4>
+                                <p>嚴格控制對照組與實驗組理論 RTP 皆為 <strong>96.00%</strong>，比較低波動對稱輪帶 (<strong>σ = 7.19</strong>) 與高波動咽喉輪帶 (<strong>σ = 13.47</strong>) 對存活局數 (TOD) 與清盤率 (RoR) 之顯著影響。</p>
                                 <span class="card-metric neon-blue">自由度校正 Welch-Satterthwaite</span>
                             </div>
                             <div class="psych-card">
@@ -1042,6 +1043,6 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
     <!-- 模組與 Bundle JS 載入 (附加版本號破除快取) -->
-    <script src="./src/bundle.js?v=20260910_1"></script>
+    <script src="./src/bundle.js?v=20261112_math_v3"></script>
 </body>
 </html>

@@ -4,6 +4,7 @@
  * 提供全系統大數據指標調閱、一鍵全系統基準測試 (System Benchmark) 與 Executive 報告生成機制。
  */
 
+import { SlotEngine } from './SlotEngine.js';
 import { MBTI_PROFILES } from './MBTIPlayerAgent.js';
 import { AB_EXPERIMENT_PRESETS } from './ABTestingEngine.js';
 
@@ -236,6 +237,11 @@ export class ExecutiveEngine {
         let totalSpins = 0;
         let realUserSpins = 0;
         let botSpins = 0;
+        let ldwSpins = 0;
+        let trueWinSpins = 0;
+        let nearMissSpins = 0;
+
+        const parSheet = SlotEngine.calculateTheoreticalPARSheet('STANDARD_96');
 
         const sessionSet = new Set();
         const mbtiStats = {
@@ -251,11 +257,15 @@ export class ExecutiveEngine {
             if (log.eventType === 'SPIN_RESULT') {
                 totalSpins++;
                 const payload = log.payload || {};
-                const bet = payload.totalBet || 0;
+                const bet = payload.totalBet || log.totalBet || 20;
                 const win = payload.totalWin || 0;
 
                 totalBets += bet;
                 totalWins += win;
+
+                if (win > 0 && win < bet) ldwSpins++;
+                if (win >= bet) trueWinSpins++;
+                if (payload.nearMiss) nearMissSpins++;
 
                 if (log.isBot || payload.isBot) {
                     botSpins++;
@@ -272,6 +282,10 @@ export class ExecutiveEngine {
             }
         });
 
+        const ldwRate = totalSpins > 0 ? parseFloat(((ldwSpins / totalSpins) * 100).toFixed(1)) : 0;
+        const trueWinRate = totalSpins > 0 ? parseFloat(((trueWinSpins / totalSpins) * 100).toFixed(1)) : 0;
+        const hitFrequency = totalSpins > 0 ? parseFloat((((ldwSpins + trueWinSpins) / totalSpins) * 100).toFixed(1)) : parSheet.compositeHitFrequency;
+
         // 若啟用雲端大數據模式且雲端有全域累積數據，將雲端跨裝置大數據注入
         if (this.dataSource === 'cloud' && this.cloudEngine && this.cloudEngine.cachedCloudOverview) {
             const cloud = this.cloudEngine.cachedCloudOverview;
@@ -280,7 +294,8 @@ export class ExecutiveEngine {
             const combinedBets = Math.max(totalBets, cloud.totalBets || 0);
             const combinedWins = Math.max(totalWins, cloud.totalWins || 0);
             const ggr = combinedBets - combinedWins;
-            const systemRTP = combinedBets > 0 ? ((combinedWins / combinedBets) * 100).toFixed(2) : '96.00';
+            const systemRTP = combinedBets > 0 ? ((combinedWins / combinedBets) * 100).toFixed(2) : parSheet.theoreticalRTP.toFixed(2);
+            const cltBounds = parSheet.get95ConfidenceBounds(combinedSpins || 100);
 
             return {
                 totalEvents: combinedEvents,
@@ -291,6 +306,14 @@ export class ExecutiveEngine {
                 totalWins: combinedWins,
                 ggr,
                 systemRTP: parseFloat(systemRTP),
+                theoreticalRTP: parSheet.theoreticalRTP,
+                volatilitySigma: parSheet.lineStdDev,
+                hitFrequency,
+                ldwRate,
+                trueWinRate,
+                nearMissSpins,
+                cltBounds,
+                parSheet,
                 activeSessions: Math.max(sessionSet.size, cloud.activeSessionsCount || 1),
                 storageKB: summaryStats.storageKB,
                 isCloudAggregated: true,
@@ -299,7 +322,8 @@ export class ExecutiveEngine {
         }
 
         const ggr = totalBets - totalWins;
-        const systemRTP = totalBets > 0 ? ((totalWins / totalBets) * 100).toFixed(2) : '96.00';
+        const systemRTP = totalBets > 0 ? ((totalWins / totalBets) * 100).toFixed(2) : parSheet.theoreticalRTP.toFixed(2);
+        const cltBounds = parSheet.get95ConfidenceBounds(totalSpins || 100);
 
         return {
             totalEvents: summaryStats.totalEvents,
@@ -310,6 +334,14 @@ export class ExecutiveEngine {
             totalWins,
             ggr,
             systemRTP: parseFloat(systemRTP),
+            theoreticalRTP: parSheet.theoreticalRTP,
+            volatilitySigma: parSheet.lineStdDev,
+            hitFrequency,
+            ldwRate,
+            trueWinRate,
+            nearMissSpins,
+            cltBounds,
+            parSheet,
             activeSessions: sessionSet.size,
             storageKB: summaryStats.storageKB,
             isCloudAggregated: false,
@@ -577,7 +609,7 @@ export class ExecutiveEngine {
 
         md += `---\n\n`;
 
-        md += `## 1. 📊 核心大數據營收指標 (System Key Performance Indicators)\n\n`;
+        md += `## 1. 📊 核心大數據營收與 PAR Sheet 數學指標 (System KPIs & PAR Sheet Metrics)\n\n`;
         md += `| 數據指標 (Metric) | 數據值 (Value) | 備註說明 |\n`;
         md += `| :--- | :--- | :--- |\n`;
         md += `| **全系統總追蹤事件** | \`${overview.totalEvents.toLocaleString()}\` Events | 包含手動試玩, Bot 模擬與 A/B 實驗埋點 |\n`;
@@ -585,7 +617,9 @@ export class ExecutiveEngine {
         md += `| **總下注額 (Total Handle)** | \`$${overview.totalBets.toLocaleString()}\` | 全系統歷史玩家投入之總金額 |\n`;
         md += `| **總派彩額 (Total Payout)** | \`$${overview.totalWins.toLocaleString()}\` | 全系統中獎與 Gamble 總發放獎金 |\n`;
         md += `| **莊家毛利 (GGR)** | \`$${overview.ggr.toLocaleString()}\` | System Gross Gaming Revenue |\n`;
-        md += `| **實測 RTP (Return to Player)** | \`${overview.systemRTP}%\` | 理論預期基準: 96.00% |\n\n`;
+        md += `| **理論精算 RTP vs 實測 RTP** | 理論 \`96.00%\` / 實測 \`${overview.systemRTP}%\` | 95% CLT 收斂區間: \`[${overview.cltBounds ? overview.cltBounds.lower : 90}% ~ ${overview.cltBounds ? overview.cltBounds.upper : 102}%]\` |\n`;
+        md += `| **單線波動度 (Volatility σ)** | \`σ = ${overview.volatilitySigma || 7.19}\` | 高波動模型為 \`σ = 13.47\` |\n`;
+        md += `| **實測中獎率 (HF%) / 假贏率 (LDW%)** | HF \`${overview.hitFrequency || 0}%\` (LDW \`${overview.ldwRate || 0}%\` / 真贏 \`${overview.trueWinRate || 0}%\`) | LDW 為派彩小於總押注 ($20) 之假贏局 |\n\n`;
 
         md += `## 2. 🤖 MBTI 玩家行為與獲利對比 (Persona Benchmark Matrix)\n\n`;
         md += `| MBTI 人格 | 測試局數 | 最終本金 | 淨 ROI % | 基礎勝率 | Gamble 成功率 | 離場狀態 |\n`;

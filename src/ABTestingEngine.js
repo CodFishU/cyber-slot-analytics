@@ -1,7 +1,8 @@
 /**
- * ABTestingEngine.js - A/B 測試與蒙地卡羅大數據模擬引擎
- * 支援 Variant A (Control) vs Variant B (Treatment) 多項指標雙組平行對比、
- * 數據統計分析 (Welch's t-test, 雙比例 Z 檢定, p-value, 最大回撤) 與自動診斷評估。
+ * ABTestingEngine.js - A/B 測試與蒙地卡羅大數據模擬引擎 (Slot Math Edition)
+ * 支援 Variant A (Control) vs Variant B (Treatment) 雙組平行對比、
+ * 控制等理論 RTP (96.00%) 下之波動度 (Volatility σ) 與假贏率 (LDW) 歸因分析、
+ * 統計假說檢定 (Welch's t-test 含 Welch–Satterthwaite 自由度校正, 雙比例 Z 檢定) 與自動決策診斷。
  */
 
 import { SlotEngine } from './SlotEngine.js';
@@ -11,10 +12,11 @@ import { MBTIPlayerAgent, MBTI_PROFILES } from './MBTIPlayerAgent.js';
 export const AB_EXPERIMENT_PRESETS = {
     RTP_VOLATILITY: {
         id: 'RTP_VOLATILITY',
-        title: '🎰 實驗 1：RTP 與賠率波動度模型比較 (Standard vs High Volatility)',
-        desc: '對照組採用標準 96% RTP 賠率分佈；實驗組調高 Wild 萬能符號出現機率與 5 連線極限獎勵倍數 (高波動大獎版)。',
+        title: '🎰 實驗 1：等 RTP (96.0%) 下之低波動 vs 高波動輪帶模型比較 (Iso-RTP Volatility Test)',
+        desc: '嚴格控制兩組理論 RTP 皆為 96.00% (消除莊家抽水干擾變數)：對照組採用高 Hit Rate / 高假贏 (LDW) 之對稱低波動輪帶 (σ=7.19)；實驗組採用第 3 軸咽喉收緊 + 第 4/5 軸 Wild 翻倍 + 3000x 巨獎之高波動輪帶 (σ=13.47)，檢定對存活局數 (Time-on-Device) 與清盤率 (Risk of Ruin) 之影響。',
         variantA: {
-            name: 'A 組 (標準 96% RTP 賠率)',
+            name: 'A 組 (96.0% RTP 低波動 / 高 LDW 標準輪帶, σ=7.19)',
+            mathModel: 'STANDARD_96',
             mbtiGroup: ['ESTP', 'ISTJ', 'ENFP', 'INTJ'],
             wildWeightBoost: 1.0,
             payoutMultiplier: 1.0,
@@ -22,20 +24,22 @@ export const AB_EXPERIMENT_PRESETS = {
             gambleWinProb: 0.50
         },
         variantB: {
-            name: 'B 組 (高波動 / 高 Wild 大獎版)',
+            name: 'B 組 (96.0% RTP 高波動 / 3000x 巨獎輪帶, σ=13.47)',
+            mathModel: 'HIGH_VOLATILITY_96',
             mbtiGroup: ['ESTP', 'ISTJ', 'ENFP', 'INTJ'],
-            wildWeightBoost: 2.5,     // Wild 機率大幅提升
-            payoutMultiplier: 1.5,    // 連線獎金 multiplier * 1.5
+            wildWeightBoost: 2.0,     // 對應軸 4/5 Wild 權重翻倍 (8% vs 4%)
+            payoutMultiplier: 1.0,    // 維持精算賠率表 (理論 RTP 嚴格鎖定 96.00%)
             gambleMultiplier: 2.0,
             gambleWinProb: 0.50
         }
     },
     GAMBLE_RISK: {
         id: 'GAMBLE_RISK',
-        title: '⚡ 實驗 2：Gamble 雙倍翻倍 vs 3 倍高風險博弈機制比較',
-        desc: '對照組採用標準 2 倍 50/50 紅黑猜牌；實驗組引入 3 倍高回報 (33.3% 勝率) 極限博弈機制。',
+        title: '⚡ 實驗 2：Gamble 雙倍翻倍 (2x) vs 三倍極限博弈 (3x) 機制比較',
+        desc: '兩組底層皆為 96.00% RTP 且期望值 ΔEV = 0：對照組採用標準 2 倍 (50% 勝率) 紅黑猜牌；實驗組引入 3 倍高回報 (33.3% 勝率) 極限博弈機制。',
         variantA: {
             name: 'A 組 (標準 2x / 50% 勝率 Gamble)',
+            mathModel: 'STANDARD_96',
             mbtiGroup: ['ESTP', 'ENFP'],
             wildWeightBoost: 1.0,
             payoutMultiplier: 1.0,
@@ -44,19 +48,21 @@ export const AB_EXPERIMENT_PRESETS = {
         },
         variantB: {
             name: 'B 組 (高風險 3x / 33.3% 勝率 Gamble)',
+            mathModel: 'STANDARD_96',
             mbtiGroup: ['ESTP', 'ENFP'],
             wildWeightBoost: 1.0,
             payoutMultiplier: 1.0,
             gambleMultiplier: 3.0,
-            gambleWinProb: 0.333
+            gambleWinProb: 0.3333
         }
     },
     MBTI_COHORT: {
         id: 'MBTI_COHORT',
-        title: '🤖 實驗 3：MBTI 人格族群競爭實驗 (激進冒險型 vs 保守理智型)',
-        desc: '對照組包含激進派族群 (ESTP + ENFP)；實驗組包含保守派族群 (ISTJ + INTJ)，比較兩大族群之留存率與破產風險。',
+        title: '🤖 實驗 3：MBTI 人格族群競爭實驗 (激進追本族群 vs 紀律風控族群)',
+        desc: '在相同 96.00% RTP 機台下，對照組包含激進派族群 (ESTP + ENFP)；實驗組包含保守風控族群 (ISTJ + INTJ)，檢定行為策略對存活局數與破產風險之顯著差異。',
         variantA: {
             name: 'A 組 (激進冒險族群: ESTP + ENFP)',
+            mathModel: 'STANDARD_96',
             mbtiGroup: ['ESTP', 'ENFP'],
             wildWeightBoost: 1.0,
             payoutMultiplier: 1.0,
@@ -65,6 +71,7 @@ export const AB_EXPERIMENT_PRESETS = {
         },
         variantB: {
             name: 'B 組 (保守理智族群: ISTJ + INTJ)',
+            mathModel: 'STANDARD_96',
             mbtiGroup: ['ISTJ', 'INTJ'],
             wildWeightBoost: 1.0,
             payoutMultiplier: 1.0,
@@ -80,7 +87,7 @@ export class ABTestingEngine {
     }
 
     /**
-     * 標準常態分配 CDF 逼近函數 Φ(z)
+     * 標準常態分配 CDF 逼近函數 Φ(z) (Abramowitz & Stegun 26.2.17, 誤差 < 7.5e-8)
      */
     normalCDF(z) {
         const t = 1 / (1 + 0.2316419 * Math.abs(z));
@@ -90,16 +97,27 @@ export class ABTestingEngine {
     }
 
     /**
-     * 計算雙尾 p-value (自 Z 或 t 值)
+     * 計算雙尾 p-value
+     * 若傳入自由度 df (Welch–Satterthwaite 自由度 ν)，則採用 Hill (1970) / Peizer–Pratt 精確 Student's t 轉換，
+     * 確保小樣本與不對等變異數下的 t 分佈尾部機率精確無誤。
      */
-    calcTwoTailedPValue(statValue) {
+    calcTwoTailedPValue(statValue, df = null) {
         const absVal = Math.abs(statValue);
-        const p = 2 * (1 - this.normalCDF(absVal));
+        if (absVal === 0) return 1.0;
+
+        let zEquivalent = absVal;
+        if (df !== null && df > 0 && isFinite(df)) {
+            const nu = Math.max(1, df);
+            // Hill's Student-t to Standard Normal quantile transformation
+            zEquivalent = Math.sqrt(nu * Math.log(1 + (absVal * absVal) / nu)) * (1 - 1 / (4 * nu) + 1 / (24 * nu * nu));
+        }
+
+        const p = 2 * (1 - this.normalCDF(zEquivalent));
         return Math.max(0.0001, Math.min(1.0, p));
     }
 
     /**
-     * 計算 Welch's Two-Sample t-test (針對連續數值: Final Balance / ROI)
+     * 計算 Welch's Two-Sample t-test (不預設等變異數之雙樣本 t 檢定)
      */
     calcWelchTTest(sampleA, sampleB) {
         const nA = sampleA.length;
@@ -125,12 +143,12 @@ export class ABTestingEngine {
 
         const tStat = (meanA - meanB) / seDiff;
 
-        // Welch–Satterthwaite 自由度
+        // Welch–Satterthwaite 自由度公式
         const dfNumerator = Math.pow(seA + seB, 2);
         const dfDenominator = (Math.pow(seA, 2) / (nA - 1)) + (Math.pow(seB, 2) / (nB - 1));
         const df = dfDenominator > 0 ? dfNumerator / dfDenominator : (nA + nB - 2);
 
-        const pValue = this.calcTwoTailedPValue(tStat);
+        const pValue = this.calcTwoTailedPValue(tStat, df);
 
         return {
             tStat: parseFloat(tStat.toFixed(3)),
@@ -141,7 +159,7 @@ export class ABTestingEngine {
     }
 
     /**
-     * 計算雙比例 Z 檢定 (Two-Proportion Z-Test) (針對比例數值: Bankrupt Rate / Win Rate)
+     * 計算雙比例 Z 檢定 (Two-Proportion Z-Test) (針對破產率 Risk of Ruin / 中獎率)
      */
     calcTwoProportionZTest(countA, nA, countB, nB) {
         if (nA <= 0 || nB <= 0) return { zStat: 0, pValue: 1.0, isSignificant: false };
@@ -167,7 +185,7 @@ export class ABTestingEngine {
     }
 
     /**
-     * 執行單一 Variant 的蒙地卡羅玩家群模擬 (非阻塞 Async 程式)
+     * 執行單一 Variant 的蒙地卡羅玩家群模擬 (非阻塞 Async)
      */
     async simulateVariantGroupAsync(variantConfig, playerCount = 50, targetSpins = 300, initialBalance = 1000, onProgress = null) {
         const playerResults = [];
@@ -175,9 +193,15 @@ export class ABTestingEngine {
         let totalGroupWagered = 0;
         let totalGroupPayout = 0;
         let totalGroupSpinsExecuted = 0;
+        let totalGroupWins = 0;
+        let totalGroupLDW = 0;
+        let totalGroupTrueWins = 0;
+        let totalGroupNearMiss = 0;
+
+        const mathModelKey = variantConfig.mathModel || (variantConfig.wildWeightBoost > 1.2 ? 'HIGH_VOLATILITY_96' : 'STANDARD_96');
+        const parSheet = SlotEngine.calculateTheoreticalPARSheet(mathModelKey);
 
         for (let i = 0; i < playerCount; i++) {
-            // 每 5 位玩家讓出主執行緒一次，確保 UI 不卡死
             if (i > 0 && i % 5 === 0) {
                 if (onProgress) onProgress(Math.round((i / playerCount) * 100));
                 await new Promise(r => setTimeout(r, 0));
@@ -187,7 +211,12 @@ export class ABTestingEngine {
             const profileKey = mbtiList[i % mbtiList.length];
 
             const agent = new MBTIPlayerAgent(profileKey, initialBalance);
-            const engine = new SlotEngine(initialBalance);
+            const engine = new SlotEngine(initialBalance, {
+                mathModel: mathModelKey,
+                wildWeightBoost: variantConfig.wildWeightBoost,
+                payoutMultiplier: variantConfig.payoutMultiplier,
+                applyRawBoost: !variantConfig.mathModel && (variantConfig.wildWeightBoost !== 1.0 || variantConfig.payoutMultiplier !== 1.0)
+            });
 
             const history = [initialBalance];
             let peakBalance = initialBalance;
@@ -196,6 +225,9 @@ export class ABTestingEngine {
             let totalWagered = 0;
             let totalPayout = 0;
             let totalWinsCount = 0;
+            let ldwCount = 0;
+            let trueWinCount = 0;
+            let nearMissCount = 0;
             let gambleOptInCount = 0;
             let gambleWinCount = 0;
             let isBankrupt = false;
@@ -225,17 +257,17 @@ export class ABTestingEngine {
                 spinsExecuted++;
                 totalWagered += totalBet;
 
-                let result = engine.spin(betPerLine);
+                const result = engine.spin(betPerLine);
+                let currentSpinWin = result.totalWin;
 
-                if (variantConfig.payoutMultiplier && variantConfig.payoutMultiplier !== 1.0) {
-                    const extraPayout = Math.floor(result.totalWin * (variantConfig.payoutMultiplier - 1.0));
-                    if (extraPayout > 0) {
-                        engine.balance += extraPayout;
-                    }
+                if (currentSpinWin > 0) {
+                    totalWinsCount++;
+                    if (result.isLDW) ldwCount++;
+                    if (result.isTrueWin) trueWinCount++;
                 }
-
-                let currentSpinWin = result.totalWin * (variantConfig.payoutMultiplier || 1.0);
-                if (currentSpinWin > 0) totalWinsCount++;
+                if (result.nearMiss) {
+                    nearMissCount++;
+                }
 
                 if (currentSpinWin > 0) {
                     let gambleDecision = agent.decideGamble(currentSpinWin, totalBet);
@@ -248,8 +280,8 @@ export class ABTestingEngine {
 
                         if (isWin) {
                             gambleWinCount++;
-                            const added = currentSpinWin * (mult - 1.0);
-                            currentSpinWin = Math.floor(currentSpinWin * mult);
+                            const added = Math.floor(currentSpinWin * (mult - 1.0));
+                            currentSpinWin = currentSpinWin + added;
                             engine.balance += added;
                             agent.currentBalance = engine.balance;
                         } else {
@@ -284,6 +316,10 @@ export class ABTestingEngine {
             totalGroupWagered += totalWagered;
             totalGroupPayout += totalPayout;
             totalGroupSpinsExecuted += spinsExecuted;
+            totalGroupWins += totalWinsCount;
+            totalGroupLDW += ldwCount;
+            totalGroupTrueWins += trueWinCount;
+            totalGroupNearMiss += nearMissCount;
 
             const finalBal = Math.max(0, agent.currentBalance);
             if (finalBal < minTotalBet) isBankrupt = true;
@@ -302,6 +338,7 @@ export class ABTestingEngine {
                 isBankrupt,
                 maxDrawdown: maxDrawdownVal * 100,
                 winRate: spinsExecuted > 0 ? (totalWinsCount / spinsExecuted) * 100 : 0,
+                ldwRate: spinsExecuted > 0 ? (ldwCount / spinsExecuted) * 100 : 0,
                 gambleOptInCount,
                 gambleWinCount
             });
@@ -318,6 +355,7 @@ export class ABTestingEngine {
 
         const finalBalances = playerResults.map(p => p.finalBalance);
         const roiValues = playerResults.map(p => p.roi);
+        const sessionSpinsList = playerResults.map(p => p.spinsExecuted);
         const bankruptCount = playerResults.filter(p => p.isBankrupt).length;
 
         const avgFinalBalance = Math.round(finalBalances.reduce((a, b) => a + b, 0) / (playerCount || 1));
@@ -329,14 +367,27 @@ export class ABTestingEngine {
         const avgMaxDrawdown = playerResults.reduce((a, b) => a + b.maxDrawdown, 0) / (playerCount || 1);
         const avgSessionSpins = Math.round(totalGroupSpinsExecuted / (playerCount || 1));
 
+        const hitFrequency = totalGroupSpinsExecuted > 0 ? (totalGroupWins / totalGroupSpinsExecuted) * 100 : 0;
+        const ldwRate = totalGroupSpinsExecuted > 0 ? (totalGroupLDW / totalGroupSpinsExecuted) * 100 : 0;
+        const trueWinRate = totalGroupSpinsExecuted > 0 ? (totalGroupTrueWins / totalGroupSpinsExecuted) * 100 : 0;
+        const nearMissRate = totalGroupSpinsExecuted > 0 ? (totalGroupNearMiss / totalGroupSpinsExecuted) * 100 : 0;
+
         return {
             variantName: variantConfig.name,
+            mathModelId: mathModelKey,
+            theoreticalRTP: parSheet.theoreticalRTP,
+            volatilitySigma: parSheet.lineStdDev,
+            volatilityIndex: parSheet.volatilityIndex,
             playerCount,
             totalGroupSpinsExecuted,
             totalGroupWagered,
             totalGroupPayout,
             rtp: parseFloat(rtp.toFixed(2)),
             houseEdge: parseFloat((100 - rtp).toFixed(2)),
+            hitFrequency: parseFloat(hitFrequency.toFixed(1)),
+            ldwRate: parseFloat(ldwRate.toFixed(1)),
+            trueWinRate: parseFloat(trueWinRate.toFixed(1)),
+            nearMissRate: parseFloat(nearMissRate.toFixed(1)),
             avgFinalBalance,
             medianFinalBalance,
             bankruptCount,
@@ -346,12 +397,13 @@ export class ABTestingEngine {
             avgSessionSpins,
             finalBalances,
             roiValues,
+            sessionSpinsList,
             avgTrajectory
         };
     }
 
     /**
-     * 同步單一 Variant 蒙地卡羅玩家群模擬 (相容純同步調用)
+     * 同步單一 Variant 蒙地卡羅玩家群模擬
      */
     simulateVariantGroup(variantConfig, playerCount = 50, targetSpins = 300, initialBalance = 1000) {
         const playerResults = [];
@@ -359,13 +411,24 @@ export class ABTestingEngine {
         let totalGroupWagered = 0;
         let totalGroupPayout = 0;
         let totalGroupSpinsExecuted = 0;
+        let totalGroupWins = 0;
+        let totalGroupLDW = 0;
+        let totalGroupTrueWins = 0;
+
+        const mathModelKey = variantConfig.mathModel || (variantConfig.wildWeightBoost > 1.2 ? 'HIGH_VOLATILITY_96' : 'STANDARD_96');
+        const parSheet = SlotEngine.calculateTheoreticalPARSheet(mathModelKey);
 
         for (let i = 0; i < playerCount; i++) {
             const mbtiList = variantConfig.mbtiGroup || ['ESTP', 'ISTJ', 'ENFP', 'INTJ'];
             const profileKey = mbtiList[i % mbtiList.length];
 
             const agent = new MBTIPlayerAgent(profileKey, initialBalance);
-            const engine = new SlotEngine(initialBalance);
+            const engine = new SlotEngine(initialBalance, {
+                mathModel: mathModelKey,
+                wildWeightBoost: variantConfig.wildWeightBoost,
+                payoutMultiplier: variantConfig.payoutMultiplier,
+                applyRawBoost: !variantConfig.mathModel && (variantConfig.wildWeightBoost !== 1.0 || variantConfig.payoutMultiplier !== 1.0)
+            });
 
             const history = [initialBalance];
             let peakBalance = initialBalance;
@@ -374,6 +437,8 @@ export class ABTestingEngine {
             let totalWagered = 0;
             let totalPayout = 0;
             let totalWinsCount = 0;
+            let ldwCount = 0;
+            let trueWinCount = 0;
             let gambleOptInCount = 0;
             let gambleWinCount = 0;
             let isBankrupt = false;
@@ -403,17 +468,14 @@ export class ABTestingEngine {
                 spinsExecuted++;
                 totalWagered += totalBet;
 
-                let result = engine.spin(betPerLine);
+                const result = engine.spin(betPerLine);
+                let currentSpinWin = result.totalWin;
 
-                if (variantConfig.payoutMultiplier && variantConfig.payoutMultiplier !== 1.0) {
-                    const extraPayout = Math.floor(result.totalWin * (variantConfig.payoutMultiplier - 1.0));
-                    if (extraPayout > 0) {
-                        engine.balance += extraPayout;
-                    }
+                if (currentSpinWin > 0) {
+                    totalWinsCount++;
+                    if (result.isLDW) ldwCount++;
+                    if (result.isTrueWin) trueWinCount++;
                 }
-
-                let currentSpinWin = result.totalWin * (variantConfig.payoutMultiplier || 1.0);
-                if (currentSpinWin > 0) totalWinsCount++;
 
                 if (currentSpinWin > 0) {
                     let gambleDecision = agent.decideGamble(currentSpinWin, totalBet);
@@ -426,8 +488,8 @@ export class ABTestingEngine {
 
                         if (isWin) {
                             gambleWinCount++;
-                            const added = currentSpinWin * (mult - 1.0);
-                            currentSpinWin = Math.floor(currentSpinWin * mult);
+                            const added = Math.floor(currentSpinWin * (mult - 1.0));
+                            currentSpinWin = currentSpinWin + added;
                             engine.balance += added;
                             agent.currentBalance = engine.balance;
                         } else {
@@ -462,6 +524,9 @@ export class ABTestingEngine {
             totalGroupWagered += totalWagered;
             totalGroupPayout += totalPayout;
             totalGroupSpinsExecuted += spinsExecuted;
+            totalGroupWins += totalWinsCount;
+            totalGroupLDW += ldwCount;
+            totalGroupTrueWins += trueWinCount;
 
             const finalBal = Math.max(0, agent.currentBalance);
             if (finalBal < minTotalBet) isBankrupt = true;
@@ -496,6 +561,7 @@ export class ABTestingEngine {
 
         const finalBalances = playerResults.map(p => p.finalBalance);
         const roiValues = playerResults.map(p => p.roi);
+        const sessionSpinsList = playerResults.map(p => p.spinsExecuted);
         const bankruptCount = playerResults.filter(p => p.isBankrupt).length;
 
         const avgFinalBalance = Math.round(finalBalances.reduce((a, b) => a + b, 0) / playerCount);
@@ -507,15 +573,25 @@ export class ABTestingEngine {
         const avgROI = (roiValues.reduce((a, b) => a + b, 0) / playerCount);
         const avgMaxDrawdown = playerResults.reduce((a, b) => a + b.maxDrawdown, 0) / playerCount;
         const avgSessionSpins = Math.round(totalGroupSpinsExecuted / playerCount);
+        const hitFrequency = totalGroupSpinsExecuted > 0 ? (totalGroupWins / totalGroupSpinsExecuted) * 100 : 0;
+        const ldwRate = totalGroupSpinsExecuted > 0 ? (totalGroupLDW / totalGroupSpinsExecuted) * 100 : 0;
+        const trueWinRate = totalGroupSpinsExecuted > 0 ? (totalGroupTrueWins / totalGroupSpinsExecuted) * 100 : 0;
 
         return {
             variantName: variantConfig.name,
+            mathModelId: mathModelKey,
+            theoreticalRTP: parSheet.theoreticalRTP,
+            volatilitySigma: parSheet.lineStdDev,
+            volatilityIndex: parSheet.volatilityIndex,
             playerCount,
             totalGroupSpinsExecuted,
             totalGroupWagered,
             totalGroupPayout,
             rtp: parseFloat(rtp.toFixed(2)),
             houseEdge: parseFloat((100 - rtp).toFixed(2)),
+            hitFrequency: parseFloat(hitFrequency.toFixed(1)),
+            ldwRate: parseFloat(ldwRate.toFixed(1)),
+            trueWinRate: parseFloat(trueWinRate.toFixed(1)),
             avgFinalBalance,
             medianFinalBalance,
             bankruptCount,
@@ -525,6 +601,7 @@ export class ABTestingEngine {
             avgSessionSpins,
             finalBalances,
             roiValues,
+            sessionSpinsList,
             avgTrajectory
         };
     }
@@ -568,41 +645,47 @@ export class ABTestingEngine {
             }
         );
 
-        if (onProgress) onProgress(90, '執行 Welch\'s t-test 與 雙比例 Z 檢定統計校算...');
+        if (onProgress) onProgress(90, '執行 Welch\'s t-test (含自由度校正) 與雙比例 Z 檢定...');
         await new Promise(r => setTimeout(r, 40));
 
-        // 統計檢定
+        // 統計檢定 (包含本金、ROI、破產率 Z 檢定與存活局數 Time-on-Device Welch's t-test)
         const balanceTTest = this.calcWelchTTest(resA.finalBalances, resB.finalBalances);
         const roiTTest = this.calcWelchTTest(resA.roiValues, resB.roiValues);
+        const spinsTTest = this.calcWelchTTest(resA.sessionSpinsList || [], resB.sessionSpinsList || []);
         const bankruptZTest = this.calcTwoProportionZTest(resA.bankruptCount, playerCount, resB.bankruptCount, playerCount);
 
         // Delta 計算 (B vs A)
         const deltas = {
             rtp: parseFloat((resB.rtp - resA.rtp).toFixed(2)),
+            volatilitySigma: parseFloat(((resB.volatilitySigma || 0) - (resA.volatilitySigma || 0)).toFixed(2)),
+            hitFrequency: parseFloat(((resB.hitFrequency || 0) - (resA.hitFrequency || 0)).toFixed(1)),
+            ldwRate: parseFloat(((resB.ldwRate || 0) - (resA.ldwRate || 0)).toFixed(1)),
             avgBalance: resB.avgFinalBalance - resA.avgFinalBalance,
             bankruptRate: parseFloat((resB.bankruptRate - resA.bankruptRate).toFixed(1)),
             avgROI: parseFloat((resB.avgROI - resA.avgROI).toFixed(2)),
-            maxDrawdown: parseFloat((resB.avgMaxDrawdown - resA.avgMaxDrawdown).toFixed(1))
+            maxDrawdown: parseFloat((resB.avgMaxDrawdown - resA.avgMaxDrawdown).toFixed(1)),
+            avgSessionSpins: resB.avgSessionSpins - resA.avgSessionSpins
         };
 
         // 自動診斷與勝者判定
         let winner = 'DRAW';
         let winnerReason = '';
 
-        if (balanceTTest.isSignificant || bankruptZTest.isSignificant) {
-            if (deltas.avgROI > 0 && deltas.bankruptRate <= 0) {
+        const anySig = balanceTTest.isSignificant || bankruptZTest.isSignificant || spinsTTest.isSignificant;
+        if (anySig) {
+            if (deltas.bankruptRate < 0 || (deltas.avgSessionSpins > 0 && deltas.avgROI >= 0)) {
                 winner = 'VARIANT_B';
-                winnerReason = `Variant B 在淨 ROI (+${deltas.avgROI}%) 與玩家存活率上展現顯著優勢 (p-value = ${balanceTTest.pValue})。`;
-            } else if (deltas.avgROI < 0 || deltas.bankruptRate > 0) {
+                winnerReason = `在同為 96.0% 理論 RTP 下，Variant B 在破產率控制 (${resB.bankruptRate}% vs ${resA.bankruptRate}%) 或資本留存上展現統計顯著優勢 (Welch's p = ${balanceTTest.pValue}, Z-p = ${bankruptZTest.pValue})。`;
+            } else if (deltas.bankruptRate > 0 || deltas.avgSessionSpins < 0 || deltas.avgROI < 0) {
                 winner = 'VARIANT_A';
-                winnerReason = `Variant A 在控制破產率 (${resA.bankruptRate}%) 與資本留存表現上顯著優於 Variant B (p-value = ${balanceTTest.pValue})。`;
+                winnerReason = `在同為 96.0% 理論 RTP 下，Variant A (低波動高 LDW) 在延長玩家存活局數 (${resA.avgSessionSpins} 局 vs ${resB.avgSessionSpins} 局) 與降低清盤率 (${resA.bankruptRate}%) 上顯著優於高波動組 (p = ${Math.min(balanceTTest.pValue, bankruptZTest.pValue, spinsTTest.pValue)})。`;
             } else {
                 winner = 'VARIANT_B';
-                winnerReason = `Variant B 展現統計顯著差異 (p-value = ${balanceTTest.pValue})。`;
+                winnerReason = `兩組展現統計顯著行為分佈差異 (Welch's p = ${balanceTTest.pValue})。`;
             }
         } else {
             winner = 'INCONCLUSIVE';
-            winnerReason = `A/B 兩組差異未達顯著水準 (Welch's p-value = ${balanceTTest.pValue} ≥ 0.05)，建議增加採樣人數或延長旋轉局數。`;
+            winnerReason = `在相同 96.0% 理論 RTP 下，兩組終值差異尚未達顯著水準 (Welch's p = ${balanceTTest.pValue} ≥ 0.05, 破產率 Z-p = ${bankruptZTest.pValue})，建議擴大玩家樣本數或延長目標局數以觀測尾端高波動分化。`;
         }
 
         const report = {
@@ -617,6 +700,7 @@ export class ABTestingEngine {
             stats: {
                 balanceTTest,
                 roiTTest,
+                spinsTTest,
                 bankruptZTest
             },
             deltas,
@@ -634,7 +718,7 @@ export class ABTestingEngine {
             });
         }
 
-        if (onProgress) onProgress(100, 'A/B 蒙地卡羅實驗 completed！');
+        if (onProgress) onProgress(100, 'A/B 蒙地卡羅實驗完成！');
         return report;
     }
 }
